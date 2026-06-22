@@ -249,7 +249,7 @@ export default function Dashboard() {
                           {journey.category.toUpperCase()}
                         </span>
                         <span className="text-[9px] text-[#c2c6d8]/60 truncate font-mono">
-                          {journey.start_url ? new URL(journey.start_url).hostname.replace('www.', '') : ''}
+                          {journey.start_url ? (() => { try { return new URL(journey.start_url).hostname.replace('www.', ''); } catch(e) { return journey.start_url; } })() : ''}
                         </span>
                       </div>
                       <h4 className="font-headline-md text-sm font-semibold text-white truncate mt-1.5">{journey.title}</h4>

@@ -87,7 +87,7 @@ export default function Journeys() {
                     {journey.category.toUpperCase()}
                   </span>
                   <span className="bg-[#131313]/60 backdrop-blur-md text-[#c2c6d8] px-3 py-0.5 rounded-full font-label-mono text-[9px] border border-white/10 uppercase">
-                    {new URL(journey.start_url).hostname.replace('www.', '')}
+                    {(() => { try { return new URL(journey.start_url).hostname.replace('www.', ''); } catch(e) { return 'unknown'; } })()}
                   </span>
                 </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useIntent } from '../App';
 
@@ -8,6 +8,7 @@ export default function Navbar({ children }) {
   const { notifications, markAllNotificationsRead, addNewJourney } = useIntent();
   const [showNotifMenu, setShowNotifMenu] = useState(false);
   const [showNewJourneyModal, setShowNewJourneyModal] = useState(false);
+  const notifRef = useRef(null);
 
   // Form states for new journey
   const [newTitle, setNewTitle] = useState('');
@@ -15,6 +16,19 @@ export default function Navbar({ children }) {
   const [newCategory, setNewCategory] = useState('Learning');
 
   const unreadNotifs = notifications.filter(n => !n.read_at);
+
+  // Close notification dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setShowNotifMenu(false);
+      }
+    };
+    if (showNotifMenu) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showNotifMenu]);
 
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
@@ -62,7 +76,7 @@ export default function Navbar({ children }) {
         {/* TopBar Actions */}
         <div className="flex items-center gap-6">
           {/* Notification bell */}
-          <div className="relative">
+          <div className="relative" ref={notifRef}>
             <button 
               className="material-symbols-outlined text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors scale-105 active:scale-95 cursor-pointer relative"
               onClick={() => {
@@ -99,6 +113,7 @@ export default function Navbar({ children }) {
               </div>
             )}
           </div>
+
 
           <button 
             className="material-symbols-outlined text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors scale-105 active:scale-95 cursor-pointer"

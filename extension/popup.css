@@ -1,0 +1,593 @@
+/* ResumeFlow Extension Popup Styles */
+:root {
+    --primary: #b0c6ff;
+    --primary-container: #568dff;
+    --on-primary-container: #002661;
+    --surface: #050505;
+    --surface-container: #201f1f;
+    --surface-container-high: #2a2a2a;
+    --surface-container-highest: #353534;
+    --on-surface: #e5e2e1;
+    --on-surface-variant: #c2c6d8;
+    --tertiary: #00dbe9;
+    --secondary: #ecb2ff;
+    --error: #ffb4ab;
+    --outline: #8c90a1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    width: 360px;
+    height: 520px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Material Icons Integration using local icons or standard font fallback if online */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 56px;
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(20px);
+    border-b: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    text-shadow: 0 0 8px rgba(176, 198, 255, 0.4);
+    letter-spacing: -0.02em;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.header-actions button {
+    background: none;
+    border: none;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.header-actions button:hover {
+    color: var(--primary);
+}
+
+main {
+    margin-top: 56px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: calc(100% - 56px);
+}
+
+/* Glass Card styling */
+.glass-card {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.tab-preview-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(86, 141, 255, 0.1) 0%, rgba(0, 219, 233, 0.05) 100%);
+    z-index: 0;
+}
+
+.tab-preview-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 100px;
+}
+
+.tab-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tab-site {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(32, 31, 31, 0.6);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tab-site img {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+}
+
+.tab-site span {
+    font-size: 11px;
+    color: var(--on-surface-variant);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.tab-category {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tertiary);
+    background: rgba(0, 219, 233, 0.12);
+    border: 1px solid rgba(0, 219, 233, 0.25);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.tab-details {
+    margin-top: 12px;
+}
+
+.tab-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.tab-duration {
+    font-size: 11px;
+    color: var(--on-surface-variant);
+}
+
+/* Status section */
+.status-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.status-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.status-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.status-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.progress-container {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-bg {
+    fill: none;
+    stroke: var(--surface-container-high);
+    stroke-width: 4;
+}
+
+.progress-fill {
+    fill: none;
+    stroke: var(--tertiary);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 126;
+    stroke-dashoffset: 126;
+    transition: stroke-dashoffset 0.8s ease;
+    filter: drop-shadow(0 0 3px rgba(0, 219, 233, 0.4));
+}
+
+.progress-text {
+    position: absolute;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--tertiary);
+    font-weight: 600;
+}
+
+/* Presets & Reminders Grid */
+.reminder-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.preset-btn {
+    background: rgba(32, 31, 31, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--on-surface-variant);
+    padding: 6px 0;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-btn:hover {
+    border-color: rgba(176, 198, 255, 0.25);
+    color: var(--primary);
+}
+
+.preset-btn.active {
+    background: rgba(176, 198, 255, 0.1);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Action button styles */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    background: rgba(15, 15, 15, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.action-btn.secondary span { color: var(--secondary); }
+.action-btn.primary span { color: var(--primary); }
+.action-btn.error span { color: var(--error); }
+
+.action-btn span.label {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--on-surface-variant);
+    margin-top: 4px;
+}
+
+/* Main action button */
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(176, 198, 255, 0.3);
+    transition: all 0.3s;
+}
+
+.save-btn:hover {
+    box-shadow: 0 0 25px rgba(176, 198, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+.save-btn:active {
+    transform: scale(0.98);
+}
+
+/* Custom notification feedback */
+.toast {
+    position: fixed;
+    bottom: -50px;
+    left: 16px;
+    right: 16px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--primary);
+    z-index: 200;
+    transition: bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+.toast.show {
+    bottom: 16px;
+}
+
+/* Side Panels styling */
+.side-panel {
+    position: fixed;
+    top: 56px; /* below header */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 56px);
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 150;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-panel.open {
+    transform: translateX(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.panel-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.close-panel-btn {
+    background: none;
+    border: none;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-panel-btn:hover {
+    color: #fff;
+}
+
+.panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Settings Form styles */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+    letter-spacing: 0.05em;
+}
+
+.input-group input, .input-group select {
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 12px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.input-tip {
+    font-size: 9px;
+    color: var(--outline);
+    margin-top: 2px;
+}
+
+.save-settings-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    box-shadow: 0 0 10px rgba(176, 198, 255, 0.2);
+}
+
+.save-settings-btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 15px rgba(176, 198, 255, 0.4);
+}
+
+/* Notifications view styles */
+.notification-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.2s;
+}
+
+.notification-item:hover {
+    border-color: rgba(236, 178, 255, 0.3);
+}
+
+.notification-msg {
+    font-size: 12px;
+    color: #fff;
+    line-height: 1.4;
+}
+
+.notification-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--on-surface-variant);
+}
+
+.notification-time {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.notification-action {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.notification-action:hover {
+    text-decoration: underline;
+}
+
+.empty-text {
+    text-align: center;
+    color: var(--outline);
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+/* Active Priority button styling */
+.action-btn.primary.active {
+    background: rgba(176, 198, 255, 0.2);
+    border-color: var(--primary);
+}
+.action-btn.primary.active span.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+    text-shadow: 0 0 8px rgba(176, 198, 255, 0.8);
+}
+
+/* Category tab label colors */
+.tab-category.cat-learning {
+    color: var(--primary);
+    background: rgba(176, 198, 255, 0.12);
+    border-color: rgba(176, 198, 255, 0.25);
+}
+.tab-category.cat-coding {
+    color: var(--secondary);
+    background: rgba(236, 178, 255, 0.12);
+    border-color: rgba(236, 178, 255, 0.25);
+}
+.tab-category.cat-documentation {
+    color: #7df4ff;
+    background: rgba(125, 244, 255, 0.12);
+    border-color: rgba(125, 244, 255, 0.25);
+}
+.tab-category.cat-shopping {
+    color: var(--tertiary);
+    background: rgba(0, 219, 233, 0.12);
+    border-color: rgba(0, 219, 233, 0.25);
+}
+.tab-category.cat-research {
+    color: #00a0aa;
+    background: rgba(0, 160, 170, 0.12);
+    border-color: rgba(0, 160, 170, 0.25);
+}
+
+/* Ignore/exclude button active state */
+.action-btn.error.active {
+    background: rgba(255, 180, 171, 0.15);
+    border-color: var(--error);
+}
+

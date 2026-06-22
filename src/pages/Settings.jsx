@@ -104,6 +104,7 @@ export default function Settings() {
                   placeholder="eyJhbGciOiJIUzI1NiIsIn..."
                   className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-sm focus:border-[#b0c6ff] focus:outline-none"
                 />
+                <p className="text-[9px] text-[#c2c6d8]/50 mt-1">Use the <span className="text-[#b0c6ff]">anon</span> or <span className="text-[#b0c6ff]">service_role</span> key — not the publishable key.</p>
               </div>
             </div>
             
@@ -114,6 +115,7 @@ export default function Settings() {
               </span>
             </div>
           </div>
+
 
           {/* Inactivity parameters */}
           <div className="glass-panel p-6 rounded-2xl border border-white/5 space-y-4">

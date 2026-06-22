@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeFlow</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-brand">
+            <img src="icons/icon48.png" class="brand-logo" alt="ResumeFlow Logo">
+            <h1>ResumeFlow</h1>
+        </div>
+        <div class="header-actions">
+            <button id="notifyBtn" title="Alert logs">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button id="settingsBtn" title="Options">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- Active Tab Preview -->
+        <section class="glass-card" style="height: 120px;">
+            <div class="tab-preview-bg"></div>
+            <div class="tab-preview-content">
+                <div class="tab-meta">
+                    <div class="tab-site">
+                        <img id="tabFavicon" src="placeholder_favicon.png" alt="Icon">
+                        <span id="tabDomain">checking...</span>
+                    </div>
+                    <span id="tabCategory" class="tab-category">Research</span>
+                </div>
+                <div class="tab-details">
+                    <h2 id="tabTitle" class="tab-title">Reading Current Tab Details</h2>
+                    <p id="tabDuration" class="tab-duration">Active for 0s</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Focus Ring / Stats Section -->
+        <section class="glass-card status-section">
+            <div class="status-info">
+                <span class="status-label">Current Status</span>
+                <span id="statusText" class="status-value">Tracking Focus...</span>
+            </div>
+            <div class="progress-container">
+                <svg class="progress-svg">
+                    <circle class="progress-bg" cx="24" cy="24" r="20"></circle>
+                    <circle id="progressFill" class="progress-fill" cx="24" cy="24" r="20"></circle>
+                </svg>
+                <span id="progressText" class="progress-text">0%</span>
+            </div>
+        </section>
+
+        <!-- Reminder Presets (Save Journey Config) -->
+        <section class="glass-card">
+            <h4 class="status-label" style="margin-bottom: 8px;">Inactivity Reminder Preset</h4>
+            <div class="reminder-presets">
+                <button class="preset-btn" data-value="1800">30m</button>
+                <button class="preset-btn" data-value="3600">1h</button>
+                <button class="preset-btn active" data-value="7200">2h</button>
+                <button class="preset-btn" data-value="86400">24h</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 10px; color: var(--on-surface-variant);">
+                <span>Auto-cancels if you resume in time</span>
+                <a href="#" id="customInterval" style="color: var(--primary); text-decoration: none;">Custom...</a>
+            </div>
+        </section>
+
+        <!-- Action Items (Resume, Star, Block) -->
+        <section class="action-grid">
+            <button class="action-btn secondary" id="btnResume" title="Resume dashboard">
+                <span class="material-symbols-outlined">update</span>
+                <span class="label">Resume</span>
+            </button>
+            <button class="action-btn primary" id="btnImportant" title="Mark as high priority">
+                <span class="material-symbols-outlined">star</span>
+                <span class="label">Priority</span>
+            </button>
+            <button class="action-btn error" id="btnIgnore" title="Ignore this domain">
+                <span class="material-symbols-outlined">block</span>
+                <span class="label">Exclude</span>
+            </button>
+        </section>
+
+        <!-- Save button -->
+        <section style="margin-top: auto;">
+            <button id="saveJourneyBtn" class="save-btn">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                Save Journey
+            </button>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <span class="material-symbols-outlined">done</span>
+        <span id="toastMsg">Journey Saved Successfully</span>
+    </div>
+
+    <!-- Notifications Overlay Panel -->
+    <div id="notificationsPanel" class="side-panel">
+        <div class="panel-header">
+            <h3>
+                <span class="material-symbols-outlined" style="color: var(--secondary);">notifications_active</span>
+                Inactivity Alerts
+            </h3>
+            <button class="close-panel-btn" id="closeNotificationsBtn" title="Close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="panel-content" id="notificationsList">
+            <!-- Dynamic alerts go here -->
+            <p class="empty-text">No recent inactivity alerts.</p>
+        </div>
+    </div>
+
+    <!-- Settings Overlay Panel -->
+    <div id="settingsPanel" class="side-panel">
+        <div class="panel-header">
+            <h3>
+                <span class="material-symbols-outlined" style="color: var(--primary);">settings</span>
+                Sync Settings
+            </h3>
+            <button class="close-panel-btn" id="closeSettingsBtn" title="Close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="panel-content">
+            <form id="settingsForm">
+                <div class="input-group">
+                    <label for="settingsSbUrl">Supabase URL</label>
+                    <input type="text" id="settingsSbUrl" placeholder="https://your-project.supabase.co">
+                </div>
+                <div class="input-group">
+                    <label for="settingsSbKey">Supabase Key</label>
+                    <input type="password" id="settingsSbKey" placeholder="Project service key...">
+                </div>
+                <div class="input-group">
+                    <label for="settingsInterval">Inactivity Limit</label>
+                    <select id="settingsInterval">
+                        <option value="1800">30 minutes</option>
+                        <option value="3600">1 hour</option>
+                        <option value="7200" selected>2 hours</option>
+                        <option value="86400">24 hours</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="settingsExcluded">Excluded Domains</label>
+                    <input type="text" id="settingsExcluded" placeholder="e.g. google.com, facebook.com">
+                    <span class="input-tip">Comma separated list</span>
+                </div>
+                <button type="submit" class="save-settings-btn">Save Configuration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Popup controller script -->
+    <script src="popup.js"></script>
+</body>
+</html>
