@@ -16,6 +16,10 @@ function generateUniqueId(prefix) {
   return `${prefix}-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 }
 
+function calculateSnoozeTime() {
+  return new Date(Date.now() + 60 * 60 * 1000).toISOString();
+}
+
 export default function App() {
   const [journeys, setJourneys] = useState(() => getLocalData('journeys', INITIAL_JOURNEYS));
   const [sessions, setSessions] = useState(() => getLocalData('sessions', INITIAL_SESSIONS));
@@ -27,7 +31,6 @@ export default function App() {
     const key = localStorage.getItem('supabase_key') || import.meta.env.VITE_SUPABASE_KEY || '';
     return Boolean(url && key);
   });
-  const [loading, setLoading] = useState(true);
 
   const getSupabaseCredentials = useCallback(() => {
     const url = localStorage.getItem('supabase_url') || import.meta.env.VITE_SUPABASE_URL || '';
@@ -86,23 +89,28 @@ export default function App() {
 
   // Load initial data
   useEffect(() => {
-    const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
-    
-    if (sbUrl && sbKey) {
-      fetchSupabaseData(sbUrl, sbKey);
-      
-      // Auto-save env variables to localStorage for settings forms & extension synchronization
-      if (!localStorage.getItem('supabase_url') && import.meta.env.VITE_SUPABASE_URL) {
-        localStorage.setItem('supabase_url', import.meta.env.VITE_SUPABASE_URL);
-      }
-      if (!localStorage.getItem('supabase_key') && import.meta.env.VITE_SUPABASE_KEY) {
-        localStorage.setItem('supabase_key', import.meta.env.VITE_SUPABASE_KEY);
-      }
-      if (!localStorage.getItem('extension_id') && import.meta.env.VITE_EXTENSION_ID) {
-        localStorage.setItem('extension_id', import.meta.env.VITE_EXTENSION_ID);
+    let isMounted = true;
+
+    async function loadTelemetry() {
+      const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
+      if (sbUrl && sbKey && isMounted) {
+        await fetchSupabaseData(sbUrl, sbKey);
+        
+        // Auto-save env variables to localStorage for settings forms & extension synchronization
+        if (!localStorage.getItem('supabase_url') && import.meta.env.VITE_SUPABASE_URL) {
+          localStorage.setItem('supabase_url', import.meta.env.VITE_SUPABASE_URL);
+        }
+        if (!localStorage.getItem('supabase_key') && import.meta.env.VITE_SUPABASE_KEY) {
+          localStorage.setItem('supabase_key', import.meta.env.VITE_SUPABASE_KEY);
+        }
+        if (!localStorage.getItem('extension_id') && import.meta.env.VITE_EXTENSION_ID) {
+          localStorage.setItem('extension_id', import.meta.env.VITE_EXTENSION_ID);
+        }
       }
     }
-    setLoading(false);
+
+    loadTelemetry();
+
 
     // Try to sync active extension state
     const extId = getExtensionId();
@@ -243,7 +251,8 @@ export default function App() {
 
   const snoozeJourney = async (journeyId) => {
     const target = journeys.find(j => j.id === journeyId);
-    const scheduledTime = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour snooze
+    const scheduledTime = calculateSnoozeTime(); // 1 hour snooze
+
 
     if (supabaseConnected) {
       const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
@@ -479,19 +488,9 @@ export default function App() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-[#050505] text-[#b0c6ff]">
-        <div className="flex flex-col items-center gap-4">
-          <span className="material-symbols-outlined text-[48px] animate-spin">autorenew</span>
-          <span className="font-label-mono text-sm tracking-widest">INITIALIZING TELEMETRY...</span>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <IntentContext.Provider value={{
+
       journeys,
       sessions,
       activeSessions,
