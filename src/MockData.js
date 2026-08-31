@@ -152,14 +152,26 @@ export const INITIAL_ACTIVE_SESSIONS = [
 
 // LocalStorage helpers to simulate database operations in Mock Mode
 export const getLocalData = (key, fallback) => {
-  const data = localStorage.getItem(`resumeflow_${key}`);
-  if (!data) {
-    localStorage.setItem(`resumeflow_${key}`, JSON.stringify(fallback));
+  try {
+    if (typeof localStorage === 'undefined') return fallback;
+    const data = localStorage.getItem(`resumeflow_${key}`);
+    if (!data) {
+      localStorage.setItem(`resumeflow_${key}`, JSON.stringify(fallback));
+      return fallback;
+    }
+    return JSON.parse(data);
+  } catch {
     return fallback;
   }
-  return JSON.parse(data);
 };
 
 export const saveLocalData = (key, data) => {
-  localStorage.setItem(`resumeflow_${key}`, JSON.stringify(data));
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(`resumeflow_${key}`, JSON.stringify(data));
+    }
+  } catch {
+    // QuotaExceededError or storage disabled guard
+  }
 };
+

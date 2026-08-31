@@ -490,10 +490,10 @@ chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => 
             return;
         }
 
-        if (message.action === 'getSavedData') {
+        if (message.action === 'getSavedData' || message.action === 'getAllData') {
             chrome.storage.sync.get(['supabaseUrl', 'supabaseKey'], (syncCred) => {
                 chrome.storage.local.get(['sessionLogs'], (localResult) => {
-                    const activeList = Object.keys(activeSessions).map(tabId => ({
+                    const activeList = Object.keys(activeSessions || {}).map(tabId => ({
                         id: 'as-' + tabId,
                         tabId: parseInt(tabId),
                         tab_url: activeSessions[tabId].url,
@@ -509,15 +509,16 @@ chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => 
 
                     sendResponse({
                         savedJourneys: savedJourneys || [],
-                        sessionLogs: localResult.sessionLogs || [],
+                        sessionLogs: (localResult && localResult.sessionLogs) || [],
                         activeSessions: activeList,
-                        supabaseUrl: syncCred.supabaseUrl || '',
-                        supabaseKey: syncCred.supabaseKey || ''
+                        supabaseUrl: syncCred?.supabaseUrl || '',
+                        supabaseKey: syncCred?.supabaseKey || ''
                     });
                 });
             });
             return;
         }
+
 
         if (message.action === 'updateJourneys') {
             savedJourneys = message.journeys;

@@ -7,8 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test tests/**/*.test.mjs",
     "preview": "vite preview"
   },
+
   "dependencies": {
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
