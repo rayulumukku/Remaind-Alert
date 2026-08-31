@@ -533,11 +533,21 @@ chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => 
 
 // Broadcast helper for real-time React dashboard sync
 function broadcastToDashboard() {
-    chrome.tabs.query({ url: "http://localhost:5173/*" }, (tabs) => {
+    chrome.tabs.query({}, (tabs) => {
         if (chrome.runtime.lastError || !tabs || tabs.length === 0) return;
 
+        // Filter tabs running ResumeFlow (localhost, 127.0.0.1, or custom ports)
+        const dashboardTabs = tabs.filter(tab => {
+            if (!tab.url) return false;
+            return tab.url.includes('localhost:') || tab.url.includes('127.0.0.1:') || tab.url.includes('resumeflow');
+        });
+
+        if (dashboardTabs.length === 0) return;
+
         chrome.storage.local.get(['sessionLogs'], (localResult) => {
-            const activeList = Object.keys(activeSessions).map(tabId => ({
+            if (chrome.runtime.lastError) return;
+
+            const activeList = Object.keys(activeSessions || {}).map(tabId => ({
                 id: 'as-' + tabId,
                 tabId: parseInt(tabId),
                 tab_url: activeSessions[tabId].url,
@@ -553,18 +563,27 @@ function broadcastToDashboard() {
 
             const payload = {
                 savedJourneys: savedJourneys || [],
-                sessionLogs: localResult.sessionLogs || [],
+                sessionLogs: (localResult && localResult.sessionLogs) || [],
                 activeSessions: activeList
             };
 
-            tabs.forEach(tab => {
-                chrome.tabs.sendMessage(tab.id, {
-                    action: 'dashboardUpdate',
-                    data: payload
-                }).catch(err => {
-                    // Suppress error if content script not loaded on this tab yet
-                });
+            dashboardTabs.forEach(tab => {
+                if (!tab.id) return;
+                try {
+                    chrome.tabs.sendMessage(tab.id, {
+                        action: 'dashboardUpdate',
+                        data: payload
+                    }, () => {
+                        // Suppress lastError if content script not present
+                        if (chrome.runtime.lastError) {
+                            // Intentionally ignored
+                        }
+                    });
+                } catch {
+                    // Suppress unhandled exceptions
+                }
             });
         });
     });
 }
+

@@ -1,6 +1,6 @@
--- Create tables for ResumeFlow
+-- Create tables for ResumeFlow Intent Recovery System
 
--- Categories table
+-- 1. Categories table
 CREATE TABLE IF NOT EXISTS public.categories (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(255) NOT NULL UNIQUE,
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS public.categories (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Users table
+-- 2. Users table
 CREATE TABLE IF NOT EXISTS public.users (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     email VARCHAR(255) UNIQUE NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS public.users (
     settings JSONB DEFAULT '{"theme": "dark", "notification_preferences": {"email": false, "browser": true, "mobile_push": true}}'::jsonb
 );
 
--- Journeys table
+-- 3. Journeys table
 CREATE TABLE IF NOT EXISTS public.journeys (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES public.users(id) ON DELETE CASCADE,
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS public.journeys (
     tags TEXT[] DEFAULT '{}'::text[]
 );
 
--- Sessions table
+-- 4. Sessions table
 CREATE TABLE IF NOT EXISTS public.sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     journey_id UUID REFERENCES public.journeys(id) ON DELETE CASCADE,
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS public.sessions (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Reminders table
+-- 5. Reminders table
 CREATE TABLE IF NOT EXISTS public.reminders (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     journey_id UUID REFERENCES public.journeys(id) ON DELETE CASCADE,
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS public.reminders (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Notifications table
+-- 6. Notifications table
 CREATE TABLE IF NOT EXISTS public.notifications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES public.users(id) ON DELETE CASCADE,
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS public.notifications (
     read_at TIMESTAMP WITH TIME ZONE
 );
 
--- Analytics table
+-- 7. Analytics table
 CREATE TABLE IF NOT EXISTS public.analytics (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES public.users(id) ON DELETE CASCADE,
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS public.analytics (
     timestamp TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Infert default categories
+-- Insert default categories
 INSERT INTO public.categories (name, icon_key, color_hex) VALUES
 ('Learning', 'school', '#b0c6ff'),
 ('Coding', 'code', '#ecb2ff'),
@@ -89,3 +89,4 @@ CREATE INDEX IF NOT EXISTS idx_sessions_journey_id ON public.sessions(journey_id
 CREATE INDEX IF NOT EXISTS idx_reminders_journey_id ON public.reminders(journey_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user_id ON public.notifications(user_id);
 CREATE INDEX IF NOT EXISTS idx_analytics_user_id ON public.analytics(user_id);
+

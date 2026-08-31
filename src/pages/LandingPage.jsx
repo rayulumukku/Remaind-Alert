@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import logoImg from '../assets/logo.png';
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -23,8 +24,8 @@ export default function LandingPage() {
       <header className="fixed top-0 w-full z-50 bg-[#050505]/70 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
         <div className="flex justify-between items-center h-16 px-6 max-w-7xl mx-auto w-full">
           <div className="flex items-center gap-8">
-            <span className="font-headline-lg text-headline-lg font-bold text-[#b0c6ff] drop-shadow-[0_0_8px_rgba(176,198,255,0.4)] flex items-center gap-2">
-              <img src="/src/assets/logo.png" className="w-6 h-6 object-contain" alt="" />
+            <span className="font-headline-lg text-headline-lg font-bold text-[#b0c6ff] drop-shadow-[0_0_8px_rgba(176,198,255,0.4)] flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+              <img src={logoImg} className="w-6 h-6 object-contain" alt="ResumeFlow Logo" />
               ResumeFlow
             </span>
             <nav className="hidden md:flex items-center gap-6">
@@ -35,7 +36,7 @@ export default function LandingPage() {
             </nav>
           </div>
           <div className="flex items-center gap-4">
-            <button onClick={handleLaunch} className="hidden md:flex px-4 py-2 font-label-mono text-xs text-[#b0c6ff] hover:bg-[#b0c6ff]/10 rounded transition-all cursor-pointer">Sign In</button>
+            <button onClick={() => navigate('/auth')} className="hidden md:flex px-4 py-2 font-label-mono text-xs text-[#b0c6ff] hover:bg-[#b0c6ff]/10 rounded transition-all cursor-pointer">Sign In</button>
             <button onClick={handleLaunch} className="px-6 py-2 electric-flow font-label-mono text-xs text-[#002d6f] rounded font-bold scale-105 active:scale-95 transition-transform cursor-pointer">Get Started</button>
           </div>
         </div>
@@ -330,8 +331,8 @@ export default function LandingPage() {
       <footer className="bg-[#0e0e0e] border-t border-white/5 py-12 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div>
-            <span className="font-headline-lg text-base font-bold text-[#b0c6ff] flex items-center gap-2">
-              <img src="/src/assets/logo.png" className="w-5 h-5 object-contain" alt="" />
+            <span className="font-headline-lg text-base font-bold text-[#b0c6ff] flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+              <img src={logoImg} className="w-5 h-5 object-contain" alt="ResumeFlow Logo" />
               ResumeFlow
             </span>
             <p className="text-[#c2c6d8] text-xs mt-1">Intent recovery for high-momentum teams.</p>
@@ -342,3 +343,4 @@ export default function LandingPage() {
     </div>
   );
 }
+

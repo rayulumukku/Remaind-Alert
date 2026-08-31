@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { useIntent } from '../App';
+import { useState, useEffect } from 'react';
+import { useIntent } from '../context/IntentContext';
 
 export default function Settings() {
+
   const { supabaseConnected, configureSupabase, addNotification } = useIntent();
 
   useEffect(() => {
@@ -12,18 +13,23 @@ export default function Settings() {
   const [sbKey, setSbKey] = useState(localStorage.getItem('supabase_key') || import.meta.env.VITE_SUPABASE_KEY || '');
   const [extId, setExtId] = useState(localStorage.getItem('extension_id') || import.meta.env.VITE_EXTENSION_ID || 'lghdfjdhckejdksjldkfjsldfkjsldfk');
   
-  const [notifBrowser, setNotifBrowser] = useState(true);
-  const [notifMobile, setNotifMobile] = useState(true);
-  const [notifEmail, setNotifEmail] = useState(false);
+  const [notifBrowser, setNotifBrowser] = useState(() => localStorage.getItem('resumeflow_notif_browser') !== 'false');
+  const [notifMobile, setNotifMobile] = useState(() => localStorage.getItem('resumeflow_notif_mobile') !== 'false');
+  const [notifEmail, setNotifEmail] = useState(() => localStorage.getItem('resumeflow_notif_email') === 'true');
 
-  const [inactivityLimit, setInactivityLimit] = useState('7200');
-  const [excludedDomainList, setExcludedDomainList] = useState('chrome://, edge://, localhost:3000');
+  const [inactivityLimit, setInactivityLimit] = useState(() => localStorage.getItem('resumeflow_inactivity_limit') || '7200');
+  const [excludedDomainList, setExcludedDomainList] = useState(() => localStorage.getItem('resumeflow_excluded_domains') || 'chrome://, edge://, localhost:3000');
 
   const handleSaveSettings = (e) => {
     e.preventDefault();
     // Configure Supabase
     configureSupabase(sbUrl, sbKey);
     localStorage.setItem('extension_id', extId);
+    localStorage.setItem('resumeflow_notif_browser', String(notifBrowser));
+    localStorage.setItem('resumeflow_notif_mobile', String(notifMobile));
+    localStorage.setItem('resumeflow_notif_email', String(notifEmail));
+    localStorage.setItem('resumeflow_inactivity_limit', inactivityLimit);
+    localStorage.setItem('resumeflow_excluded_domains', excludedDomainList);
     
     // Sync credentials to Chrome Extension via custom event or direct runtime
     if (extId && typeof window !== 'undefined') {
@@ -36,7 +42,6 @@ export default function Settings() {
           }, (response) => {
             const err = window.chrome.runtime.lastError;
             if (err) {
-              console.warn("Direct extension sync not allowed. Falling back to event trigger.");
               // Trigger custom event fallback
               triggerEventSync();
             } else if (response && response.success) {
@@ -46,11 +51,11 @@ export default function Settings() {
         } else {
           triggerEventSync();
         }
-      } catch (err) {
+      } catch {
         triggerEventSync();
       }
     } else {
-      addNotification("System configurations updated.");
+      addNotification("System configurations saved.");
     }
   };
 
@@ -175,7 +180,7 @@ export default function Settings() {
                   type="checkbox" 
                   checked={notifBrowser} 
                   onChange={(e) => setNotifBrowser(e.target.checked)}
-                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0"
+                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0 cursor-pointer"
                 />
               </label>
 
@@ -185,7 +190,7 @@ export default function Settings() {
                   type="checkbox" 
                   checked={notifMobile} 
                   onChange={(e) => setNotifMobile(e.target.checked)}
-                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0"
+                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0 cursor-pointer"
                 />
               </label>
 
@@ -195,7 +200,7 @@ export default function Settings() {
                   type="checkbox" 
                   checked={notifEmail} 
                   onChange={(e) => setNotifEmail(e.target.checked)}
-                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0"
+                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0 cursor-pointer"
                 />
               </label>
             </div>
@@ -218,3 +223,4 @@ export default function Settings() {
     </div>
   );
 }
+

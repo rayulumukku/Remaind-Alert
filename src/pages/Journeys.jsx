@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useIntent } from '../App';
+import { useState, useEffect } from 'react';
+import { useIntent } from '../context/IntentContext';
 
 export default function Journeys() {
   const { journeys, resumeJourney, snoozeJourney, deleteJourney, completeJourney } = useIntent();
@@ -70,103 +70,118 @@ export default function Journeys() {
             <p className="text-sm text-[#c2c6d8]">No journeys found matching status "{filter}".</p>
           </div>
         ) : (
-          filteredJourneys.map(journey => (
-            <div key={journey.id} className="glass-card rounded-2xl overflow-hidden flex flex-col group border border-white/5">
-              {/* Thumbnail header */}
-              <div className="relative h-44 overflow-hidden">
-                <img 
-                  alt={journey.title} 
-                  className="w-full h-full object-cover blur-sm scale-110 group-hover:scale-100 transition-transform duration-700 opacity-60" 
-                  src={journey.thumbnail_url}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent"></div>
-                
-                {/* Badges */}
-                <div className="absolute top-4 left-4 flex gap-2">
-                  <span className={`px-3 py-0.5 rounded-full font-label-mono text-[9px] tracking-widest border ${getCategoryColor(journey.category)}`}>
-                    {journey.category.toUpperCase()}
-                  </span>
-                  <span className="bg-[#131313]/60 backdrop-blur-md text-[#c2c6d8] px-3 py-0.5 rounded-full font-label-mono text-[9px] border border-white/10 uppercase">
-                    {(() => { try { return new URL(journey.start_url).hostname.replace('www.', ''); } catch(e) { return 'unknown'; } })()}
-                  </span>
-                </div>
+          filteredJourneys.map(journey => {
+            const progress = journey.progress_pct ?? journey.progressPct ?? 0;
+            let domainDisplay = journey.start_url || journey.url || '';
+            try {
+              domainDisplay = new URL(domainDisplay).hostname.replace('www.', '');
+            } catch {
+              domainDisplay = 'link';
+            }
 
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="font-headline-lg text-base font-bold text-white leading-tight truncate">
-                    {journey.title}
-                  </h3>
-                </div>
-              </div>
+            const activeDate = new Date(journey.last_active_at || journey.lastActiveAt || 0);
+            const dateDisplay = isNaN(activeDate.getTime()) || activeDate.getTime() === 0 ? 'Recently' : activeDate.toLocaleDateString();
 
-              {/* Card Body */}
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#c2c6d8] flex items-center gap-1">
-                      <span className="material-symbols-outlined text-xs">schedule</span>
-                      Active: {new Date(journey.last_active_at).toLocaleDateString()}
+            return (
+              <div key={journey.id} className="glass-card rounded-2xl overflow-hidden flex flex-col group border border-white/5">
+                {/* Thumbnail header */}
+                <div className="relative h-44 overflow-hidden">
+                  <img 
+                    alt={journey.title} 
+                    className="w-full h-full object-cover blur-sm scale-110 group-hover:scale-100 transition-transform duration-700 opacity-60" 
+                    src={journey.thumbnail_url || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop'} 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent"></div>
+                  
+                  {/* Badges */}
+                  <div className="absolute top-4 left-4 flex gap-2">
+                    <span className={`px-3 py-0.5 rounded-full font-label-mono text-[9px] tracking-widest border ${getCategoryColor(journey.category)}`}>
+                      {(journey.category || 'Research').toUpperCase()}
                     </span>
-                    <span className="text-[#b0c6ff] font-label-mono text-[10px] tracking-widest uppercase">
-                      {journey.progress_pct}% complete
+                    <span className="bg-[#131313]/60 backdrop-blur-md text-[#c2c6d8] px-3 py-0.5 rounded-full font-label-mono text-[9px] border border-white/10 uppercase">
+                      {domainDisplay}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                    <div 
-                      className={`h-full ${getProgressColor(journey.category)} transition-all duration-1000`} 
-                      style={{ width: `${journey.progress_pct}%` }}
-                    ></div>
+
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <h3 className="font-headline-lg text-base font-bold text-white leading-tight truncate">
+                      {journey.title}
+                    </h3>
                   </div>
                 </div>
 
-                {/* Actions */}
-                <div className="flex items-center justify-between gap-3">
-                  {journey.status !== 'completed' ? (
-                    <button 
-                      onClick={() => resumeJourney(journey.id)}
-                      className="flex-1 electric-flow text-[#002d6f] font-bold py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-all text-xs cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-sm">play_arrow</span>
-                      <span className="font-label-mono">RESUME</span>
-                    </button>
-                  ) : (
-                    <div className="flex-1 py-2 px-4 rounded-lg bg-[#b0c6ff]/10 text-[#b0c6ff] font-label-mono text-center text-xs border border-[#b0c6ff]/20">
-                      COMPLETED
+                {/* Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#c2c6d8] flex items-center gap-1">
+                        <span className="material-symbols-outlined text-xs">schedule</span>
+                        Active: {dateDisplay}
+                      </span>
+                      <span className="text-[#b0c6ff] font-label-mono text-[10px] tracking-widest uppercase">
+                        {progress}% complete
+                      </span>
                     </div>
-                  )}
+                    <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                      <div 
+                        className={`h-full ${getProgressColor(journey.category)} transition-all duration-1000`} 
+                        style={{ width: `${progress}%` }}
+                      ></div>
+                    </div>
+                  </div>
 
-                  <div className="flex gap-2">
-                    {journey.status !== 'completed' && (
-                      <>
-                        <button 
-                          onClick={() => snoozeJourney(journey.id)}
-                          className="p-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[#c2c6d8] hover:text-[#00dbe9] border border-white/5 transition-colors cursor-pointer" 
-                          title="Snooze Reminder"
-                        >
-                          <span className="material-symbols-outlined text-base">snooze</span>
-                        </button>
-                        <button 
-                          onClick={() => completeJourney(journey.id)}
-                          className="p-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[#c2c6d8] hover:text-[#b0c6ff] border border-white/5 transition-colors cursor-pointer" 
-                          title="Mark Complete"
-                        >
-                          <span className="material-symbols-outlined text-base">check_circle</span>
-                        </button>
-                      </>
+
+                  {/* Actions */}
+                  <div className="flex items-center justify-between gap-3">
+                    {journey.status !== 'completed' ? (
+                      <button 
+                        onClick={() => resumeJourney(journey.id)}
+                        className="flex-1 electric-flow text-[#002d6f] font-bold py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-all text-xs cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-sm">play_arrow</span>
+                        <span className="font-label-mono">RESUME</span>
+                      </button>
+                    ) : (
+                      <div className="flex-1 py-2 px-4 rounded-lg bg-[#b0c6ff]/10 text-[#b0c6ff] font-label-mono text-center text-xs border border-[#b0c6ff]/20">
+                        COMPLETED
+                      </div>
                     )}
-                    <button 
-                      onClick={() => deleteJourney(journey.id)}
-                      className="p-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[#c2c6d8] hover:text-[#ffb4ab] border border-white/5 transition-colors cursor-pointer" 
-                      title="Delete Journey"
-                    >
-                      <span className="material-symbols-outlined text-base">delete</span>
-                    </button>
+
+                    <div className="flex gap-2">
+                      {journey.status !== 'completed' && (
+                        <>
+                          <button 
+                            onClick={() => snoozeJourney(journey.id)}
+                            className="p-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[#c2c6d8] hover:text-[#00dbe9] border border-white/5 transition-colors cursor-pointer" 
+                            title="Snooze Reminder"
+                          >
+                            <span className="material-symbols-outlined text-base">snooze</span>
+                          </button>
+                          <button 
+                            onClick={() => completeJourney(journey.id)}
+                            className="p-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[#c2c6d8] hover:text-[#b0c6ff] border border-white/5 transition-colors cursor-pointer" 
+                            title="Mark Complete"
+                          >
+                            <span className="material-symbols-outlined text-base">check_circle</span>
+                          </button>
+                        </>
+                      )}
+                      <button 
+                        onClick={() => deleteJourney(journey.id)}
+                        className="p-2.5 bg-white/5 hover:bg-white/10 rounded-lg text-[#c2c6d8] hover:text-[#ffb4ab] border border-white/5 transition-colors cursor-pointer" 
+                        title="Delete Journey"
+                      >
+                        <span className="material-symbols-outlined text-base">delete</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>
   );
 }
+

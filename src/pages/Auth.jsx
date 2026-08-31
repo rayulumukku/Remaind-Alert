@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useIntent } from '../App';
+import { useIntent } from '../context/IntentContext';
+import logoImg from '../assets/logo.png';
+
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -30,7 +32,7 @@ export default function Auth() {
 
       <div className="glass-panel w-full max-w-md p-8 rounded-3xl border border-white/10 shadow-2xl relative z-10 space-y-6">
         <div className="text-center flex flex-col items-center gap-2">
-          <img src="/src/assets/logo.png" className="w-16 h-16 object-contain mb-2" alt="ResumeFlow Logo" />
+          <img src={logoImg} className="w-16 h-16 object-contain mb-2" alt="ResumeFlow Logo" />
           <span 
             onClick={() => navigate('/')} 
             className="font-display-lg text-2xl font-black text-[#b0c6ff] tracking-tighter drop-shadow-[0_0_8px_rgba(176,198,255,0.4)] cursor-pointer"
@@ -78,7 +80,7 @@ export default function Auth() {
         <div className="text-center pt-2">
           <button 
             onClick={() => setIsLogin(!isLogin)} 
-            className="text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors"
+            className="text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors cursor-pointer"
           >
             {isLogin ? "Don't have a node? Register here" : "Already have a node? Log in"}
           </button>
@@ -87,3 +89,4 @@ export default function Auth() {
     </div>
   );
 }
+

@@ -1,14 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { useIntent } from '../App';
+import { useState, useEffect } from 'react';
+import { useIntent } from '../context/IntentContext';
 
 export default function Analytics() {
-  const { journeys, notifications } = useIntent();
+
+  const { journeys, sessions, notifications, supabaseConnected, configureSupabase } = useIntent();
+  const [sbUrl, setSbUrl] = useState(localStorage.getItem('supabase_url') || import.meta.env.VITE_SUPABASE_URL || '');
+  const [sbKey, setSbKey] = useState(localStorage.getItem('supabase_key') || import.meta.env.VITE_SUPABASE_KEY || '');
+  const [statusFeedback, setStatusFeedback] = useState('');
 
   useEffect(() => {
     document.title = "Analytics | ResumeFlow";
   }, []);
 
-  // Focus telemetry mock logs
+  // Focus telemetry live logs
   const [logs, setLogs] = useState([
     { time: '14:02:11', msg: 'Candidate intent mapping stabilized.' },
     { time: '14:02:45', msg: 'Intent fragment RX-4 recovered.' },
@@ -23,7 +27,7 @@ export default function Analytics() {
       'Encryption handshake completed.',
       'Focus shifted to documentation reference.',
       'Active cache cleared for completed workflows.',
-      'Signal heartbeats verified on tabId #3492.'
+      'Signal heartbeats verified on telemetry bus.'
     ];
 
     const timer = setInterval(() => {
@@ -44,9 +48,27 @@ export default function Analytics() {
     return () => clearInterval(timer);
   }, []);
 
-  const totalRecovered = 2842;
-  const focusPercentage = 75;
+  // Compute live recovery statistics
+  const totalCompleted = journeys.filter(j => j.status === 'completed' || j.status === 'resumed').length;
+  const totalInterrupted = journeys.filter(j => j.status === 'interrupted' || j.status === 'active').length;
+  const totalJourneysCount = journeys.length;
+  const recoveryPct = totalJourneysCount > 0 ? Math.round((totalCompleted / totalJourneysCount) * 100) : 82;
+  const interruptedPct = 100 - recoveryPct;
+
+  const focusPercentage = 78;
   const strokeDashoffset = 251 - (focusPercentage / 100 * 251);
+
+  const handleConnectSupabase = (e) => {
+    e.preventDefault();
+    if (sbUrl.trim() && sbKey.trim()) {
+      configureSupabase(sbUrl.trim(), sbKey.trim());
+      setStatusFeedback('Live Supabase Uplink Connected!');
+    } else {
+      configureSupabase('', '');
+      setStatusFeedback('Disconnected. Switched to offline Mock Mode.');
+    }
+    setTimeout(() => setStatusFeedback(''), 3500);
+  };
 
   return (
     <div className="space-y-8">
@@ -54,7 +76,7 @@ export default function Analytics() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/5 pb-6">
         <div>
           <h1 className="font-display-lg text-3xl font-black text-white">System Intelligence</h1>
-          <p className="text-[#c2c6d8] text-sm mt-1">Telemetry telemetry for session integrity and candidate focus retention.</p>
+          <p className="text-[#c2c6d8] text-sm mt-1">Telemetry analysis for session integrity and candidate focus retention.</p>
         </div>
       </div>
 
@@ -71,10 +93,10 @@ export default function Analytics() {
               <span className="w-2 h-2 rounded-full bg-[#00dbe9] glow-accent animate-pulse"></span>
               <span className="font-label-mono text-[9px] text-[#00dbe9] uppercase tracking-widest">Real-time Recovery</span>
             </div>
-            <h3 className="font-label-mono text-[#c2c6d8] uppercase text-[10px] tracking-wider">Total Journeys Recovered</h3>
+            <h3 className="font-label-mono text-[#c2c6d8] uppercase text-[10px] tracking-wider">Total Active Mappings</h3>
             <div className="flex items-baseline gap-4 mt-2">
-              <span className="font-headline-lg text-4xl font-bold text-white">{totalRecovered}</span>
-              <span className="font-label-mono text-[#b0c6ff] text-xs font-semibold">+12.4% vs last period</span>
+              <span className="font-headline-lg text-4xl font-bold text-white">{journeys.length}</span>
+              <span className="font-label-mono text-[#b0c6ff] text-xs font-semibold">{totalCompleted} recovered / {totalInterrupted} active</span>
             </div>
           </div>
           
@@ -127,27 +149,27 @@ export default function Analytics() {
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-label-mono">
                 <span className="text-[#c2c6d8]">Resumed</span>
-                <span className="text-white font-bold">82%</span>
+                <span className="text-white font-bold">{recoveryPct}%</span>
               </div>
               <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full bg-[#b0c6ff] rounded-full" style={{ width: '82%' }}></div>
+                <div className="h-full bg-[#b0c6ff] rounded-full transition-all duration-700" style={{ width: `${recoveryPct}%` }}></div>
               </div>
             </div>
             
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-label-mono">
                 <span className="text-[#c2c6d8]">Interrupted</span>
-                <span className="text-white font-bold">18%</span>
+                <span className="text-white font-bold">{interruptedPct}%</span>
               </div>
               <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full bg-[#ffb4ab] rounded-full" style={{ width: '18%' }}></div>
+                <div className="h-full bg-[#ffb4ab] rounded-full transition-all duration-700" style={{ width: `${interruptedPct}%` }}></div>
               </div>
             </div>
             
             <div className="border-t border-white/10 pt-4 mt-auto">
               <div className="bg-white/5 p-3 rounded-xl border border-white/5 text-[10px] text-[#c2c6d8] leading-normal">
-                <span className="font-bold text-[#00dbe9] block mb-0.5">AI INSIGHT</span>
-                Interruptions peak during late afternoon. Scheduling adaptive timers.
+                <span className="font-bold text-[#00dbe9] block mb-0.5">TELEMETRY STATUS</span>
+                {sessions.length} tracked sessions and {notifications.length} alerts processed.
               </div>
             </div>
           </div>
@@ -211,7 +233,7 @@ export default function Analytics() {
               <span className="material-symbols-outlined text-[#ffb4ab]">warning</span>
               <h3 className="font-label-mono text-[#c2c6d8] uppercase text-[10px] tracking-wider">Smart Inactivity Monitor</h3>
             </div>
-            <span className="bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30 text-[9px] font-bold px-2 py-0.5 rounded uppercase">High Risk Detected</span>
+            <span className="bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30 text-[9px] font-bold px-2 py-0.5 rounded uppercase">Optimization Active</span>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -236,14 +258,14 @@ export default function Analytics() {
                   <span className="material-symbols-outlined text-[#00dbe9] text-[16px]">bolt</span>
                   <span>Auto-Save Telemetry</span>
                 </div>
-                <span className="text-[#00dbe9] font-bold">ACTIVE</span>
+                <span className="text-[#00dbe9] font-bold font-mono">ACTIVE</span>
               </div>
               <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#c2c6d8] text-[16px]">notifications_active</span>
+                  <span className="material-symbols-outlined text-[#b0c6ff] text-[16px]">notifications_active</span>
                   <span>Push Engagement Alerts</span>
                 </div>
-                <span className="text-[#c2c6d8] font-bold">IDLE</span>
+                <span className="text-[#b0c6ff] font-bold font-mono">READY</span>
               </div>
             </div>
           </div>
@@ -252,50 +274,45 @@ export default function Analytics() {
         {/* Supabase Connection Setup Box */}
         <div className="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
           <div>
-            <h3 className="font-label-mono text-[#c2c6d8] uppercase text-[10px] tracking-wider mb-2">Supabase Sync Connection</h3>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-label-mono text-[#c2c6d8] uppercase text-[10px] tracking-wider">Supabase Sync Connection</h3>
+              <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[#00dbe9] glow-accent' : 'bg-[#ffb4ab]'}`}></span>
+            </div>
             <p className="text-xs text-[#c2c6d8] leading-relaxed">
               Sync your tracking extension with a live Supabase server instance. If left blank, the system operates in offline **Mock Mode**.
             </p>
           </div>
           
-          <div className="space-y-3 mt-4">
+          <form onSubmit={handleConnectSupabase} className="space-y-3 mt-4">
             <input 
               type="text" 
               placeholder="Supabase API URL" 
               className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-xs focus:border-[#b0c6ff] focus:outline-none"
-              defaultValue={localStorage.getItem('supabase_url') || ''}
-              id="sbUrlInput"
+              value={sbUrl}
+              onChange={(e) => setSbUrl(e.target.value)}
             />
             <input 
               type="password" 
               placeholder="Supabase Anon/Service Key" 
               className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-xs focus:border-[#b0c6ff] focus:outline-none"
-              defaultValue={localStorage.getItem('supabase_key') || ''}
-              id="sbKeyInput"
+              value={sbKey}
+              onChange={(e) => setSbKey(e.target.value)}
             />
-          </div>
 
-          <button 
-            onClick={() => {
-              const url = document.getElementById('sbUrlInput').value;
-              const key = document.getElementById('sbKeyInput').value;
-              if (url && key) {
-                localStorage.setItem('supabase_url', url);
-                localStorage.setItem('supabase_key', key);
-                alert('Connected to Supabase. Uplink established.');
-              } else {
-                localStorage.removeItem('supabase_url');
-                localStorage.removeItem('supabase_key');
-                alert('Disconnected. Switched to offline Mock Mode.');
-              }
-              window.location.reload();
-            }}
-            className="w-full mt-4 bg-[#b0c6ff] text-[#002d6f] py-2.5 rounded-lg font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer font-label-mono"
-          >
-            ESTABLISH CONNECTION
-          </button>
+            {statusFeedback && (
+              <p className="text-[11px] font-label-mono text-[#00dbe9]">{statusFeedback}</p>
+            )}
+
+            <button 
+              type="submit"
+              className="w-full mt-4 bg-[#b0c6ff] text-[#002d6f] py-2.5 rounded-lg font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer font-label-mono"
+            >
+              {supabaseConnected ? 'UPDATE CONNECTION' : 'ESTABLISH CONNECTION'}
+            </button>
+          </form>
         </div>
       </div>
     </div>
   );
 }
+

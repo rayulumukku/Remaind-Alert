@@ -1,9 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { useIntent } from '../App';
+import { useState, useEffect } from 'react';
+import { useIntent } from '../context/IntentContext';
 
 export default function Timeline() {
+
   const { sessions, journeys, resumeJourney } = useIntent();
   const [selectedSession, setSelectedSession] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [selectedRange, setSelectedRange] = useState('7_DAYS');
 
   useEffect(() => {
     document.title = "Timeline | ResumeFlow";
@@ -22,6 +25,12 @@ export default function Timeline() {
     return journey ? journey.category : 'Research';
   };
 
+  const filteredSessions = sessions.filter(session => {
+    if (selectedCategory === 'ALL') return true;
+    const cat = getSessionCategory(session.journey_id);
+    return cat.toLowerCase() === selectedCategory.toLowerCase();
+  });
+
   return (
     <div className="space-y-8 relative overflow-hidden">
       {/* Filters and Header */}
@@ -33,11 +42,25 @@ export default function Timeline() {
         </div>
         
         <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-          <button className="px-4 py-2 border border-white/10 rounded-full font-label-mono text-[9px] text-[#c2c6d8] hover:border-[#b0c6ff] hover:text-[#b0c6ff] flex items-center gap-1.5 transition-all shrink-0 cursor-pointer">
-            <span className="material-symbols-outlined text-xs">filter_list</span> FILTER: ALL_SESSIONS
-          </button>
-          <button className="px-4 py-2 border border-white/10 rounded-full font-label-mono text-[9px] text-[#c2c6d8] hover:border-[#00dbe9] hover:text-[#00dbe9] flex items-center gap-1.5 transition-all shrink-0 cursor-pointer">
-            <span className="material-symbols-outlined text-xs">calendar_today</span> RANGE: 7_DAYS
+          <div className="flex gap-1 bg-[#1c1b1b] p-1 rounded-full border border-white/10">
+            {['ALL', 'Learning', 'Coding', 'Research'].map(cat => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1 rounded-full font-label-mono text-[9px] uppercase transition-all cursor-pointer ${
+                  selectedCategory === cat ? 'bg-[#b0c6ff] text-[#002d6f] font-bold' : 'text-[#c2c6d8] hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <button 
+            onClick={() => setSelectedRange(prev => prev === '7_DAYS' ? '30_DAYS' : '7_DAYS')}
+            className="px-4 py-2 border border-white/10 rounded-full font-label-mono text-[9px] text-[#c2c6d8] hover:border-[#00dbe9] hover:text-[#00dbe9] flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-xs">calendar_today</span> RANGE: {selectedRange}
           </button>
         </div>
       </div>
@@ -49,10 +72,10 @@ export default function Timeline() {
 
         {/* Timeline Entries */}
         <div className="space-y-12">
-          {sessions.length === 0 ? (
-            <p className="text-center text-sm text-[#c2c6d8] py-16">No session streams captured.</p>
+          {filteredSessions.length === 0 ? (
+            <p className="text-center text-sm text-[#c2c6d8] py-16 font-mono">No session streams found for selected filters.</p>
           ) : (
-            sessions.map((session, index) => {
+            filteredSessions.map((session, index) => {
               const isEven = index % 2 === 0;
               const category = getSessionCategory(session.journey_id);
               
@@ -198,7 +221,10 @@ export default function Timeline() {
           <div className="p-6 bg-[#201f1f] border-t border-white/5 flex gap-3">
             <button 
               onClick={() => {
-                resumeJourney(selectedSession.journey_id);
+                if (selectedSession.tab_url) {
+                  window.open(selectedSession.tab_url, '_blank', 'noopener,noreferrer');
+                }
+                resumeJourney(selectedSession.journey_id, false);
                 setSelectedSession(null);
               }}
               className="flex-1 py-3 bg-[#b0c6ff] text-[#002d6f] font-label-mono rounded-xl hover:shadow-[0_0_15px_rgba(176,198,255,0.4)] transition-all font-bold cursor-pointer text-sm"
@@ -211,3 +237,4 @@ export default function Timeline() {
     </div>
   );
 }
+

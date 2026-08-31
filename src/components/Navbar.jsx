@@ -1,14 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useIntent } from '../App';
+import { useIntent } from '../context/IntentContext';
+import logoImg from '../assets/logo.png';
 
 export default function Navbar({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { notifications, markAllNotificationsRead, addNewJourney } = useIntent();
+  const { journeys, notifications, markAllNotificationsRead, addNewJourney, resumeJourney } = useIntent();
   const [showNotifMenu, setShowNotifMenu] = useState(false);
   const [showNewJourneyModal, setShowNewJourneyModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchResults, setShowSearchResults] = useState(false);
   const notifRef = useRef(null);
+  const searchRef = useRef(null);
 
   // Form states for new journey
   const [newTitle, setNewTitle] = useState('');
@@ -17,18 +21,27 @@ export default function Navbar({ children }) {
 
   const unreadNotifs = notifications.filter(n => !n.read_at);
 
-  // Close notification dropdown when clicking outside
+  const searchFilteredJourneys = searchQuery.trim()
+    ? journeys.filter(j => 
+        j.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        j.category?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        j.start_url?.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : [];
+
+  // Close notification & search dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (notifRef.current && !notifRef.current.contains(e.target)) {
         setShowNotifMenu(false);
       }
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setShowSearchResults(false);
+      }
     };
-    if (showNotifMenu) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
+    document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showNotifMenu]);
+  }, []);
 
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
@@ -47,6 +60,7 @@ export default function Navbar({ children }) {
     navigate('/journeys');
   };
 
+
   return (
     <div className="min-h-screen bg-[#050505] text-[#e5e2e1] antialiased">
       {/* 1. TopAppBar */}
@@ -56,21 +70,70 @@ export default function Navbar({ children }) {
             className="font-headline-lg text-[20px] font-bold text-[#b0c6ff] cursor-pointer drop-shadow-[0_0_8px_rgba(176,198,255,0.4)] flex items-center gap-2"
             onClick={() => navigate('/')}
           >
-            <img src="/src/assets/logo.png" className="w-6 h-6 object-contain" alt="" />
+            <img src={logoImg} className="w-6 h-6 object-contain" alt="ResumeFlow Logo" />
             ResumeFlow
           </span>
         </div>
         
         {/* Search */}
-        <div className="hidden md:flex flex-1 max-w-md mx-8">
+        <div className="hidden md:flex flex-1 max-w-md mx-8 relative" ref={searchRef}>
           <div className="relative w-full">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#c2c6d8] text-sm">search</span>
             <input 
-              className="w-full bg-[#1c1b1b] border border-white/5 rounded-lg py-1.5 pl-10 pr-4 font-body-sm text-[#e5e2e1] focus:outline-none focus:border-[#b0c6ff] transition-all" 
-              placeholder="Search journeys or active signals..." 
+              className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg py-1.5 pl-10 pr-4 font-body-sm text-[#e5e2e1] focus:outline-none focus:border-[#b0c6ff] transition-all" 
+              placeholder="Search journeys, tags, or URLs..." 
               type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setShowSearchResults(true);
+              }}
+              onFocus={() => setShowSearchResults(true)}
             />
+            {searchQuery && (
+              <button 
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#c2c6d8] hover:text-white text-xs"
+              >
+                <span className="material-symbols-outlined text-xs">close</span>
+              </button>
+            )}
           </div>
+
+          {showSearchResults && searchQuery.trim() && (
+            <div className="absolute top-full left-0 right-0 mt-2 glass-panel rounded-xl border border-white/10 shadow-2xl overflow-hidden z-50 max-h-72 overflow-y-auto p-2 space-y-1">
+              {searchFilteredJourneys.length === 0 ? (
+                <div className="p-3 text-xs text-[#c2c6d8] text-center font-mono">No matching journeys found</div>
+              ) : (
+                searchFilteredJourneys.map(j => (
+                  <div 
+                    key={j.id}
+                    onClick={() => {
+                      setShowSearchResults(false);
+                      setSearchQuery('');
+                      navigate('/journeys');
+                    }}
+                    className="p-2.5 hover:bg-white/10 rounded-lg flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-white truncate">{j.title}</p>
+                      <p className="text-[10px] text-[#c2c6d8]/70 truncate font-mono">{j.start_url || j.url}</p>
+                    </div>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        resumeJourney(j.id);
+                        setShowSearchResults(false);
+                      }}
+                      className="px-2 py-1 bg-[#b0c6ff] text-[#002d6f] rounded text-[10px] font-bold font-label-mono shrink-0 hover:brightness-110"
+                    >
+                      RESUME
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
         </div>
 
         {/* TopBar Actions */}
@@ -83,6 +146,7 @@ export default function Navbar({ children }) {
                 setShowNotifMenu(!showNotifMenu);
                 if (!showNotifMenu) markAllNotificationsRead();
               }}
+              title="Notifications"
             >
               notifications
               {unreadNotifs.length > 0 && (
@@ -94,26 +158,30 @@ export default function Navbar({ children }) {
               <div className="absolute right-0 mt-3 w-80 glass-panel rounded-xl overflow-hidden shadow-2xl border border-white/10 z-[100] p-4 space-y-3">
                 <div className="flex justify-between items-center border-b border-white/5 pb-2">
                   <h4 className="font-label-mono text-xs text-[#b0c6ff] uppercase tracking-widest">Signal Alerts</h4>
-                  <button className="text-[10px] text-[#c2c6d8] hover:underline" onClick={() => setShowNotifMenu(false)}>Close</button>
+                  <button className="text-[10px] text-[#c2c6d8] hover:underline cursor-pointer" onClick={() => setShowNotifMenu(false)}>Close</button>
                 </div>
-                <div className="space-y-3 max-h-60 overflow-y-auto">
+                <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
                   {notifications.length === 0 ? (
                     <p className="text-[11px] text-[#c2c6d8] text-center py-4">No alert logs received.</p>
                   ) : (
-                    notifications.map(n => (
-                      <div key={n.id} className="p-2 bg-white/5 rounded-lg text-[11px] leading-relaxed border border-white/5">
-                        <p className="text-[#e5e2e1]">{n.message}</p>
-                        <span className="text-[9px] text-[#c2c6d8]/60 mt-1 block">
-                          {new Date(n.sent_at).toLocaleTimeString()}
-                        </span>
-                      </div>
-                    ))
+                    notifications.map(n => {
+                      const d = new Date(n.sent_at || n.sentAt || 0);
+                      const timeStr = isNaN(d.getTime()) || d.getTime() === 0 ? 'Recently' : d.toLocaleTimeString();
+                      return (
+                        <div key={n.id} className="p-2.5 bg-white/5 rounded-lg text-[11px] leading-relaxed border border-white/5">
+                          <p className="text-[#e5e2e1]">{n.message}</p>
+                          <span className="text-[9px] text-[#c2c6d8]/60 mt-1 block font-mono">
+                            {timeStr}
+                          </span>
+                        </div>
+                      );
+                    })
+
                   )}
                 </div>
               </div>
             )}
           </div>
-
 
           <button 
             className="material-symbols-outlined text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors scale-105 active:scale-95 cursor-pointer"
@@ -124,12 +192,13 @@ export default function Navbar({ children }) {
           </button>
 
           <button 
-            className="p-2 text-on-surface-variant hover:text-primary transition-transform scale-105 active:scale-95 cursor-pointer"
+            className="p-1.5 text-on-surface-variant hover:text-primary transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center"
             onClick={() => navigate('/settings')}
             title="Settings"
           >
             <span className="material-symbols-outlined">settings</span>
           </button>
+          
           <div className="w-8 h-8 rounded-full bg-primary-container overflow-hidden border border-white/20 ml-2">
             <img alt="User profile" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop"/>
           </div>
@@ -140,10 +209,10 @@ export default function Navbar({ children }) {
       <aside className="hidden md:flex fixed left-0 top-0 h-full w-64 z-40 bg-[#1c1b1b]/80 backdrop-blur-xl border-r border-white/5 flex-col p-6 pt-20 shadow-2xl">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <img src="/src/assets/logo.png" className="w-8 h-8 object-contain rounded" alt="ResumeFlow Logo" />
+            <img src={logoImg} className="w-8 h-8 object-contain rounded" alt="ResumeFlow Logo" />
             <div>
               <p className="font-headline-lg text-[14px] font-bold text-[#b0c6ff]">ResumeFlow</p>
-              <p className="text-[9px] text-[#c2c6d8] uppercase tracking-widest">Intent Recovery Shell</p>
+              <p className="text-[9px] text-[#c2c6d8] uppercase tracking-widest font-label-mono">Intent Recovery Shell</p>
             </div>
           </div>
 
@@ -180,10 +249,13 @@ export default function Navbar({ children }) {
 
         <div className="mt-auto pt-4 border-t border-white/5 space-y-1">
           <div className="px-3 py-2 text-[10px] text-[#c2c6d8]/60 font-label-mono uppercase tracking-widest">Support Node</div>
-          <a className="flex items-center gap-3 px-3 py-2 text-[#c2c6d8] hover:text-[#b0c6ff] transition-all text-xs" href="#support">
+          <button 
+            onClick={() => navigate('/settings')}
+            className="flex items-center gap-3 px-3 py-2 text-[#c2c6d8] hover:text-[#b0c6ff] transition-all text-xs w-full text-left cursor-pointer"
+          >
             <span className="material-symbols-outlined text-[16px]">help_outline</span>
-            <span>Help Desk</span>
-          </a>
+            <span>Settings & Help</span>
+          </button>
         </div>
       </aside>
 
@@ -216,7 +288,7 @@ export default function Navbar({ children }) {
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
           <div className="glass-panel w-full max-w-md p-6 rounded-2xl border border-white/10 shadow-2xl relative">
             <button 
-              className="absolute top-4 right-4 text-[#c2c6d8] hover:text-white"
+              className="absolute top-4 right-4 text-[#c2c6d8] hover:text-white cursor-pointer"
               onClick={() => setShowNewJourneyModal(false)}
             >
               <span className="material-symbols-outlined">close</span>
@@ -265,7 +337,7 @@ export default function Navbar({ children }) {
 
               <button 
                 type="submit"
-                className="w-full bg-[#b0c6ff] text-[#002d6f] py-3 rounded-xl font-bold hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#b0c6ff]/20 mt-2"
+                className="w-full bg-[#b0c6ff] text-[#002d6f] py-3 rounded-xl font-bold hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#b0c6ff]/20 mt-2 cursor-pointer"
               >
                 Initiate Journey
               </button>
@@ -276,3 +348,4 @@ export default function Navbar({ children }) {
     </div>
   );
 }
+

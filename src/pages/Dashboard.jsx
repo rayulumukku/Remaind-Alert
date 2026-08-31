@@ -1,13 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useIntent } from '../App';
+import { useIntent } from '../context/IntentContext';
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { journeys, sessions, activeSessions, resumeJourney, snoozeJourney, deleteJourney, completeJourney } = useIntent();
+  const { journeys, activeSessions, resumeJourney, deleteJourney } = useIntent();
+  const [nowTime, setNowTime] = useState(() => Date.now());
+  const [temporalRange, setTemporalRange] = useState('24H');
+
 
   useEffect(() => {
     document.title = "Dashboard | ResumeFlow";
+    const timer = setInterval(() => {
+      setNowTime(Date.now());
+    }, 1000);
+    return () => clearInterval(timer);
   }, []);
 
   const activeJourneys = journeys.filter(j => j.status === 'interrupted' || j.status === 'active');
@@ -35,7 +42,7 @@ export default function Dashboard() {
   };
 
   const formatDuration = (seconds) => {
-    if (!seconds) return '0s';
+    if (!seconds || seconds <= 0) return '0s';
     if (seconds < 60) return `${seconds}s`;
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -72,8 +79,18 @@ export default function Dashboard() {
               Temporal Focus Loads
             </h3>
             <div className="flex gap-1.5 bg-white/5 p-1 rounded-lg border border-white/5">
-              <span className="font-label-mono text-[9px] px-2 py-0.5 bg-white/5 rounded text-white cursor-pointer">24H</span>
-              <span className="font-label-mono text-[9px] px-2 py-0.5 text-[#c2c6d8] hover:text-white cursor-pointer">7D</span>
+              <button 
+                onClick={() => setTemporalRange('24H')} 
+                className={`font-label-mono text-[9px] px-2 py-0.5 rounded cursor-pointer transition-colors ${temporalRange === '24H' ? 'bg-white/15 text-white' : 'text-[#c2c6d8] hover:text-white'}`}
+              >
+                24H
+              </button>
+              <button 
+                onClick={() => setTemporalRange('7D')} 
+                className={`font-label-mono text-[9px] px-2 py-0.5 rounded cursor-pointer transition-colors ${temporalRange === '7D' ? 'bg-white/15 text-white' : 'text-[#c2c6d8] hover:text-white'}`}
+              >
+                7D
+              </button>
             </div>
           </div>
 
@@ -133,17 +150,17 @@ export default function Dashboard() {
                 <line x1="100" y1="100" x2="70" y2="150" stroke="#ffffff" strokeWidth="0.5" />
                 <line x1="100" y1="100" x2="150" y2="140" stroke="#ffffff" strokeWidth="0.5" strokeDasharray="4 4" />
 
-                <circle cx="100" cy="100" r="10" fill="#b0c6ff" className="cursor-pointer" onClick={() => setActiveNode('React Core')} />
-                <circle cx="40" cy="50" r="6" fill="#00dbe9" className="cursor-pointer" onClick={() => setActiveNode('Vite Docs')} />
-                <circle cx="160" cy="60" r="8" fill="#ecb2ff" className="cursor-pointer" onClick={() => setActiveNode('Github Repo')} />
-                <circle cx="70" cy="150" r="5" fill="#00dbe9" className="cursor-pointer" onClick={() => setActiveNode('Chrome API')} />
-                <circle cx="150" cy="140" r="7" fill="#b0c6ff" className="cursor-pointer" onClick={() => setActiveNode('Stack Overflow')} />
+                <circle cx="100" cy="100" r="10" fill="#b0c6ff" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('React Core')} />
+                <circle cx="40" cy="50" r="6" fill="#00dbe9" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Vite Docs')} />
+                <circle cx="160" cy="60" r="8" fill="#ecb2ff" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Github Repo')} />
+                <circle cx="70" cy="150" r="5" fill="#00dbe9" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Chrome API')} />
+                <circle cx="150" cy="140" r="7" fill="#b0c6ff" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Stack Overflow')} />
               </svg>
             </div>
             
             <div className="relative z-10 glass-panel px-3 py-1.5 rounded border border-[#b0c6ff]/20 text-center pointer-events-none">
               <span className="font-label-mono text-[9px] text-[#b0c6ff] uppercase tracking-wider block">
-                {activeNode ? `Active: ${activeNode}` : 'SCANNING TELEMETRY...'}
+                {activeNode ? `Active Node: ${activeNode}` : 'SCANNING TELEMETRY...'}
               </span>
             </div>
           </div>
@@ -174,39 +191,42 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
-              {activeSessions.map(session => (
-                <div key={session.id || session.tabId} className="glass-card rounded-xl p-4 border border-white/5 flex gap-4 hover:border-[#00dbe9]/30 transition-all relative overflow-hidden group">
-                  {session.isTracking && (
-                    <div className="absolute top-0 right-0 h-[2px] w-24 bg-[#00dbe9] animate-pulse"></div>
-                  )}
-                  <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
-                    <span className="material-symbols-outlined text-[#00dbe9]">
-                      {session.category === 'Coding' ? 'code' : session.category === 'Learning' ? 'school' : session.category === 'Documentation' ? 'description' : 'explore'}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0 flex flex-col justify-between">
-                    <div>
-                      <div className="flex justify-between items-center gap-2">
-                        <span className={`px-2 py-0.5 rounded text-[8px] font-label-mono tracking-widest border ${getCategoryColor(session.category)}`}>
-                          {session.category.toUpperCase()}
-                        </span>
-                        <span className="text-[10px] text-[#00dbe9] font-label-mono flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 bg-[#00dbe9] rounded-full animate-pulse"></span>
-                          {formatDuration(session.elapsedSeconds || Math.round((Date.now() - session.startTime) / 1000))}
-                        </span>
-                      </div>
-                      <h4 className="font-headline-md text-sm font-semibold text-white truncate mt-1.5">{session.tab_title}</h4>
+              {activeSessions.map(session => {
+                const elapsedSec = session.elapsedSeconds ?? (session.startTime ? Math.max(0, Math.round((nowTime - session.startTime) / 1000)) : 0);
+                return (
+                  <div key={session.id || session.tabId} className="glass-card rounded-xl p-4 border border-white/5 flex gap-4 hover:border-[#00dbe9]/30 transition-all relative overflow-hidden group">
+                    {session.isTracking && (
+                      <div className="absolute top-0 right-0 h-[2px] w-24 bg-[#00dbe9] animate-pulse"></div>
+                    )}
+                    <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+                      <span className="material-symbols-outlined text-[#00dbe9]">
+                        {session.category === 'Coding' ? 'code' : session.category === 'Learning' ? 'school' : session.category === 'Documentation' ? 'description' : 'explore'}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2 mt-2 pt-2 border-t border-white/5">
-                      <span className="text-[10px] text-[#c2c6d8]/80 truncate flex-1 font-mono">{session.tab_url}</span>
-                      <div className="flex items-center gap-1 font-label-mono text-[9px] text-[#c2c6d8] shrink-0">
-                        <span>Scroll:</span>
-                        <span className="text-[#00dbe9] font-bold">{session.scrollPosition || 0}%</span>
+                    <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between items-center gap-2">
+                          <span className={`px-2 py-0.5 rounded text-[8px] font-label-mono tracking-widest border ${getCategoryColor(session.category)}`}>
+                            {(session.category || 'Research').toUpperCase()}
+                          </span>
+                          <span className="text-[10px] text-[#00dbe9] font-label-mono flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 bg-[#00dbe9] rounded-full animate-pulse"></span>
+                            {formatDuration(elapsedSec)}
+                          </span>
+                        </div>
+                        <h4 className="font-headline-md text-sm font-semibold text-white truncate mt-1.5">{session.tab_title || 'Active Tab'}</h4>
+                      </div>
+                      <div className="flex items-center gap-2 mt-2 pt-2 border-t border-white/5">
+                        <span className="text-[10px] text-[#c2c6d8]/80 truncate flex-1 font-mono">{session.tab_url}</span>
+                        <div className="flex items-center gap-1 font-label-mono text-[9px] text-[#c2c6d8] shrink-0">
+                          <span>Scroll:</span>
+                          <span className="text-[#00dbe9] font-bold">{session.scrollPosition || 0}%</span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -220,7 +240,7 @@ export default function Dashboard() {
             </h3>
             <button 
               onClick={() => navigate('/journeys')}
-              className="text-xs text-[#b0c6ff] hover:underline font-label-mono uppercase tracking-wider"
+              className="text-xs text-[#b0c6ff] hover:underline font-label-mono uppercase tracking-wider cursor-pointer"
             >
               View All
             </button>
@@ -234,62 +254,72 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
-              {journeys.slice(0, 4).map(journey => (
-                <div key={journey.id} className="glass-card rounded-xl p-4 flex gap-4 border border-white/5 relative overflow-hidden group hover:border-[#b0c6ff]/30 transition-all">
-                  {/* Thumbnail / Category block */}
-                  <div className="w-16 h-16 rounded-lg overflow-hidden relative bg-white/5 shrink-0 border border-white/10">
-                    <img src={journey.thumbnail_url} className="w-full h-full object-cover opacity-50" alt="" />
-                    <div className="absolute inset-0 bg-[#050505]/40"></div>
-                  </div>
-                  
-                  <div className="flex-1 min-w-0 flex flex-col justify-between">
-                    <div>
-                      <div className="flex justify-between items-center gap-2">
-                        <span className={`px-2 py-0.5 rounded text-[8px] font-label-mono tracking-widest border ${getCategoryColor(journey.category)}`}>
-                          {journey.category.toUpperCase()}
-                        </span>
-                        <span className="text-[9px] text-[#c2c6d8]/60 truncate font-mono">
-                          {journey.start_url ? (() => { try { return new URL(journey.start_url).hostname.replace('www.', ''); } catch(e) { return journey.start_url; } })() : ''}
-                        </span>
-                      </div>
-                      <h4 className="font-headline-md text-sm font-semibold text-white truncate mt-1.5">{journey.title}</h4>
+              {journeys.slice(0, 4).map(journey => {
+                const progress = journey.progressPct ?? journey.progress_pct ?? 0;
+                let domainDisplay = journey.start_url || journey.url || '';
+                try {
+                  domainDisplay = new URL(domainDisplay).hostname.replace('www.', '');
+                } catch {
+                  // use raw fallback
+                }
+
+                return (
+                  <div key={journey.id} className="glass-card rounded-xl p-4 flex gap-4 border border-white/5 relative overflow-hidden group hover:border-[#b0c6ff]/30 transition-all">
+                    {/* Thumbnail / Category block */}
+                    <div className="w-16 h-16 rounded-lg overflow-hidden relative bg-white/5 shrink-0 border border-white/10">
+                      <img src={journey.thumbnail_url || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop'} className="w-full h-full object-cover opacity-50" alt="" />
+                      <div className="absolute inset-0 bg-[#050505]/40"></div>
                     </div>
                     
-                    <div className="mt-2.5 flex items-center justify-between gap-4">
-                      <div className="flex-1">
-                        <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                          <div className={`h-full ${getProgressColor(journey.category)}`} style={{ width: `${journey.progressPct}%` }}></div>
+                    <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between items-center gap-2">
+                          <span className={`px-2 py-0.5 rounded text-[8px] font-label-mono tracking-widest border ${getCategoryColor(journey.category)}`}>
+                            {(journey.category || 'Research').toUpperCase()}
+                          </span>
+                          <span className="text-[9px] text-[#c2c6d8]/60 truncate font-mono">
+                            {domainDisplay}
+                          </span>
                         </div>
+                        <h4 className="font-headline-md text-sm font-semibold text-white truncate mt-1.5">{journey.title}</h4>
                       </div>
-                      <span className="text-[10px] font-label-mono text-[#b0c6ff] shrink-0 font-bold">{journey.progressPct}%</span>
+                      
+                      <div className="mt-2.5 flex items-center justify-between gap-4">
+                        <div className="flex-1">
+                          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div className={`h-full ${getProgressColor(journey.category)}`} style={{ width: `${progress}%` }}></div>
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-label-mono text-[#b0c6ff] shrink-0 font-bold">{progress}%</span>
+                      </div>
+                    </div>
+                    
+                    {/* Actions Column */}
+                    <div className="flex flex-col justify-center gap-2 shrink-0 border-l border-white/5 pl-3">
+                      {journey.status !== 'completed' ? (
+                        <button 
+                          onClick={() => resumeJourney(journey.id)} 
+                          className="p-1.5 bg-[#b0c6ff] text-[#002d6f] rounded-lg hover:brightness-110 transition-all cursor-pointer flex items-center justify-center" 
+                          title="Resume Journey"
+                        >
+                          <span className="material-symbols-outlined text-sm font-bold">play_arrow</span>
+                        </button>
+                      ) : (
+                        <div className="p-1.5 text-green-400 flex items-center justify-center" title="Completed">
+                          <span className="material-symbols-outlined text-sm">check_circle</span>
+                        </div>
+                      )}
+                      <button 
+                        onClick={() => deleteJourney(journey.id)} 
+                        className="p-1.5 bg-white/5 text-[#c2c6d8] hover:text-[#ffb4ab] rounded-lg hover:bg-white/10 transition-all cursor-pointer flex items-center justify-center" 
+                        title="Delete Journey"
+                      >
+                        <span className="material-symbols-outlined text-sm">delete</span>
+                      </button>
                     </div>
                   </div>
-                  
-                  {/* Actions Column */}
-                  <div className="flex flex-col justify-center gap-2 shrink-0 border-l border-white/5 pl-3">
-                    {journey.status !== 'completed' ? (
-                      <button 
-                        onClick={() => resumeJourney(journey.id)} 
-                        className="p-1.5 bg-[#b0c6ff] text-[#002d6f] rounded-lg hover:brightness-110 transition-all cursor-pointer flex items-center justify-center" 
-                        title="Resume Journey"
-                      >
-                        <span className="material-symbols-outlined text-sm font-bold">play_arrow</span>
-                      </button>
-                    ) : (
-                      <div className="p-1.5 text-green-400 flex items-center justify-center" title="Completed">
-                        <span className="material-symbols-outlined text-sm">check_circle</span>
-                      </div>
-                    )}
-                    <button 
-                      onClick={() => deleteJourney(journey.id)} 
-                      className="p-1.5 bg-white/5 text-[#c2c6d8] hover:text-[#ffb4ab] rounded-lg hover:bg-white/10 transition-all cursor-pointer flex items-center justify-center" 
-                      title="Delete Journey"
-                    >
-                      <span className="material-symbols-outlined text-sm">delete</span>
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -298,4 +328,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
