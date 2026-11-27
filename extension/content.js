@@ -85,10 +85,44 @@
         }
     });
 
-    // Listen for live updates from background service worker and forward to page context
+    window.addEventListener('RESUMEFLOW_SYNC_SETTINGS', function (event) {
+        if (event.detail && typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+            try {
+                chrome.runtime.sendMessage({
+                    action: 'syncSettings',
+                    supabaseUrl: event.detail.supabaseUrl || event.detail.url || '',
+                    supabaseKey: event.detail.supabaseKey || event.detail.key || '',
+                    inactivityLimit: event.detail.inactivityLimit,
+                    excludedDomains: event.detail.excludedDomains
+                }, () => {
+                    if (chrome.runtime.lastError) {
+                        // Suppressed
+                    }
+                });
+            } catch {
+                // Suppressed
+            }
+        }
+    });
+
+    // Listen for live updates and on-demand queries from popup / background
     if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
         try {
-            chrome.runtime.onMessage.addListener(function (message) {
+            chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+                if (message && message.action === 'getScrollPosition') {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+                    const scrollPct = docHeight > 0
+                        ? Math.min(100, Math.max(0, Math.round((currentScrollY / docHeight) * 100)))
+                        : 0;
+                    sendResponse({
+                        scrollY: currentScrollY,
+                        scrollPosition: scrollPct,
+                        progressPct: scrollPct
+                    });
+                    return true;
+                }
+
                 if (message && message.action === 'dashboardUpdate') {
                     window.dispatchEvent(new CustomEvent('RESUMEFLOW_DASHBOARD_UPDATE', {
                         detail: message.data

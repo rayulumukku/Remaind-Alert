@@ -5,6 +5,7 @@ import logoImg from '../assets/logo.png';
 export default function LandingPage() {
   const navigate = useNavigate();
   const [emailInput, setEmailInput] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     document.title = "ResumeFlow | Intent Recovery System";
@@ -15,31 +16,111 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="bg-[#050505] text-[#e5e2e1] min-h-screen relative font-body-md">
+    <div className="bg-[#050505] text-[#e5e2e1] min-h-screen relative font-body-md antialiased">
       {/* Decorative Blobs */}
       <div className="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#b0c6ff]/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#00dbe9]/5 rounded-full blur-[120px] pointer-events-none" style={{ animationDelay: '2s' }}></div>
 
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 bg-[#050505]/70 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
-        <div className="flex justify-between items-center h-16 px-6 max-w-7xl mx-auto w-full">
+      <header className="fixed top-0 w-full z-50 bg-[#050505]/80 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
+        <div className="flex justify-between items-center h-16 px-4 sm:px-6 max-w-7xl mx-auto w-full">
           <div className="flex items-center gap-8">
-            <span className="font-headline-lg text-headline-lg font-bold text-[#b0c6ff] drop-shadow-[0_0_8px_rgba(176,198,255,0.4)] flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+            <span 
+              className="font-headline-lg text-headline-lg font-bold text-[#b0c6ff] drop-shadow-[0_0_8px_rgba(176,198,255,0.4)] flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" 
+              onClick={() => navigate('/')}
+            >
               <img src={logoImg} className="w-6 h-6 object-contain" alt="ResumeFlow Logo" />
               ResumeFlow
             </span>
             <nav className="hidden md:flex items-center gap-6">
-              <a className="font-label-mono text-xs text-[#b0c6ff] border-b-2 border-[#b0c6ff] hover:text-[#b0c6ff] transition-colors duration-200" href="#">Home</a>
-              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200" href="#features">Features</a>
-              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200" href="#flow">Flow</a>
-              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200" href="#pricing">Pricing</a>
+              <a className="font-label-mono text-xs text-[#b0c6ff] border-b-2 border-[#b0c6ff] hover:text-[#b0c6ff] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#">Home</a>
+              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#features">Features</a>
+              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#flow">Flow</a>
+              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#pricing">Pricing</a>
+              <a className="font-label-mono text-xs text-[#c2c6d8] hover:text-[#b0c6ff] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#faq">FAQ</a>
             </nav>
           </div>
-          <div className="flex items-center gap-4">
-            <button onClick={() => navigate('/auth')} className="hidden md:flex px-4 py-2 font-label-mono text-xs text-[#b0c6ff] hover:bg-[#b0c6ff]/10 rounded transition-all cursor-pointer">Sign In</button>
-            <button onClick={handleLaunch} className="px-6 py-2 electric-flow font-label-mono text-xs text-[#002d6f] rounded font-bold scale-105 active:scale-95 transition-transform cursor-pointer">Get Started</button>
+
+          <div className="flex items-center gap-3">
+            <button 
+              type="button"
+              onClick={() => navigate('/auth')} 
+              className="hidden md:flex px-4 py-2 font-label-mono text-xs text-[#b0c6ff] hover:bg-[#b0c6ff]/10 rounded transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              Sign In
+            </button>
+            <button 
+              type="button"
+              onClick={handleLaunch} 
+              className="px-5 sm:px-6 py-2 electric-flow font-label-mono text-xs text-[#002d6f] rounded font-bold scale-105 active:scale-95 transition-transform cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              Get Started
+            </button>
+
+            {/* Mobile Hamburger Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(prev => !prev)}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden p-2 text-[#c2c6d8] hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg"
+            >
+              <span className="material-symbols-outlined text-2xl">
+                {mobileMenuOpen ? 'close' : 'menu'}
+              </span>
+            </button>
           </div>
         </div>
+
+        {/* Mobile Slide-Down Drawer Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-[#0e0e0e]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-5 shadow-2xl flex flex-col space-y-3 animate-slide-down">
+            <a 
+              href="#features" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-label-mono text-sm text-[#e5e2e1] hover:text-[#b0c6ff] transition-colors py-2 border-b border-white/5"
+            >
+              Features
+            </a>
+            <a 
+              href="#flow" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-label-mono text-sm text-[#e5e2e1] hover:text-[#b0c6ff] transition-colors py-2 border-b border-white/5"
+            >
+              How it Works
+            </a>
+            <a 
+              href="#pricing" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-label-mono text-sm text-[#e5e2e1] hover:text-[#b0c6ff] transition-colors py-2 border-b border-white/5"
+            >
+              Pricing
+            </a>
+            <a 
+              href="#faq" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-label-mono text-sm text-[#e5e2e1] hover:text-[#b0c6ff] transition-colors py-2 border-b border-white/5"
+            >
+              FAQ
+            </a>
+            <div className="pt-3 flex flex-col gap-2.5">
+              <button 
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); navigate('/auth'); }}
+                className="w-full py-2.5 font-label-mono text-xs text-[#b0c6ff] border border-[#b0c6ff]/30 hover:bg-[#b0c6ff]/10 rounded-lg transition-all"
+              >
+                Sign In
+              </button>
+              <button 
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); handleLaunch(); }}
+                className="w-full py-3 electric-flow font-label-mono text-xs text-[#002d6f] rounded-lg font-bold shadow-lg"
+              >
+                Open App
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Main Container */}
@@ -55,11 +136,18 @@ export default function LandingPage() {
               The hyper-performance Intent Recovery System. Reconnect with interrupted digital journeys, track developer context, and sustain peak productivity.
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-4">
-              <button onClick={handleLaunch} className="px-8 py-4 electric-flow text-[#002d6f] rounded font-bold flex items-center gap-2 group transition-all cursor-pointer">
+              <button 
+                type="button"
+                onClick={handleLaunch} 
+                className="px-8 py-4 electric-flow text-[#002d6f] rounded font-bold flex items-center gap-2 group transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
                 Launch Dashboard
                 <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
               </button>
-              <a href="#features" className="px-8 py-4 glass-panel text-[#e5e2e1] rounded font-bold border border-white/10 hover:border-[#b0c6ff]/50 transition-all text-sm no-underline">
+              <a 
+                href="#features" 
+                className="px-8 py-4 glass-panel text-[#e5e2e1] rounded font-bold border border-white/10 hover:border-[#b0c6ff]/50 transition-all text-sm no-underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
                 Explore Features
               </a>
             </div>
@@ -149,102 +237,41 @@ export default function LandingPage() {
               <div className="w-16 h-16 rounded-full bg-[#ecb2ff]/10 flex items-center justify-center mx-auto mb-6">
                 <span className="material-symbols-outlined text-[#ecb2ff] text-3xl">hub</span>
               </div>
-              <h3 className="font-headline-lg text-lg font-bold mb-2">Session Clusters</h3>
+              <h3 className="font-headline-lg text-lg font-bold mb-2">Neural Timelines</h3>
               <p className="text-[#c2c6d8] text-xs leading-relaxed">
-                Connect related YouTube videos, GitHub repositories, and API docs into single cohesive journeys.
+                Chronological sessions map context progression, letting you resume tasks with minimal cognitive load.
               </p>
             </div>
 
-            <div className="col-span-12 md:col-span-8 h-80 glass-panel rounded-xl p-8 bg-[#b0c6ff]/5 relative overflow-hidden">
-              <div className="relative z-10 flex flex-col justify-between h-full">
-                <div>
-                  <h3 className="font-headline-lg text-xl font-bold mb-2">Command Center</h3>
-                  <p className="text-[#c2c6d8] max-w-sm text-sm">
-                    Search and query tab metrics or resume saved journeys with keyboard shortcuts.
-                  </p>
-                </div>
-                <div className="w-full max-w-md mx-auto bg-[#353534] rounded-lg p-3 flex items-center gap-3 border border-white/10 shadow-2xl">
-                  <span className="material-symbols-outlined text-[#c2c6d8]">search</span>
-                  <span className="font-label-mono text-xs text-[#c2c6d8] opacity-50">Search projects, files, or nodes...</span>
-                  <kbd className="ml-auto px-2 py-1 bg-[#131313] rounded text-[10px] font-label-mono text-[#c2c6d8]">⌘K</kbd>
-                </div>
+            <div className="col-span-12 md:col-span-8 h-80 glass-panel rounded-xl p-8 relative overflow-hidden flex flex-col justify-between" id="flow">
+              <div>
+                <span className="material-symbols-outlined text-[#b0c6ff] text-4xl mb-4">sync</span>
+                <h3 className="font-headline-lg text-xl font-bold mb-2">MV3 Browser Extension</h3>
+                <p className="text-[#c2c6d8] max-w-md text-sm leading-relaxed">
+                  Real-time activity telemetry detects interruptions automatically, triggering subtle sound alerts and native notification reminders.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#b0c6ff] border border-white/10">Chrome MV3</span>
+                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#00dbe9] border border-white/10">Web Audio API</span>
+                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#ecb2ff] border border-white/10">Supabase REST</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* How it works (Timeline) */}
-        <section className="py-20 bg-[#0e0e0e]/40 border-y border-white/5" id="flow">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="font-display-lg text-2xl md:text-3xl text-white font-bold">The Intent Flow</h2>
-              <p className="text-[#c2c6d8] text-sm">How ResumeFlow keeps your workflow uninterrupted.</p>
-            </div>
-            
-            <div className="relative">
-              {/* Vertical Line */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#b0c6ff]/50 via-[#b0c6ff]/10 to-transparent"></div>
-              
-              {/* Stage 1 */}
-              <div className="flex flex-col md:flex-row items-center justify-between mb-16 relative z-10">
-                <div className="w-full md:w-[45%] text-right pr-0 md:pr-12 mb-4 md:mb-0">
-                  <span className="font-label-mono text-xs text-[#b0c6ff] mb-1 block uppercase tracking-widest">Stage 01</span>
-                  <h3 className="font-headline-lg text-lg font-semibold text-white mb-2">Passive Capture</h3>
-                  <p className="text-[#c2c6d8] text-xs leading-relaxed">
-                    The background extension monitors tab active durations and user scroll metrics without interfering in your work.
-                  </p>
-                </div>
-                <div className="w-10 h-10 rounded-full electric-flow flex items-center justify-center border-4 border-[#050505] shadow-[0_0_15px_rgba(176,198,255,0.6)]">
-                  <span className="material-symbols-outlined text-[#002d6f] text-sm">sync</span>
-                </div>
-                <div className="w-full md:w-[45%] pl-0 md:pl-12"></div>
-              </div>
-
-              {/* Stage 2 */}
-              <div className="flex flex-col md:flex-row-reverse items-center justify-between mb-16 relative z-10">
-                <div className="w-full md:w-[45%] text-left pl-0 md:pl-12 mb-4 md:mb-0">
-                  <span className="font-label-mono text-xs text-[#00dbe9] mb-1 block uppercase tracking-widest">Stage 02</span>
-                  <h3 className="font-headline-lg text-lg font-semibold text-white mb-2">Intent Mapping</h3>
-                  <p className="text-[#c2c6d8] text-xs leading-relaxed">
-                    Auto-categorization maps site interactions to coding, learning, or shopping, clustering related resources together.
-                  </p>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-[#050505] border-2 border-[#00dbe9] flex items-center justify-center shadow-[0_0_15px_rgba(0,219,233,0.3)]">
-                  <span className="material-symbols-outlined text-[#00dbe9] text-sm">auto_awesome</span>
-                </div>
-                <div className="w-full md:w-[45%] pr-0 md:pr-12"></div>
-              </div>
-
-              {/* Stage 3 */}
-              <div className="flex flex-col md:flex-row items-center justify-between relative z-10">
-                <div className="w-full md:w-[45%] text-right pr-0 md:pr-12 mb-4 md:mb-0">
-                  <span className="font-label-mono text-xs text-[#ecb2ff] mb-1 block uppercase tracking-widest">Stage 03</span>
-                  <h3 className="font-headline-lg text-lg font-semibold text-white mb-2">Smart Reminders</h3>
-                  <p className="text-[#c2c6d8] text-xs leading-relaxed">
-                    If you step away beyond thresholds, push notifications alert you. Resuming tabs automatically clears the alarm.
-                  </p>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-[#050505] border-2 border-[#ecb2ff] flex items-center justify-center shadow-[0_0_15px_rgba(236,178,255,0.3)]">
-                  <span className="material-symbols-outlined text-[#ecb2ff] text-sm">trending_up</span>
-                </div>
-                <div className="w-full md:w-[45%] pl-0 md:pl-12"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Pricing */}
+        {/* Pricing Section */}
         <section className="py-20 px-6 max-w-7xl mx-auto w-full" id="pricing">
           <div className="text-center mb-16">
-            <h2 className="font-display-lg text-2xl md:text-3xl text-white font-bold">Access the OS</h2>
-            <p className="text-[#c2c6d8] text-sm">Upgrade to high-performance telemetry.</p>
+            <h2 className="font-headline-lg text-2xl md:text-3xl text-white mb-2 font-bold">Predictable Plans</h2>
+            <p className="text-[#c2c6d8] max-w-xl mx-auto text-sm">Flexible tiers designed for solo creators, architects, and high-velocity engineering teams.</p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="glass-panel rounded-xl p-8 border-white/5">
-              <span className="font-label-mono text-xs text-[#c2c6d8] uppercase mb-2 block">Explorer</span>
+              <span className="font-label-mono text-xs text-[#c2c6d8] uppercase mb-2 block">Solo</span>
               <div className="flex items-baseline gap-1 mb-6">
-                <span className="font-display-lg text-3xl font-bold text-white">$0</span>
+                <span className="font-display-lg text-4xl font-bold text-white">$0</span>
                 <span className="text-[#c2c6d8] text-xs">/mo</span>
               </div>
               <ul className="space-y-4 mb-8 text-xs text-[#c2c6d8]">
@@ -258,7 +285,13 @@ export default function LandingPage() {
                   <span className="material-symbols-outlined text-sm text-[#b0c6ff]">done</span> 3 Saved Journeys limit
                 </li>
               </ul>
-              <button onClick={handleLaunch} className="w-full py-3 rounded border border-white/10 hover:bg-white/5 transition-all font-label-mono text-xs text-white cursor-pointer">Launch Free</button>
+              <button 
+                type="button"
+                onClick={handleLaunch} 
+                className="w-full py-3 rounded border border-white/10 hover:bg-white/5 transition-all font-label-mono text-xs text-white cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                Launch Free
+              </button>
             </div>
 
             <div className="glass-panel rounded-xl p-8 border-[#b0c6ff]/30 relative overflow-hidden shadow-[0_0_50px_rgba(176,198,255,0.15)]">
@@ -279,7 +312,13 @@ export default function LandingPage() {
                   <span className="material-symbols-outlined text-sm text-[#b0c6ff]">done</span> Real-time Network Graphs
                 </li>
               </ul>
-              <button onClick={handleLaunch} className="w-full py-4 electric-flow text-[#002d6f] rounded font-bold shadow-lg transition-all font-label-mono text-xs cursor-pointer">Go Pro</button>
+              <button 
+                type="button"
+                onClick={handleLaunch} 
+                className="w-full py-4 electric-flow text-[#002d6f] rounded font-bold shadow-lg transition-all font-label-mono text-xs cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                Go Pro
+              </button>
             </div>
 
             <div className="glass-panel rounded-xl p-8 border-white/5">
@@ -298,7 +337,42 @@ export default function LandingPage() {
                   <span className="material-symbols-outlined text-sm text-[#b0c6ff]">done</span> 24/7 Priority Support
                 </li>
               </ul>
-              <button onClick={handleLaunch} className="w-full py-3 rounded border border-white/10 hover:bg-white/5 transition-all font-label-mono text-xs text-white cursor-pointer">Contact Sales</button>
+              <button 
+                type="button"
+                onClick={handleLaunch} 
+                className="w-full py-3 rounded border border-white/10 hover:bg-white/5 transition-all font-label-mono text-xs text-white cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                Contact Sales
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-20 px-6 max-w-4xl mx-auto w-full" id="faq">
+          <div className="text-center mb-12">
+            <h2 className="font-headline-lg text-2xl md:text-3xl text-white mb-2 font-bold">Frequently Asked Questions</h2>
+            <p className="text-[#c2c6d8] text-sm">Everything you need to know about ResumeFlow telemetry and intent recovery.</p>
+          </div>
+
+          <div className="space-y-4">
+            <div className="glass-panel p-6 rounded-xl border border-white/10">
+              <h3 className="text-base font-bold text-white mb-2">How does ResumeFlow track my interrupted journeys?</h3>
+              <p className="text-sm text-[#c2c6d8] leading-relaxed">
+                The Chrome extension monitors your active tab interactions, scroll depth, and idle intervals. When a workflow is abandoned, an intelligent reminder is scheduled to help you resume right where you left off.
+              </p>
+            </div>
+            <div className="glass-panel p-6 rounded-xl border border-white/10">
+              <h3 className="text-base font-bold text-white mb-2">Does ResumeFlow work offline?</h3>
+              <p className="text-sm text-[#c2c6d8] leading-relaxed">
+                Yes! ResumeFlow automatically falls back to local browser storage when disconnected, ensuring zero data loss and instant responsiveness even without an internet connection.
+              </p>
+            </div>
+            <div className="glass-panel p-6 rounded-xl border border-white/10">
+              <h3 className="text-base font-bold text-white mb-2">Is my browsing data private and secure?</h3>
+              <p className="text-sm text-[#c2c6d8] leading-relaxed">
+                All tracking rules support subdomain exclusions and domain blacklisting. You have full control over what is tracked, and you can export or delete your data at any time.
+              </p>
             </div>
           </div>
         </section>
@@ -318,9 +392,15 @@ export default function LandingPage() {
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="Enter your email..." 
-                  className="bg-[#353534] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#b0c6ff] text-sm w-full"
+                  className="bg-[#353534] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#b0c6ff] text-sm w-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none text-[#e5e2e1]"
                 />
-                <button onClick={handleLaunch} className="px-6 py-3 electric-flow text-[#002d6f] rounded font-bold shrink-0 cursor-pointer">Request Invitation</button>
+                <button 
+                  type="button"
+                  onClick={handleLaunch} 
+                  className="px-6 py-3 electric-flow text-[#002d6f] rounded font-bold shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  Request Invitation
+                </button>
               </div>
             </div>
           </div>
@@ -331,16 +411,15 @@ export default function LandingPage() {
       <footer className="bg-[#0e0e0e] border-t border-white/5 py-12 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div>
-            <span className="font-headline-lg text-base font-bold text-[#b0c6ff] flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+            <span className="font-headline-lg text-base font-bold text-[#b0c6ff] flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" onClick={() => navigate('/')}>
               <img src={logoImg} className="w-5 h-5 object-contain" alt="ResumeFlow Logo" />
               ResumeFlow
             </span>
             <p className="text-[#c2c6d8] text-xs mt-1">Intent recovery for high-momentum teams.</p>
           </div>
-          <span className="font-label-mono text-[10px] text-[#c2c6d8]/40">© 2026 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
+          <span className="font-label-mono text-[10px] text-[#c2c6d8]">© 2026 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
         </div>
       </footer>
     </div>
   );
 }
-

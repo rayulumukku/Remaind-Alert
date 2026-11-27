@@ -1,6 +1,9 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { IntentContext } from './context/IntentContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import ToastContainer from './components/ToastContainer';
+import CommandPalette from './components/CommandPalette';
 import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
 import Dashboard from './pages/Dashboard';
@@ -9,19 +12,106 @@ import Timeline from './pages/Timeline';
 import Analytics from './pages/Analytics';
 import Auth from './pages/Auth';
 import Settings from './pages/Settings';
-import { getLocalData, saveLocalData, INITIAL_JOURNEYS, INITIAL_SESSIONS, INITIAL_NOTIFICATIONS, INITIAL_ACTIVE_SESSIONS } from './MockData';
+import { getLocalData, saveLocalData, MOCK_CATEGORIES, INITIAL_JOURNEYS, INITIAL_SESSIONS, INITIAL_NOTIFICATIONS, INITIAL_ACTIVE_SESSIONS } from './MockData';
+import {
+  normalizeJourney,
+  normalizeJourneys,
+  snoozeJourneyLocal,
+  mergeTelemetryWithLocalState,
+  handleSupabaseResponse,
+  getFallbackCategoryIcon
+} from './utils/normalizer';
+import { SOUND_PROFILES, playAlertSound, playCelebrationSound } from './utils/soundEngine';
+import { calculateNextRecurrence } from './utils/scheduler';
+import { exportBackup, importBackup } from './utils/backupService';
 
 // Helper to generate unique ID outside of render cycle
 function generateUniqueId(prefix) {
   return `${prefix}-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 }
 
-function calculateSnoozeTime() {
-  return new Date(Date.now() + 60 * 60 * 1000).toISOString();
+function calculateSnoozeTime(minutes = 60) {
+  const fallbackIso = () => new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  const safeAddMs = (ms) => {
+    if (!Number.isFinite(ms)) return fallbackIso();
+    const d = new Date(Date.now() + ms);
+    return Number.isFinite(d.getTime()) ? d.toISOString() : fallbackIso();
+  };
+
+  if (minutes instanceof Date) {
+    return Number.isFinite(minutes.getTime()) ? minutes.toISOString() : fallbackIso();
+  }
+  if (typeof minutes === 'number') {
+    return Number.isFinite(minutes) ? safeAddMs(Math.max(0, minutes) * 60 * 1000) : fallbackIso();
+  }
+  if (typeof minutes === 'string') {
+    const trimmed = minutes.trim();
+    const lower = trimmed.toLowerCase();
+    if (lower === 'tomorrow') {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      d.setHours(9, 0, 0, 0);
+      return Number.isFinite(d.getTime()) ? d.toISOString() : fallbackIso();
+    }
+    if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+      const parsedDate = new Date(trimmed);
+      return Number.isFinite(parsedDate.getTime()) ? parsedDate.toISOString() : fallbackIso();
+    }
+    if (lower.endsWith('h')) {
+      const hrs = parseFloat(lower);
+      const val = Number.isFinite(hrs) ? Math.max(0, hrs) : 1;
+      return safeAddMs(val * 60 * 60 * 1000);
+    }
+    if (lower.endsWith('m')) {
+      const mins = parseFloat(lower);
+      const val = Number.isFinite(mins) ? Math.max(0, mins) : 5;
+      return safeAddMs(val * 60 * 1000);
+    }
+    if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
+      const parsed = parseFloat(trimmed);
+      const val = Number.isFinite(parsed) ? Math.max(0, parsed) : 60;
+      return safeAddMs(val * 60 * 1000);
+    }
+    return fallbackIso();
+  }
+  return fallbackIso();
 }
 
-export default function App() {
-  const [journeys, setJourneys] = useState(() => getLocalData('journeys', INITIAL_JOURNEYS));
+function computeDurationSeconds(scheduledTime) {
+  const computedDelta = Math.round((new Date(scheduledTime).getTime() - Date.now()) / 1000);
+  return Number.isFinite(computedDelta) && computedDelta > 0 ? computedDelta : 3600;
+}
+
+function formatSnoozeLabel(presetOrIso, scheduledTime) {
+  if (presetOrIso === 'tomorrow') {
+    return 'until tomorrow at 9:00 AM';
+  }
+  if (typeof presetOrIso === 'string') {
+    const trimmed = presetOrIso.trim().toLowerCase();
+    if (/^\d+m$/.test(trimmed)) {
+      const mins = parseInt(trimmed, 10);
+      return `for ${mins} minute${mins === 1 ? '' : 's'}`;
+    }
+    if (/^\d+h$/.test(trimmed)) {
+      const hrs = parseInt(trimmed, 10);
+      return `for ${hrs} hour${hrs === 1 ? '' : 's'}`;
+    }
+    const parsedDate = new Date(scheduledTime);
+    if (!isNaN(parsedDate.getTime())) {
+      return `until ${parsedDate.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;
+    }
+  }
+  if (typeof presetOrIso === 'number' && Number.isFinite(presetOrIso)) {
+    return presetOrIso >= 60
+      ? `for ${Math.round(presetOrIso / 60)} hour(s)`
+      : `for ${presetOrIso} minutes`;
+  }
+  return 'for 1 hour(s)';
+}
+
+function AppContent() {
+  const { theme, setTheme } = useTheme();
+  const [journeys, setJourneys] = useState(() => normalizeJourneys(getLocalData('journeys', INITIAL_JOURNEYS)));
   const [sessions, setSessions] = useState(() => getLocalData('sessions', INITIAL_SESSIONS));
   const [activeSessions, setActiveSessions] = useState(() => getLocalData('activeSessions', INITIAL_ACTIVE_SESSIONS));
   const [notifications, setNotifications] = useState(() => getLocalData('notifications', INITIAL_NOTIFICATIONS));
@@ -31,6 +121,43 @@ export default function App() {
     const key = localStorage.getItem('supabase_key') || import.meta.env.VITE_SUPABASE_KEY || '';
     return Boolean(url && key);
   });
+  const [soundProfile, setSoundProfileState] = useState(() => {
+    if (typeof localStorage === 'undefined') return 'chime';
+    const stored = localStorage.getItem('resumeflow_sound_profile') || 'chime';
+    return SOUND_PROFILES.includes(stored) ? stored : 'chime';
+  });
+  const [soundVolume, setSoundVolumeState] = useState(() => {
+    if (typeof localStorage === 'undefined') return 0.8;
+    const raw = parseFloat(localStorage.getItem('resumeflow_sound_volume') ?? '0.8');
+    if (!Number.isFinite(raw)) return 0.8;
+    return Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));
+  });
+  const completingIdsRef = useRef(new Set());
+  const journeysRef = useRef(journeys);
+  useEffect(() => {
+    journeysRef.current = journeys;
+  }, [journeys]);
+
+  const setSoundProfile = useCallback((profile) => {
+    const next = typeof profile === 'string' && SOUND_PROFILES.includes(profile) ? profile : 'chime';
+    setSoundProfileState(next);
+    try {
+      localStorage.setItem('resumeflow_sound_profile', next);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const setSoundVolume = useCallback((vol) => {
+    const num = typeof vol === 'number' && Number.isFinite(vol) ? vol : 0.8;
+    const clamped = Math.max(0, Math.min(1, num > 1 ? num / 100 : num));
+    setSoundVolumeState(clamped);
+    try {
+      localStorage.setItem('resumeflow_sound_volume', String(clamped));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const getSupabaseCredentials = useCallback(() => {
     const url = localStorage.getItem('supabase_url') || import.meta.env.VITE_SUPABASE_URL || '';
@@ -55,10 +182,11 @@ export default function App() {
       // 1. Fetch journeys with joined category names
       const journeysRes = await fetch(`${url}/rest/v1/journeys?select=*,categories(name)&order=last_active_at.desc`, { headers });
       if (journeysRes.ok) {
-        const data = await journeysRes.json();
-        const mapped = data.map(item => ({
+        const json = await journeysRes.json();
+        const data = handleSupabaseResponse(json);
+        const mapped = data.map(item => normalizeJourney({
           ...item,
-          category: item.categories ? item.categories.name : 'Research',
+          category: item.categories ? item.categories.name : (item.category || 'Research'),
           progressPct: item.progress_pct ?? item.progressPct ?? 0,
           progress_pct: item.progress_pct ?? item.progressPct ?? 0
         }));
@@ -68,10 +196,11 @@ export default function App() {
       // 2. Fetch sessions
       const sessionsRes = await fetch(`${url}/rest/v1/sessions?select=*,journeys(title,category_id,categories(name))&order=created_at.desc`, { headers });
       if (sessionsRes.ok) {
-        const data = await sessionsRes.json();
+        const json = await sessionsRes.json();
+        const data = handleSupabaseResponse(json);
         const mapped = data.map(item => ({
           ...item,
-          category: item.journeys?.categories?.name || 'Research'
+          category: item.journeys?.categories?.name || item.category || 'Research'
         }));
         setSessions(mapped);
       }
@@ -79,7 +208,8 @@ export default function App() {
       // 3. Fetch notifications
       const notificationsRes = await fetch(`${url}/rest/v1/notifications?select=*&order=sent_at.desc`, { headers });
       if (notificationsRes.ok) {
-        const data = await notificationsRes.json();
+        const json = await notificationsRes.json();
+        const data = handleSupabaseResponse(json);
         setNotifications(data);
       }
     } catch (err) {
@@ -118,24 +248,19 @@ export default function App() {
       try {
         window.chrome.runtime.sendMessage(extId, { action: 'getAllData' }, (response) => {
           if (!window.chrome.runtime.lastError && response) {
-            if (response.savedJourneys && response.savedJourneys.length > 0) {
-              const mapped = response.savedJourneys.map(j => ({
-                id: j.id,
-                title: j.title,
-                start_url: j.url,
-                url: j.url,
-                category: j.category || 'Research',
-                status: j.status || 'interrupted',
-                progress_pct: j.progressPct || 0,
-                progressPct: j.progressPct || 0,
-                thumbnail_url: j.thumbnail_url || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop',
-                created_at: j.createdAt,
-                last_active_at: j.lastActiveAt,
-                tags: j.tags || []
-              }));
-              setJourneys(mapped);
+            if (response.savedJourneys && Array.isArray(response.savedJourneys) && response.savedJourneys.length > 0) {
+              setJourneys(prev => {
+                const merged = mergeTelemetryWithLocalState(prev, response.savedJourneys);
+                saveLocalData('journeys', merged);
+                try {
+                  localStorage.setItem('resumeflow_journeys', JSON.stringify(merged));
+                } catch (err) {
+                  void err;
+                }
+                return merged;
+              });
             }
-            if (response.activeSessions) {
+            if (response.activeSessions && Array.isArray(response.activeSessions)) {
               setActiveSessions(response.activeSessions);
             }
           }
@@ -149,24 +274,19 @@ export default function App() {
     const handleBroadcastUpdate = (event) => {
       if (event.detail) {
         const { savedJourneys: extJourneys, activeSessions: extActiveSessions } = event.detail;
-        if (extJourneys && extJourneys.length > 0) {
-          const mapped = extJourneys.map(j => ({
-            id: j.id,
-            title: j.title,
-            start_url: j.url,
-            url: j.url,
-            category: j.category || 'Research',
-            status: j.status || 'interrupted',
-            progress_pct: j.progressPct || 0,
-            progressPct: j.progressPct || 0,
-            thumbnail_url: j.thumbnail_url || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop',
-            created_at: j.createdAt,
-            last_active_at: j.lastActiveAt,
-            tags: j.tags || []
-          }));
-          setJourneys(mapped);
+        if (extJourneys && Array.isArray(extJourneys) && extJourneys.length > 0) {
+          setJourneys(prev => {
+            const merged = mergeTelemetryWithLocalState(prev, extJourneys);
+            saveLocalData('journeys', merged);
+            try {
+              localStorage.setItem('resumeflow_journeys', JSON.stringify(merged));
+            } catch (err) {
+              void err;
+            }
+            return merged;
+          });
         }
-        if (extActiveSessions) {
+        if (extActiveSessions && Array.isArray(extActiveSessions)) {
           setActiveSessions(extActiveSessions);
         }
       }
@@ -191,6 +311,9 @@ export default function App() {
             url: j.start_url || j.url,
             category: j.category,
             status: j.status,
+            priority: j.priority || 'medium',
+            recurrence: j.recurrence || 'none',
+            scheduledFor: j.scheduled_for || j.scheduledFor || null,
             progressPct: j.progress_pct ?? j.progressPct ?? 0,
             createdAt: j.created_at,
             lastActiveAt: j.last_active_at,
@@ -249,13 +372,13 @@ export default function App() {
     addNotification(`Resumed journey: "${target?.title || 'Selected Journey'}"`);
   };
 
-  const snoozeJourney = async (journeyId) => {
-    const target = journeys.find(j => j.id === journeyId);
-    const scheduledTime = calculateSnoozeTime(); // 1 hour snooze
-
+  const snoozeJourney = async (journeyId, snoozeMinutes = 60) => {
+    const target = journeys.find(j => j && j.id === journeyId);
+    const scheduledTime = calculateSnoozeTime(snoozeMinutes);
 
     if (supabaseConnected) {
       const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
+      const durationSeconds = computeDurationSeconds(scheduledTime);
       try {
         await fetch(`${sbUrl}/rest/v1/reminders`, {
           method: 'POST',
@@ -267,7 +390,7 @@ export default function App() {
           body: JSON.stringify({
             journey_id: journeyId,
             trigger_type: 'inactivity',
-            duration_threshold_seconds: 3600,
+            duration_threshold_seconds: durationSeconds,
             scheduled_for: scheduledTime
           })
         });
@@ -275,8 +398,23 @@ export default function App() {
       } catch (err) {
         console.error("Failed to add snooze reminder on Supabase:", err);
       }
+    } else {
+      setJourneys(prev => {
+        const updated = snoozeJourneyLocal(prev, journeyId, scheduledTime).map(j =>
+          j && j.id === journeyId ? { ...j, snoozed: true } : j
+        );
+        saveLocalData('journeys', updated);
+        try {
+          localStorage.setItem('resumeflow_journeys', JSON.stringify(updated));
+        } catch (err) {
+          void err;
+        }
+        syncWithExtension(updated);
+        return updated;
+      });
     }
-    addNotification(`Snoozed reminder for 1 hour: "${target?.title || 'Selected Journey'}"`);
+    const label = formatSnoozeLabel(snoozeMinutes, scheduledTime);
+    addNotification(`Snoozed reminder ${label}: "${target?.title || 'Selected Journey'}"`);
   };
 
   const deleteJourney = async (journeyId) => {
@@ -304,44 +442,202 @@ export default function App() {
       });
     }
     addNotification(`Deleted journey: "${target?.title || 'Selected Journey'}"`);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('resumeflow:toast', {
+        detail: {
+          msg: `Journey "${target?.title || 'item'}" deleted`,
+          type: 'info',
+          actionLabel: 'Undo',
+          onAction: () => {
+            if (target) {
+              setJourneys(prev => {
+                const restored = prev.some(j => j.id === target.id) ? prev : [target, ...prev];
+                if (!supabaseConnected) {
+                  saveLocalData('journeys', restored);
+                  syncWithExtension(restored);
+                }
+                return restored;
+              });
+            }
+          }
+        }
+      }));
+    }
+  };
+
+  const updateJourney = async (journeyId, patch = {}) => {
+    if (!journeyId || !patch || typeof patch !== 'object') return;
+    const now = new Date().toISOString();
+
+    if (supabaseConnected) {
+      const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
+      const dbPatch = {};
+      if (patch.title !== undefined) dbPatch.title = patch.title;
+      if (patch.status !== undefined) dbPatch.status = patch.status;
+      if (patch.progress_pct !== undefined) dbPatch.progress_pct = patch.progress_pct;
+      if (Object.keys(dbPatch).length > 0) {
+        dbPatch.last_active_at = now;
+        try {
+          await fetch(`${sbUrl}/rest/v1/journeys?id=eq.${journeyId}`, {
+            method: 'PATCH',
+            headers: {
+              'apikey': sbKey,
+              'Authorization': `Bearer ${sbKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dbPatch)
+          });
+        } catch (err) {
+          console.error("Failed to update journey on Supabase:", err);
+        }
+      }
+    }
+
+    setJourneys(prev => {
+      const updated = prev.map(j =>
+        j && j.id === journeyId
+          ? normalizeJourney({ ...j, ...patch, last_active_at: now, lastActiveAt: now })
+          : j
+      );
+      saveLocalData('journeys', updated);
+      syncWithExtension(updated);
+      return updated;
+    });
   };
 
   const completeJourney = async (journeyId) => {
-    const target = journeys.find(j => j.id === journeyId);
-    if (supabaseConnected) {
-      const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
-      try {
-        await fetch(`${sbUrl}/rest/v1/journeys?id=eq.${journeyId}`, {
-          method: 'PATCH',
-          headers: {
-            'apikey': sbKey,
-            'Authorization': `Bearer ${sbKey}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            status: 'completed',
-            progress_pct: 100,
-            last_active_at: new Date().toISOString()
-          })
-        });
-        fetchSupabaseData(sbUrl, sbKey);
-      } catch (err) {
-        console.error("Failed to mark journey completed on Supabase:", err);
-      }
-    } else {
-      setJourneys(prev => {
-        const updated = prev.map(j => 
-          j.id === journeyId ? { ...j, status: 'completed', progress_pct: 100, progressPct: 100, last_active_at: new Date().toISOString() } : j
+    if (!journeyId || completingIdsRef.current.has(journeyId)) return;
+    const currentJourneys = journeysRef.current || journeys;
+    const target = currentJourneys.find(j => j && j.id === journeyId) || journeys.find(j => j && j.id === journeyId);
+    if (!target || target.status === 'completed') return;
+
+    completingIdsRef.current.add(journeyId);
+    try {
+      const now = new Date().toISOString();
+      const nextOccurrence = target.recurrence && target.recurrence !== 'none'
+        ? calculateNextRecurrence(target.recurrence, target.scheduled_for || target.scheduledFor || new Date())
+        : null;
+      let nextScheduledInCloud = false;
+
+      if (supabaseConnected) {
+        const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
+        const headers = {
+          'apikey': sbKey,
+          'Authorization': `Bearer ${sbKey}`,
+          'Content-Type': 'application/json'
+        };
+        try {
+          await fetch(`${sbUrl}/rest/v1/journeys?id=eq.${journeyId}`, {
+            method: 'PATCH',
+            headers,
+            body: JSON.stringify({
+              status: 'completed',
+              progress_pct: 100,
+              last_active_at: now
+            })
+          });
+
+          if (nextOccurrence) {
+            const insertRes = await fetch(`${sbUrl}/rest/v1/journeys`, {
+              method: 'POST',
+              headers: {
+                ...headers,
+                'Prefer': 'return=representation'
+              },
+              body: JSON.stringify({
+                title: target.title,
+                start_url: target.start_url || target.url,
+                status: 'interrupted',
+                progress_pct: 0,
+                thumbnail_url: target.thumbnail_url || getFallbackCategoryIcon(target.category),
+                category_id: target.category_id || null,
+                tags: target.tags || []
+              })
+            });
+            if (insertRes.ok) {
+              const insertedJson = await insertRes.json();
+              const inserted = handleSupabaseResponse(insertedJson);
+              if (inserted.length > 0) {
+                const remRes = await fetch(`${sbUrl}/rest/v1/reminders`, {
+                  method: 'POST',
+                  headers,
+                  body: JSON.stringify({
+                    journey_id: inserted[0].id,
+                    trigger_type: 'inactivity',
+                    duration_threshold_seconds: computeDurationSeconds(nextOccurrence),
+                    scheduled_for: nextOccurrence
+                  })
+                });
+                if (remRes.ok) {
+                  nextScheduledInCloud = true;
+                }
+              }
+            }
+          }
+
+          await fetchSupabaseData(sbUrl, sbKey);
+        } catch (err) {
+          console.error("Failed to mark journey completed on Supabase:", err);
+        }
+      } else {
+        // Synchronously reflect completion in journeysRef so rapid same-tick double-clicks are rejected
+        journeysRef.current = currentJourneys.map(j =>
+          j && j.id === journeyId ? { ...j, status: 'completed', progress_pct: 100, progressPct: 100, last_active_at: now, lastActiveAt: now } : j
         );
-        saveLocalData('journeys', updated);
-        syncWithExtension(updated);
-        return updated;
-      });
+        setJourneys(prev => {
+          const currentTarget = prev.find(j => j && j.id === journeyId);
+          if (!currentTarget || currentTarget.status === 'completed') {
+            return prev;
+          }
+          let updated = prev.map(j =>
+            j && j.id === journeyId ? { ...j, status: 'completed', progress_pct: 100, progressPct: 100, last_active_at: now, lastActiveAt: now } : j
+          );
+          if (nextOccurrence) {
+            const nextJourney = normalizeJourney({
+              ...currentTarget,
+              id: generateUniqueId('j'),
+              status: 'interrupted',
+              progress_pct: 0,
+              progressPct: 0,
+              scheduled_for: nextOccurrence,
+              scheduledFor: nextOccurrence,
+              snoozed: false,
+              created_at: now,
+              last_active_at: now
+            });
+            updated = [nextJourney, ...updated];
+          }
+          journeysRef.current = updated;
+          saveLocalData('journeys', updated);
+          syncWithExtension(updated);
+          return updated;
+        });
+      }
+
+      if (soundProfile !== 'none' && soundVolume > 0) {
+        playCelebrationSound(soundVolume);
+      }
+
+      const nextScheduled = Boolean(nextOccurrence && (!supabaseConnected || nextScheduledInCloud));
+      if (nextScheduled) {
+        const nextStr = new Date(nextOccurrence).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        addNotification(`Completed "${target.title || 'Selected Journey'}"! Next ${target.recurrence} occurrence scheduled for ${nextStr}.`, { silent: true });
+      } else {
+        addNotification(`Completed journey: "${target.title || 'Selected Journey'}"!`, { silent: true });
+      }
+    } finally {
+      setTimeout(() => {
+        completingIdsRef.current.delete(journeyId);
+      }, 300);
     }
-    addNotification(`Completed journey: "${target?.title || 'Selected Journey'}"!`);
   };
 
-  const addNewJourney = async (title, url, category, tags = []) => {
+  const addNewJourney = async (title, url, category, tags = [], options = {}) => {
+    const priority = options?.priority || 'medium';
+    const recurrence = options?.recurrence || 'none';
+    const scheduledFor = options?.scheduled_for || options?.scheduledFor || null;
+
     if (supabaseConnected) {
       const { url: sbUrl, key: sbKey } = getSupabaseCredentials();
       const headers = {
@@ -352,8 +648,9 @@ export default function App() {
       
       try {
         const catRes = await fetch(`${sbUrl}/rest/v1/categories?select=id,name`, { headers });
-        const categories = await catRes.json();
-        const matched = categories.find(c => c.name.toLowerCase() === category.toLowerCase());
+        const catJson = await catRes.json();
+        const categories = handleSupabaseResponse(catJson);
+        const matched = categories.find(c => c && c.name && c.name.toLowerCase() === category.toLowerCase());
         const categoryId = matched ? matched.id : null;
 
         const res = await fetch(`${sbUrl}/rest/v1/journeys`, {
@@ -367,53 +664,64 @@ export default function App() {
             start_url: url,
             status: 'active',
             progress_pct: 0,
-            thumbnail_url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop',
+            thumbnail_url: getFallbackCategoryIcon(category),
             category_id: categoryId,
             tags
           })
         });
 
         if (res.ok) {
-          const inserted = await res.json();
-          const newJ = inserted[0];
+          const insertedJson = await res.json();
+          const inserted = handleSupabaseResponse(insertedJson);
+          if (inserted.length > 0) {
+            const newJ = inserted[0];
 
-          await fetch(`${sbUrl}/rest/v1/sessions`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              journey_id: newJ.id,
-              tab_url: url,
-              tab_title: title,
-              duration_seconds: 0,
-              metadata: { scroll_position: 0, interaction_count: 0 }
-            })
-          });
+            await fetch(`${sbUrl}/rest/v1/sessions`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                journey_id: newJ.id,
+                tab_url: url,
+                tab_title: title,
+                duration_seconds: 0,
+                metadata: { scroll_position: 0, interaction_count: 0 }
+              })
+            });
 
-          fetchSupabaseData(sbUrl, sbKey);
-          addNotification(`Started journey: "${title}"`);
-          return newJ;
+            fetchSupabaseData(sbUrl, sbKey);
+            addNotification(`Started journey: "${title}"`);
+            return newJ;
+          }
         }
       } catch (err) {
         console.error("Failed to add new journey to Supabase:", err);
       }
     } else {
-      const newJ = {
+      const newJ = normalizeJourney({
         id: generateUniqueId('j'),
         title,
         start_url: url,
         url: url,
         category,
         status: 'active',
+        priority,
+        recurrence,
+        scheduled_for: scheduledFor,
         progress_pct: 0,
         progressPct: 0,
-        thumbnail_url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop',
+        thumbnail_url: getFallbackCategoryIcon(category),
         created_at: new Date().toISOString(),
         last_active_at: new Date().toISOString(),
         tags
-      };
+      });
       setJourneys(prev => {
         const updated = [newJ, ...prev];
         saveLocalData('journeys', updated);
+        try {
+          localStorage.setItem('resumeflow_journeys', JSON.stringify(updated));
+        } catch (err) {
+          void err;
+        }
         syncWithExtension(updated);
         return updated;
       });
@@ -437,7 +745,42 @@ export default function App() {
     }
   };
 
-  const addNotification = (message) => {
+  const triggerDesktopNotification = (title, body, options = {}) => {
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    const isBrowserNotifEnabled = localStorage.getItem('resumeflow_notif_browser') !== 'false';
+    if (!isBrowserNotifEnabled) return;
+
+    if (Notification.permission === 'granted') {
+      try {
+        const notif = new Notification(title, {
+          body,
+          icon: '/assets/logo.png',
+          badge: '/assets/logo.png',
+          ...options
+        });
+        notif.onclick = () => {
+          window.focus();
+          notif.close();
+        };
+      } catch (err) {
+        console.warn('Native notification display failed:', err);
+      }
+    }
+  };
+
+  const requestNotificationPermission = async () => {
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      try {
+        const perm = await Notification.requestPermission();
+        return perm;
+      } catch {
+        return Notification.permission;
+      }
+    }
+    return 'denied';
+  };
+
+  const addNotification = (message, opts = {}) => {
     const newN = {
       id: generateUniqueId('n'),
       message,
@@ -452,6 +795,10 @@ export default function App() {
       }
       return updated;
     });
+    if (!opts?.silent && soundProfile !== 'none' && soundVolume > 0) {
+      playAlertSound(soundProfile, soundVolume);
+    }
+    triggerDesktopNotification('ResumeFlow Alert', message, opts);
   };
 
   const markAllNotificationsRead = () => {
@@ -463,6 +810,81 @@ export default function App() {
       return updated;
     });
   };
+
+  const exportAppBackup = useCallback(() => {
+    return exportBackup({
+      journeys,
+      categories: MOCK_CATEGORIES,
+      preferences: {
+        theme,
+        soundProfile,
+        soundVolume,
+        inactivityLimit: localStorage.getItem('resumeflow_inactivity_limit') || '7200',
+        excludedDomains: localStorage.getItem('resumeflow_excluded_domains') || 'chrome://, edge://, localhost:3000',
+        notifBrowser: localStorage.getItem('resumeflow_notif_browser') !== 'false',
+        notifMobile: localStorage.getItem('resumeflow_notif_mobile') !== 'false',
+        notifEmail: localStorage.getItem('resumeflow_notif_email') === 'true'
+      },
+      activeSessions
+    });
+  }, [journeys, theme, soundProfile, soundVolume, activeSessions]);
+
+  const importAppBackup = useCallback((payload, strategy = 'merge') => {
+    const currentState = {
+      journeys,
+      categories: MOCK_CATEGORIES,
+      preferences: {
+        theme,
+        soundProfile,
+        soundVolume
+      },
+      activeSessions
+    };
+    const reconciled = importBackup(payload, currentState, strategy);
+    const normalizedRestored = normalizeJourneys(reconciled.journeys);
+
+    setJourneys(normalizedRestored);
+    saveLocalData('journeys', normalizedRestored);
+    syncWithExtension(normalizedRestored);
+
+    if (Array.isArray(reconciled.activeSessions)) {
+      setActiveSessions(reconciled.activeSessions);
+      saveLocalData('activeSessions', reconciled.activeSessions);
+    }
+
+    const prefs = reconciled.preferences || {};
+    if (prefs.theme === 'dark' || prefs.theme === 'light' || prefs.theme === 'system') {
+      setTheme(prefs.theme);
+    }
+    if (typeof prefs.soundProfile === 'string' && SOUND_PROFILES.includes(prefs.soundProfile)) {
+      setSoundProfile(prefs.soundProfile);
+    }
+    if (typeof prefs.soundVolume === 'number' && Number.isFinite(prefs.soundVolume)) {
+      setSoundVolume(prefs.soundVolume);
+    }
+    try {
+      if (prefs.inactivityLimit !== undefined) {
+        localStorage.setItem('resumeflow_inactivity_limit', String(prefs.inactivityLimit));
+      }
+      if (prefs.excludedDomains !== undefined) {
+        localStorage.setItem('resumeflow_excluded_domains', String(prefs.excludedDomains));
+      }
+      if (prefs.notifBrowser !== undefined) {
+        localStorage.setItem('resumeflow_notif_browser', String(prefs.notifBrowser));
+      }
+      if (prefs.notifMobile !== undefined) {
+        localStorage.setItem('resumeflow_notif_mobile', String(prefs.notifMobile));
+      }
+      if (prefs.notifEmail !== undefined) {
+        localStorage.setItem('resumeflow_notif_email', String(prefs.notifEmail));
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    return reconciled;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [journeys, theme, soundProfile, soundVolume, activeSessions, setTheme, setSoundProfile, setSoundVolume]);
 
   const configureSupabase = (url, key) => {
     if (url && key) {
@@ -476,7 +898,7 @@ export default function App() {
       localStorage.removeItem('supabase_key');
       setSupabaseConnected(false);
       // Reload fallback data from local storage or defaults
-      const localJourneys = getLocalData('journeys', INITIAL_JOURNEYS);
+      const localJourneys = normalizeJourneys(getLocalData('journeys', INITIAL_JOURNEYS));
       const localSessions = getLocalData('sessions', INITIAL_SESSIONS);
       const localNotifications = getLocalData('notifications', INITIAL_NOTIFICATIONS);
       const localActiveSessions = getLocalData('activeSessions', INITIAL_ACTIVE_SESSIONS);
@@ -490,24 +912,33 @@ export default function App() {
 
   return (
     <IntentContext.Provider value={{
-
       journeys,
       sessions,
       activeSessions,
       setActiveSessions,
       notifications,
+      categories: MOCK_CATEGORIES,
       user,
       setUser,
       supabaseConnected,
+      soundProfile,
+      setSoundProfile,
+      soundVolume,
+      setSoundVolume,
       resumeJourney,
       snoozeJourney,
       deleteJourney,
       completeJourney,
       addNewJourney,
+      updateJourney,
       addNotification,
       markAllNotificationsRead,
       configureSupabase,
-      fetchSupabaseData
+      fetchSupabaseData,
+      requestNotificationPermission,
+      triggerDesktopNotification,
+      exportAppBackup,
+      importAppBackup
     }}>
       <BrowserRouter>
         <Routes>
@@ -523,7 +954,17 @@ export default function App() {
           
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <CommandPalette />
       </BrowserRouter>
+      <ToastContainer />
     </IntentContext.Provider>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }

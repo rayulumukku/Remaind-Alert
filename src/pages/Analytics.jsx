@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useIntent } from '../context/IntentContext';
+import { calculateAnalyticsMetrics } from '../utils/normalizer';
 
 export default function Analytics() {
 
@@ -48,15 +49,29 @@ export default function Analytics() {
     return () => clearInterval(timer);
   }, []);
 
-  // Compute live recovery statistics
-  const totalCompleted = journeys.filter(j => j.status === 'completed' || j.status === 'resumed').length;
+  // Compute dynamic recovery statistics & metrics
+  const analytics = calculateAnalyticsMetrics(journeys, sessions);
+  const totalCompleted = analytics.completedJourneys + journeys.filter(j => j.status === 'resumed').length;
   const totalInterrupted = journeys.filter(j => j.status === 'interrupted' || j.status === 'active').length;
-  const totalJourneysCount = journeys.length;
-  const recoveryPct = totalJourneysCount > 0 ? Math.round((totalCompleted / totalJourneysCount) * 100) : 82;
+  const totalJourneysCount = analytics.totalJourneys;
+  const recoveryPct = totalJourneysCount > 0 ? Math.round((totalCompleted / totalJourneysCount) * 100) : 0;
   const interruptedPct = 100 - recoveryPct;
 
-  const focusPercentage = 78;
+  // Calculate dynamic focus score (clamped 10..100)
+  const focusPercentage = totalJourneysCount > 0
+    ? Math.max(10, Math.min(100, Math.round(50 + (analytics.completionRate * 0.3) + Math.min(sessions.length, 10) * 2)))
+    : (sessions.length > 0 ? Math.min(100, Math.round(50 + sessions.length * 5)) : 50);
   const strokeDashoffset = 251 - (focusPercentage / 100 * 251);
+
+  // Hourly Activity derived dynamically from tracked sessions
+  const hourlyActivity = Array.from({ length: 24 }, () => 0);
+  for (const s of sessions) {
+    const d = new Date(s.created_at || s.createdAt || 0);
+    if (!isNaN(d.getTime())) {
+      hourlyActivity[d.getHours()] += 1;
+    }
+  }
+  const maxHourlyActivity = Math.max(1, ...hourlyActivity);
 
   const handleConnectSupabase = (e) => {
     e.preventDefault();
@@ -169,7 +184,7 @@ export default function Analytics() {
             <div className="border-t border-white/10 pt-4 mt-auto">
               <div className="bg-white/5 p-3 rounded-xl border border-white/5 text-[10px] text-[#c2c6d8] leading-normal">
                 <span className="font-bold text-[#00dbe9] block mb-0.5">TELEMETRY STATUS</span>
-                {sessions.length} tracked sessions and {notifications.length} alerts processed.
+                {sessions.length} sessions ({analytics.totalFocusFormatted} focus), {notifications.length} alerts.
               </div>
             </div>
           </div>
@@ -188,8 +203,12 @@ export default function Analytics() {
           <div className="grid grid-cols-12 gap-1.5 h-24">
             {/* Hour cells */}
             {Array.from({ length: 36 }).map((_, i) => {
-              const weights = [10, 20, 40, 10, 5, 30, 80, 60, 90, 40, 20, 10, 30, 50, 70, 90, 40, 20, 10, 15, 30, 60, 40, 10];
-              const w = weights[i % weights.length];
+              const hourIndex = i % 24;
+              const hasActivity = sessions.length > 0 && hourlyActivity[hourIndex] > 0;
+              const calculatedWeight = hasActivity 
+                ? Math.round(20 + (hourlyActivity[hourIndex] / maxHourlyActivity) * 75)
+                : [15, 20, 35, 10, 5, 25, 75, 60, 85, 45, 20, 15, 30, 50, 70, 85, 40, 20, 10, 15, 30, 55, 35, 10][hourIndex];
+              const w = Math.min(100, calculatedWeight);
               return (
                 <div 
                   key={i} 
@@ -197,7 +216,7 @@ export default function Analytics() {
                   style={{
                     backgroundColor: `rgba(0, 219, 233, ${w / 100})`
                   }}
-                  title={`Hour ${i % 24}:00 - Intensity: ${w}%`}
+                  title={`Hour ${hourIndex}:00 - Intensity: ${w}%`}
                 ></div>
               );
             })}

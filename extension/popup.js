@@ -16,6 +16,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const saveJourneyBtn = document.getElementById('saveJourneyBtn');
     const presetBtns = document.querySelectorAll('.preset-btn');
     const customIntervalLink = document.getElementById('customInterval');
+    const customIntervalToggle = document.getElementById('customIntervalToggle');
+    const customIntervalRow = document.getElementById('customIntervalRow');
+    const customMinutesInput = document.getElementById('customMinutesInput');
+    const applyCustomBtn = document.getElementById('applyCustomBtn');
+    const cancelCustomBtn = document.getElementById('cancelCustomBtn');
+    const selectedIntervalLabel = document.getElementById('selectedIntervalLabel');
 
     // UI Buttons
     const btnResume = document.getElementById('btnResume');
@@ -80,8 +86,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
                 if (!matched) {
                     const mins = Math.round(selectedTimeout / 60);
-                    customIntervalLink.innerText = `${mins} mins`;
-                    customIntervalLink.style.color = '#00dbe9';
+                    if (customIntervalLink) {
+                        customIntervalLink.innerText = `${mins} mins`;
+                        customIntervalLink.style.color = '#00dbe9';
+                    }
+                    if (customIntervalToggle) {
+                        customIntervalToggle.innerText = `${mins}m`;
+                    }
+                    if (selectedIntervalLabel) {
+                        selectedIntervalLabel.innerText = `${mins}m`;
+                    }
                 }
             }
         });
@@ -101,26 +115,98 @@ document.addEventListener('DOMContentLoaded', function () {
             selectedTimeout = parseInt(btn.getAttribute('data-value'), 10);
             
             // Reset custom interval text if clicked preset
-            customIntervalLink.innerText = "Custom...";
-            customIntervalLink.style.color = 'var(--primary)';
+            if (customIntervalLink) {
+                customIntervalLink.innerText = "Custom...";
+                customIntervalLink.style.color = 'var(--primary)';
+            }
+            if (customIntervalToggle) {
+                customIntervalToggle.innerText = "Custom";
+            }
+            if (customIntervalRow) {
+                customIntervalRow.classList.add('hidden');
+            }
+            if (selectedIntervalLabel) {
+                const labelMap = { 1800: '30m', 3600: '1 hour', 7200: '2 hours', 86400: '24 hours' };
+                selectedIntervalLabel.innerText = labelMap[selectedTimeout] || `${Math.round(selectedTimeout / 60)}m`;
+            }
         });
     });
 
-    // Custom Interval Click
-    customIntervalLink.addEventListener('click', function (e) {
-        e.preventDefault();
-        const customValue = prompt("Enter reminder inactivity duration in minutes (e.g. 90 for 1.5 hours):", "120");
-        if (customValue) {
-            const mins = parseInt(customValue, 10);
-            if (!isNaN(mins) && mins > 0) {
-                selectedTimeout = mins * 60;
-                presetBtns.forEach(b => b.classList.remove('active'));
-                customIntervalLink.innerText = `${mins} mins`;
-                customIntervalLink.style.color = '#00dbe9';
-                showToast(`Custom reminder set to ${mins} minutes.`);
+    // Custom Interval Controls (non-blocking inline UI replacing prompt)
+    const toggleCustomRow = function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        if (customIntervalRow) {
+            customIntervalRow.classList.toggle('hidden');
+            if (!customIntervalRow.classList.contains('hidden') && customMinutesInput) {
+                customMinutesInput.focus();
             }
         }
-    });
+    };
+
+    if (customIntervalToggle) {
+        customIntervalToggle.addEventListener('click', toggleCustomRow);
+    }
+    if (customIntervalLink) {
+        customIntervalLink.addEventListener('click', toggleCustomRow);
+    }
+
+    const applyCustomTime = function () {
+        if (!customMinutesInput) return;
+        const mins = parseInt(customMinutesInput.value, 10);
+        if (!isNaN(mins) && mins > 0) {
+            selectedTimeout = mins * 60;
+            presetBtns.forEach(b => b.classList.remove('active'));
+            if (selectedIntervalLabel) {
+                selectedIntervalLabel.innerText = `${mins}m`;
+            }
+            if (customIntervalToggle) {
+                customIntervalToggle.innerText = `${mins}m`;
+            }
+            if (customIntervalLink) {
+                customIntervalLink.innerText = `${mins} mins`;
+                customIntervalLink.style.color = '#00dbe9';
+            }
+            if (customIntervalRow) {
+                customIntervalRow.classList.add('hidden');
+            }
+            showToast(`Custom reminder set to ${mins} minutes.`);
+        } else {
+            showToast("Please enter a valid positive number.");
+        }
+    };
+
+    if (applyCustomBtn) {
+        applyCustomBtn.addEventListener('click', applyCustomTime);
+    }
+    if (customMinutesInput) {
+        customMinutesInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') applyCustomTime();
+            if (e.key === 'Escape' && customIntervalRow) customIntervalRow.classList.add('hidden');
+        });
+    }
+    if (cancelCustomBtn) {
+        cancelCustomBtn.addEventListener('click', function () {
+            if (customIntervalRow) customIntervalRow.classList.add('hidden');
+        });
+    }
+
+    function getTabScrollPosition(tabId, callback) {
+        if (!tabId || typeof chrome === 'undefined' || !chrome.tabs || !chrome.tabs.sendMessage) {
+            callback(0);
+            return;
+        }
+        try {
+            chrome.tabs.sendMessage(tabId, { action: 'getScrollPosition' }, function (response) {
+                if (chrome.runtime.lastError || !response || typeof response.scrollPosition !== 'number') {
+                    callback(0);
+                } else {
+                    callback(response.scrollPosition);
+                }
+            });
+        } catch {
+            callback(0);
+        }
+    }
 
     // 3. Save Journey handler
     saveJourneyBtn.addEventListener('click', function () {
@@ -129,31 +215,39 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        const journeyData = {
-            title: currentTab.title,
-            url: currentTab.url,
-            favIconUrl: currentTab.favIconUrl || '',
-            category: tabCategory.innerText,
-            timeoutSeconds: selectedTimeout,
-            timestamp: Date.now(),
-            isPriority: isPrioritySelected
-        };
+        getTabScrollPosition(currentTab.id, function (scrollPct) {
+            const clampedScroll = Math.min(100, Math.max(0, Math.round(Number(scrollPct) || 0)));
+            const journeyData = {
+                title: currentTab.title,
+                url: currentTab.url,
+                favIconUrl: currentTab.favIconUrl || '',
+                category: tabCategory.innerText,
+                timeoutSeconds: selectedTimeout,
+                timestamp: Date.now(),
+                isPriority: isPrioritySelected,
+                tabId: currentTab.id,
+                scrollPosition: clampedScroll,
+                scroll_position: clampedScroll,
+                progressPct: clampedScroll,
+                progress_pct: clampedScroll
+            };
 
-        // Send to background service worker to store and register alarm
-        if (typeof chrome !== 'undefined' && chrome.runtime) {
-            chrome.runtime.sendMessage({
-                action: 'saveJourney',
-                data: journeyData
-            }, function (response) {
-                if (response && response.success) {
-                    showToast("Journey saved successfully!");
-                } else {
-                    showToast("Saved to local offline queue.");
-                }
-            });
-        } else {
-            showToast("Saved to simulated storage.");
-        }
+            // Send to background service worker to store and register alarm
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                chrome.runtime.sendMessage({
+                    action: 'saveJourney',
+                    data: journeyData
+                }, function (response) {
+                    if (response && response.success) {
+                        showToast("Journey saved successfully!");
+                    } else {
+                        showToast("Saved to local offline queue.");
+                    }
+                });
+            } else {
+                showToast("Saved to simulated storage.");
+            }
+        });
     });
 
     // Secondary actions click handlers
@@ -251,8 +345,17 @@ document.addEventListener('DOMContentLoaded', function () {
                     btn.classList.remove('active');
                 }
             });
-            customIntervalLink.innerText = "Custom...";
-            customIntervalLink.style.color = 'var(--primary)';
+            if (customIntervalLink) {
+                customIntervalLink.innerText = "Custom...";
+                customIntervalLink.style.color = 'var(--primary)';
+            }
+            if (customIntervalToggle) {
+                customIntervalToggle.innerText = "Custom";
+            }
+            if (selectedIntervalLabel) {
+                const labelMap = { 1800: '30m', 3600: '1 hour', 7200: '2 hours', 86400: '24 hours' };
+                selectedIntervalLabel.innerText = labelMap[selectedTimeout] || `${Math.round(selectedTimeout / 60)}m`;
+            }
 
             // Notify background script of settings change
             chrome.runtime.sendMessage({ action: 'settingsUpdated' }, function () {

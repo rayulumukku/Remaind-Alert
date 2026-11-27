@@ -1,9 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useIntent } from '../context/IntentContext';
+import SoundSelector from '../components/SoundSelector';
+import ConfirmModal from '../components/ConfirmModal';
+import { validateBackupPayload } from '../utils/backupService';
 
 export default function Settings() {
 
-  const { supabaseConnected, configureSupabase, addNotification } = useIntent();
+  const {
+    supabaseConnected,
+    configureSupabase,
+    addNotification,
+    requestNotificationPermission,
+    soundProfile,
+    setSoundProfile,
+    soundVolume,
+    setSoundVolume,
+    exportAppBackup,
+    importAppBackup
+  } = useIntent();
+  const [permissionStatus, setPermissionStatus] = useState(() => (typeof window !== 'undefined' && 'Notification' in window) ? Notification.permission : 'denied');
 
   useEffect(() => {
     document.title = "Settings | ResumeFlow";
@@ -20,6 +35,38 @@ export default function Settings() {
   const [inactivityLimit, setInactivityLimit] = useState(() => localStorage.getItem('resumeflow_inactivity_limit') || '7200');
   const [excludedDomainList, setExcludedDomainList] = useState(() => localStorage.getItem('resumeflow_excluded_domains') || 'chrome://, edge://, localhost:3000');
 
+  // Backup & Restore state
+  const fileInputRef = useRef(null);
+  const [importStrategy, setImportStrategy] = useState('merge');
+  const [pendingBackup, setPendingBackup] = useState(null);
+  const [importError, setImportError] = useState('');
+
+  const triggerEventSync = () => {
+    const credsEvent = new CustomEvent('RESUMEFLOW_SYNC_CREDS', {
+      detail: { url: sbUrl, key: sbKey }
+    });
+    window.dispatchEvent(credsEvent);
+    addNotification("Telemetry configs updated.");
+  };
+
+  const dispatchSettingsSyncEvent = () => {
+    if (typeof window === 'undefined') return;
+    const excludedDomains = excludedDomainList
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean);
+    window.dispatchEvent(new CustomEvent('RESUMEFLOW_SYNC_SETTINGS', {
+      detail: {
+        supabaseUrl: sbUrl,
+        supabaseKey: sbKey,
+        inactivityLimit: Number(inactivityLimit) || 7200,
+        excludedDomains,
+        soundProfile,
+        soundVolume
+      }
+    }));
+  };
+
   const handleSaveSettings = (e) => {
     e.preventDefault();
     // Configure Supabase
@@ -30,7 +77,11 @@ export default function Settings() {
     localStorage.setItem('resumeflow_notif_email', String(notifEmail));
     localStorage.setItem('resumeflow_inactivity_limit', inactivityLimit);
     localStorage.setItem('resumeflow_excluded_domains', excludedDomainList);
-    
+    localStorage.setItem('resumeflow_sound_profile', soundProfile);
+    localStorage.setItem('resumeflow_sound_volume', String(soundVolume));
+
+    dispatchSettingsSyncEvent();
+
     // Sync credentials to Chrome Extension via custom event or direct runtime
     if (extId && typeof window !== 'undefined') {
       try {
@@ -59,167 +110,374 @@ export default function Settings() {
     }
   };
 
-  const triggerEventSync = () => {
-    const event = new CustomEvent('RESUMEFLOW_SYNC_CREDS', {
-      detail: { url: sbUrl, key: sbKey }
-    });
-    window.dispatchEvent(event);
-    addNotification("Telemetry configs updated.");
+  const handleExportBackup = () => {
+    if (typeof exportAppBackup !== 'function') return;
+    const payload = exportAppBackup();
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `resumeflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    window.dispatchEvent(new CustomEvent('resumeflow:toast', {
+      detail: { msg: `Exported ${payload.journeys.length} journey(s) to JSON backup.`, type: 'success' }
+    }));
+  };
+
+  const handleBackupFileSelected = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImportError('');
+    try {
+      const text = await file.text();
+      const validation = validateBackupPayload(text);
+      if (!validation.valid) {
+        const msg = `Invalid backup file: ${validation.errors.join(', ')}`;
+        setImportError(msg);
+        window.dispatchEvent(new CustomEvent('resumeflow:toast', {
+          detail: { msg, type: 'error' }
+        }));
+      } else {
+        const parsed = JSON.parse(text);
+        setPendingBackup(parsed);
+      }
+    } catch {
+      const msg = 'Unable to read JSON backup file.';
+      setImportError(msg);
+      window.dispatchEvent(new CustomEvent('resumeflow:toast', {
+        detail: { msg, type: 'error' }
+      }));
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const handleConfirmImport = () => {
+    if (!pendingBackup || typeof importAppBackup !== 'function') return;
+    try {
+      const restored = importAppBackup(pendingBackup, importStrategy);
+      if (restored?.preferences?.inactivityLimit !== undefined) {
+        setInactivityLimit(String(restored.preferences.inactivityLimit));
+      }
+      if (restored?.preferences?.excludedDomains !== undefined) {
+        setExcludedDomainList(String(restored.preferences.excludedDomains));
+      }
+      if (restored?.preferences?.notifBrowser !== undefined) {
+        setNotifBrowser(Boolean(restored.preferences.notifBrowser));
+      }
+      if (restored?.preferences?.notifMobile !== undefined) {
+        setNotifMobile(Boolean(restored.preferences.notifMobile));
+      }
+      if (restored?.preferences?.notifEmail !== undefined) {
+        setNotifEmail(Boolean(restored.preferences.notifEmail));
+      }
+      window.dispatchEvent(new CustomEvent('resumeflow:toast', {
+        detail: {
+          msg: `Restored ${restored.journeys.length} journey(s) via ${importStrategy.toUpperCase()} strategy.`,
+          type: 'success'
+        }
+      }));
+      addNotification(`Backup restored (${importStrategy}): ${restored.journeys.length} journey(s).`);
+      setPendingBackup(null);
+      setImportError('');
+    } catch (err) {
+      const msg = err?.message || 'Backup import failed.';
+      setImportError(msg);
+      setPendingBackup(null);
+      window.dispatchEvent(new CustomEvent('resumeflow:toast', {
+        detail: { msg, type: 'error' }
+      }));
+    }
   };
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-display-lg text-3xl font-black text-white mb-2">System Settings</h1>
-        <p className="text-[#c2c6d8] text-sm">Configure telemetry uplinks, inactivity engines, and notification endpoints.</p>
+        <h1 className="font-display-lg text-3xl font-black text-[var(--text-primary,#ffffff)] mb-2">System Settings</h1>
+        <p className="text-[var(--text-secondary,#c2c6d8)] text-sm">Configure telemetry uplinks, audio alerts, data backups, and notification endpoints.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {/* Left column settings form (8 cols) */}
-        <form onSubmit={handleSaveSettings} className="md:col-span-8 space-y-6">
-          
-          {/* Supabase connection */}
-          <div className="glass-panel p-6 rounded-2xl border border-white/5 space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-white flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#b0c6ff]">database</span>
-              Supabase Telemetry Sync
+        {/* Left column settings form & backup (8 cols) */}
+        <div className="md:col-span-8 space-y-6">
+          <form onSubmit={handleSaveSettings} className="space-y-6">
+            
+            {/* Supabase connection */}
+            <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
+              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+                <span className="material-symbols-outlined text-[var(--primary,#b0c6ff)]">database</span>
+                Supabase Telemetry Sync
+              </h3>
+              <p className="text-xs text-[var(--text-secondary,#c2c6d8)] leading-relaxed">
+                Sync saved tab metrics with a live Supabase server instance. When Supabase configuration is active, the extension and dashboard push updates in real-time.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">API Endpoint URL</label>
+                  <input 
+                    type="text"
+                    value={sbUrl}
+                    onChange={(e) => setSbUrl(e.target.value)}
+                    placeholder="https://your-project.supabase.co"
+                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#e5e2e1)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">Service Anon Key</label>
+                  <input 
+                    type="password"
+                    value={sbKey}
+                    onChange={(e) => setSbKey(e.target.value)}
+                    placeholder="eyJhbGciOiJIUzI1NiIsIn..."
+                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#e5e2e1)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+                  />
+                  <p className="text-[9px] text-[var(--text-muted,#8c90a1)] mt-1">Use the <span className="text-[var(--primary,#b0c6ff)] font-semibold">anon</span> or <span className="text-[var(--primary,#b0c6ff)] font-semibold">service_role</span> key — not the publishable key.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-2 text-xs">
+                <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[var(--accent,#00dbe9)] glow-accent' : 'bg-[var(--text-error,#ffb4ab)]'}`}></span>
+                <span className="text-[var(--text-secondary,#c2c6d8)]">
+                  Status: {supabaseConnected ? 'Uplink Established' : 'Offline Mock Mode Active'}
+                </span>
+              </div>
+            </div>
+
+
+            {/* Inactivity parameters */}
+            <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
+              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+                <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">timer</span>
+                Inactivity Engine Parameters
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">Default Inactivity Limit</label>
+                  <select 
+                    value={inactivityLimit}
+                    onChange={(e) => setInactivityLimit(e.target.value)}
+                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm focus:border-[var(--primary,#b0c6ff)] focus:outline-none text-[var(--text-primary,#e5e2e1)]"
+                  >
+                    <option value="1800">30 minutes</option>
+                    <option value="3600">1 hour</option>
+                    <option value="7200">2 hours</option>
+                    <option value="86400">24 hours</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">Excluded Domains</label>
+                  <input 
+                    type="text"
+                    value={excludedDomainList}
+                    onChange={(e) => setExcludedDomainList(e.target.value)}
+                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#e5e2e1)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Save Button */}
+            <button 
+              type="submit"
+              className="px-8 py-3.5 electric-flow text-[#002d6f] font-bold rounded-xl active:scale-[0.98] transition-transform text-sm cursor-pointer"
+            >
+              Save Configuration
+            </button>
+          </form>
+
+          {/* Data Backup & Restore */}
+          <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
+            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">backup</span>
+              Data Backup &amp; Restore
             </h3>
-            <p className="text-xs text-[#c2c6d8] leading-relaxed">
-              Sync saved tab metrics with a live Supabase server instance. When Supabase configuration is active, the extension and dashboard push updates in real-time.
+            <p className="text-xs text-[var(--text-secondary,#c2c6d8)] leading-relaxed">
+              Export all journeys, categories, active sessions, and preferences as a schema-validated JSON file, or restore from a previous backup.
             </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[10px] font-label-mono text-[#c2c6d8] uppercase mb-1 tracking-wider">API Endpoint URL</label>
-                <input 
-                  type="text"
-                  value={sbUrl}
-                  onChange={(e) => setSbUrl(e.target.value)}
-                  placeholder="https://your-project.supabase.co"
-                  className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-sm focus:border-[#b0c6ff] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[10px] font-label-mono text-[#c2c6d8] uppercase mb-1 tracking-wider">Service Anon Key</label>
-                <input 
-                  type="password"
-                  value={sbKey}
-                  onChange={(e) => setSbKey(e.target.value)}
-                  placeholder="eyJhbGciOiJIUzI1NiIsIn..."
-                  className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-sm focus:border-[#b0c6ff] focus:outline-none"
-                />
-                <p className="text-[9px] text-[#c2c6d8]/50 mt-1">Use the <span className="text-[#b0c6ff]">anon</span> or <span className="text-[#b0c6ff]">service_role</span> key — not the publishable key.</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-2 text-xs">
-              <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[#00dbe9] glow-accent' : 'bg-[#ffb4ab]'}`}></span>
-              <span className="text-[#c2c6d8]">
-                Status: {supabaseConnected ? 'Uplink Established' : 'Offline Mock Mode Active'}
-              </span>
-            </div>
-          </div>
 
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                className="px-4 py-2.5 rounded-xl bg-[rgb(var(--primary-rgb)/0.15)] hover:bg-[rgb(var(--primary-rgb)/0.25)] text-[var(--primary,#b0c6ff)] border border-[rgb(var(--primary-rgb)/0.3)] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <span className="material-symbols-outlined text-base">download</span>
+                Export JSON Backup
+              </button>
 
-          {/* Inactivity parameters */}
-          <div className="glass-panel p-6 rounded-2xl border border-white/5 space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-white flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#00dbe9]">timer</span>
-              Inactivity Engine Parameters
-            </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[10px] font-label-mono text-[#c2c6d8] uppercase mb-1 tracking-wider">Default Inactivity Limit</label>
-                <select 
-                  value={inactivityLimit}
-                  onChange={(e) => setInactivityLimit(e.target.value)}
-                  className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-sm focus:border-[#b0c6ff] focus:outline-none text-[#e5e2e1]"
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-1 bg-[var(--bg-surface,#1c1b1b)] p-1 rounded-lg border border-[var(--border-color,rgba(255,255,255,0.08))]" role="group" aria-label="Import strategy">
+                  <button
+                    type="button"
+                    onClick={() => setImportStrategy('merge')}
+                    className={`px-2.5 py-1 rounded text-[10px] font-label-mono uppercase transition-colors cursor-pointer ${
+                      importStrategy === 'merge'
+                        ? 'bg-[rgb(var(--primary-rgb)/0.2)] text-[var(--primary,#b0c6ff)] font-semibold'
+                        : 'text-[var(--text-secondary,#c2c6d8)] hover:text-[var(--text-primary,#e5e2e1)]'
+                    }`}
+                  >
+                    Merge
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setImportStrategy('replace')}
+                    className={`px-2.5 py-1 rounded text-[10px] font-label-mono uppercase transition-colors cursor-pointer ${
+                      importStrategy === 'replace'
+                        ? 'bg-[rgb(var(--error-rgb)/0.2)] text-[var(--text-error,#ffb4ab)] font-semibold'
+                        : 'text-[var(--text-secondary,#c2c6d8)] hover:text-[var(--text-primary,#e5e2e1)]'
+                    }`}
+                  >
+                    Replace
+                  </button>
+                </div>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  aria-label="Import JSON backup file"
+                  onChange={handleBackupFileSelected}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface,#1c1b1b)] hover:bg-slate-100 dark:hover:bg-white/10 text-[var(--text-primary,#e5e2e1)] border border-[var(--border-color,rgba(255,255,255,0.12))] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
-                  <option value="1800">30 minutes</option>
-                  <option value="3600">1 hour</option>
-                  <option value="7200">2 hours</option>
-                  <option value="86400">24 hours</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-label-mono text-[#c2c6d8] uppercase mb-1 tracking-wider">Excluded Domains</label>
-                <input 
-                  type="text"
-                  value={excludedDomainList}
-                  onChange={(e) => setExcludedDomainList(e.target.value)}
-                  className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-sm focus:border-[#b0c6ff] focus:outline-none"
-                />
+                  <span className="material-symbols-outlined text-base">upload_file</span>
+                  Import JSON Backup
+                </button>
               </div>
             </div>
+
+            {importError && (
+              <div role="alert" className="p-3 rounded-xl bg-[rgb(var(--error-rgb)/0.1)] border border-[rgb(var(--error-rgb)/0.3)] text-xs text-[var(--text-error,#ffb4ab)] flex items-center gap-2">
+                <span className="material-symbols-outlined text-base">error</span>
+                <span>{importError}</span>
+              </div>
+            )}
           </div>
+        </div>
 
-          {/* Save Button */}
-          <button 
-            type="submit"
-            className="px-8 py-3.5 electric-flow text-[#002d6f] font-bold rounded-xl active:scale-[0.98] transition-transform text-sm cursor-pointer"
-          >
-            Save Configuration
-          </button>
-        </form>
-
-        {/* Right column notifications (4 cols) */}
+        {/* Right column notifications & audio (4 cols) */}
         <div className="md:col-span-4 space-y-6">
-          <div className="glass-panel p-6 rounded-2xl border border-white/5 space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-white flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#ecb2ff]">notifications_active</span>
+          <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
+            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-purple-700 dark:text-[#ecb2ff]">notifications_active</span>
               Notification Endpoints
             </h3>
             
             <div className="space-y-4">
-              <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-xs text-[#c2c6d8]">Browser Push Notifications</span>
-                <input 
-                  type="checkbox" 
-                  checked={notifBrowser} 
-                  onChange={(e) => setNotifBrowser(e.target.checked)}
-                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0 cursor-pointer"
-                />
-              </label>
+              <div className="space-y-2">
+                <label className="flex items-center justify-between cursor-pointer">
+                  <span className="text-xs text-[var(--text-secondary,#c2c6d8)]">Browser Push Notifications</span>
+                  <input 
+                    type="checkbox" 
+                    checked={notifBrowser} 
+                    onChange={async (e) => {
+                      const checked = e.target.checked;
+                      setNotifBrowser(checked);
+                      if (checked && typeof window !== 'undefined' && 'Notification' in window) {
+                        if (Notification.permission === 'default') {
+                          const res = await (requestNotificationPermission ? requestNotificationPermission() : Notification.requestPermission());
+                          setPermissionStatus(res);
+                        }
+                      }
+                    }}
+                    className="rounded bg-[var(--bg-surface,#1c1b1b)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#b0c6ff)] focus:ring-0 cursor-pointer"
+                  />
+                </label>
+                <div className="flex items-center justify-between text-[10px] font-label-mono text-[var(--text-muted,#8c90a1)] pt-0.5">
+                  <span>Native Permission: <strong className={permissionStatus === 'granted' ? 'text-[var(--accent,#00dbe9)]' : permissionStatus === 'denied' ? 'text-[var(--text-error,#ffb4ab)]' : 'text-[var(--primary,#b0c6ff)]'}>{permissionStatus.toUpperCase()}</strong></span>
+                  {permissionStatus !== 'granted' && typeof window !== 'undefined' && 'Notification' in window && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await (requestNotificationPermission ? requestNotificationPermission() : Notification.requestPermission());
+                        setPermissionStatus(res);
+                        if (res === 'granted') {
+                          setNotifBrowser(true);
+                          addNotification('Browser desktop notifications enabled!');
+                        }
+                      }}
+                      className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/20 text-[var(--primary,#b0c6ff)] cursor-pointer"
+                    >
+                      REQUEST PERMISSION
+                    </button>
+                  )}
+                </div>
+              </div>
 
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-xs text-[#c2c6d8]">Mobile App Notifications</span>
+                <span className="text-xs text-[var(--text-secondary,#c2c6d8)]">Mobile App Notifications</span>
                 <input 
                   type="checkbox" 
                   checked={notifMobile} 
                   onChange={(e) => setNotifMobile(e.target.checked)}
-                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0 cursor-pointer"
+                  className="rounded bg-[var(--bg-surface,#1c1b1b)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#b0c6ff)] focus:ring-0 cursor-pointer"
                 />
               </label>
 
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-xs text-[#c2c6d8]">Email Summaries</span>
+                <span className="text-xs text-[var(--text-secondary,#c2c6d8)]">Email Summaries</span>
                 <input 
                   type="checkbox" 
                   checked={notifEmail} 
                   onChange={(e) => setNotifEmail(e.target.checked)}
-                  className="rounded bg-[#1c1b1b] border-white/10 text-[#b0c6ff] focus:ring-0 cursor-pointer"
+                  className="rounded bg-[var(--bg-surface,#1c1b1b)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#b0c6ff)] focus:ring-0 cursor-pointer"
                 />
               </label>
             </div>
           </div>
+
+          {/* Audio Alert Sound Selector */}
+          <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
+            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">music_note</span>
+              Audio Alert Engine
+            </h3>
+            <SoundSelector
+              value={soundProfile}
+              volume={Math.round((soundVolume ?? 0.8) * 100)}
+              onChange={(profile) => setSoundProfile(profile)}
+              onVolumeChange={(pct) => setSoundVolume(pct / 100)}
+            />
+          </div>
           
-          <div className="glass-panel p-6 rounded-2xl border border-white/5 space-y-2">
-            <h4 className="font-label-mono text-[9px] text-[#c2c6d8] uppercase tracking-widest">Extension Integration ID</h4>
+          <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-2">
+            <h4 className="font-label-mono text-[9px] text-[var(--text-secondary,#c2c6d8)] uppercase tracking-widest">Extension Integration ID</h4>
             <input 
               type="text"
               value={extId}
               onChange={(e) => setExtId(e.target.value)}
-              className="w-full bg-[#1c1b1b] border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-[#b0c6ff] focus:border-[#b0c6ff] focus:outline-none"
+              className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-xs font-mono text-[var(--primary,#b0c6ff)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
               placeholder="Paste Chrome Extension ID here..."
             />
-            <p className="text-[10px] text-[#c2c6d8]/60 mt-2">Enter your unpacked Extension ID here to link settings changes automatically.</p>
+            <p className="text-[10px] text-[var(--text-muted,#8c90a1)] mt-2">Enter your unpacked Extension ID here to link settings changes automatically.</p>
           </div>
         </div>
 
       </div>
+
+      <ConfirmModal
+        isOpen={!!pendingBackup}
+        title="Confirm Backup Restore"
+        message={`Import ${pendingBackup?.journeys?.length || 0} journey(s) using the "${importStrategy.toUpperCase()}" strategy? ${importStrategy === 'replace' ? 'This will overwrite your current local journeys.' : 'Newer records will be merged with your existing data.'}`}
+        confirmLabel={importStrategy === 'replace' ? 'Replace Data' : 'Merge Data'}
+        isDestructive={importStrategy === 'replace'}
+        confirmVariant={importStrategy === 'replace' ? 'danger' : 'primary'}
+        onConfirm={handleConfirmImport}
+        onCancel={() => setPendingBackup(null)}
+      />
     </div>
   );
 }

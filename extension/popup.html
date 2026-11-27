@@ -28,7 +28,7 @@
     <!-- Main Content Container -->
     <main>
         <!-- Active Tab Preview -->
-        <section class="glass-card" style="height: 120px;">
+        <section class="glass-card tab-preview-section">
             <div class="tab-preview-bg"></div>
             <div class="tab-preview-content">
                 <div class="tab-meta">
@@ -61,17 +61,30 @@
         </section>
 
         <!-- Reminder Presets (Save Journey Config) -->
-        <section class="glass-card">
-            <h4 class="status-label" style="margin-bottom: 8px;">Inactivity Reminder Preset</h4>
-            <div class="reminder-presets">
-                <button class="preset-btn" data-value="1800">30m</button>
-                <button class="preset-btn" data-value="3600">1h</button>
-                <button class="preset-btn active" data-value="7200">2h</button>
-                <button class="preset-btn" data-value="86400">24h</button>
+        <section class="glass-card presets-section">
+            <div class="preset-header">
+                <h4 class="status-label">Inactivity Reminder</h4>
+                <button type="button" id="customIntervalToggle" class="custom-toggle-btn">Custom</button>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 10px; color: var(--on-surface-variant);">
-                <span>Auto-cancels if you resume in time</span>
-                <a href="#" id="customInterval" style="color: var(--primary); text-decoration: none;">Custom...</a>
+            <div class="reminder-presets">
+                <button type="button" class="preset-btn" data-value="1800">30m</button>
+                <button type="button" class="preset-btn" data-value="3600">1h</button>
+                <button type="button" class="preset-btn active" data-value="7200">2h</button>
+                <button type="button" class="preset-btn" data-value="86400">24h</button>
+            </div>
+            <!-- Inline Custom Minutes Row -->
+            <div id="customIntervalRow" class="custom-interval-row hidden">
+                <div class="custom-input-group">
+                    <input type="number" id="customMinutesInput" min="1" max="10080" placeholder="e.g. 90" />
+                    <span class="custom-unit">min</span>
+                </div>
+                <button type="button" id="applyCustomBtn" class="apply-custom-btn">Set</button>
+                <button type="button" id="cancelCustomBtn" class="cancel-custom-btn" title="Cancel">✕</button>
+            </div>
+            <div class="preset-footer">
+                <span>Auto-cancels if resumed</span>
+                <span id="selectedIntervalLabel" class="selected-interval-label">2 hours</span>
+                <a href="#" id="customInterval" style="display: none;"></a>
             </div>
         </section>
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useIntent } from '../context/IntentContext';
+import { getFallbackCategoryIcon } from '../utils/normalizer';
 
 export default function Timeline() {
 
@@ -13,11 +14,15 @@ export default function Timeline() {
   }, []);
 
   const formatTime = (isoString) => {
-    return new Date(isoString).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    if (!isoString) return 'Just now';
+    const d = new Date(isoString);
+    return isNaN(d.getTime()) ? 'Just now' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
   const formatDate = (isoString) => {
-    return new Date(isoString).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' });
+    if (!isoString) return 'Recently';
+    const d = new Date(isoString);
+    return isNaN(d.getTime()) ? 'Recently' : d.toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' });
   };
 
   const getSessionCategory = (journeyId) => {
@@ -119,6 +124,10 @@ export default function Timeline() {
                           <img 
                             className="w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" 
                             src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=150&auto=format&fit=crop" 
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = getFallbackCategoryIcon(category);
+                            }}
                             alt="Mock preview"
                           />
                         </div>
@@ -159,6 +168,10 @@ export default function Timeline() {
               <img 
                 className="w-full h-full object-cover" 
                 src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&auto=format&fit=crop" 
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = getFallbackCategoryIcon(getSessionCategory(selectedSession.journey_id));
+                }}
                 alt="Detail preview"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>

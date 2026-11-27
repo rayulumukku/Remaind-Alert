@@ -26,9 +26,9 @@ body {
     color: var(--on-surface);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     width: 360px;
-    height: 520px;
-    overflow-y: auto;
-    overflow-x: hidden;
+    height: auto;
+    max-height: 500px;
+    overflow: hidden;
 }
 
 /* Material Icons Integration using local icons or standard font fallback if online */
@@ -45,14 +45,14 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    height: 56px;
-    background: rgba(15, 15, 15, 0.75);
+    height: 46px;
+    background: rgba(15, 15, 15, 0.85);
     backdrop-filter: blur(20px);
-    border-b: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 16px;
+    padding: 0 14px;
     z-index: 100;
 }
 
@@ -94,12 +94,12 @@ header h1 {
 }
 
 main {
-    margin-top: 56px;
-    padding: 16px;
+    margin-top: 46px;
+    padding: 10px 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    height: calc(100% - 56px);
+    gap: 8px;
+    height: calc(100% - 46px);
 }
 
 /* Glass Card styling */
@@ -108,7 +108,7 @@ main {
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
-    padding: 12px;
+    padding: 8px 12px;
     position: relative;
     overflow: hidden;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
@@ -128,7 +128,7 @@ main {
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
-    min-height: 100px;
+    min-height: 60px;
 }
 
 .tab-meta {
@@ -172,17 +172,17 @@ main {
 }
 
 .tab-details {
-    margin-top: 12px;
+    margin-top: 6px;
 }
 
 .tab-title {
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 600;
     color: #fff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
 }
 
 .tab-duration {
@@ -287,6 +287,92 @@ main {
     color: var(--primary);
 }
 
+/* Inline Custom Interval Styles */
+.preset-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.custom-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+.custom-toggle-btn:hover {
+    color: var(--tertiary);
+}
+.custom-interval-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.custom-interval-row.hidden {
+    display: none;
+}
+.custom-input-group {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    padding: 2px 6px;
+    flex: 1;
+}
+.custom-input-group input {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    outline: none;
+}
+.custom-unit {
+    font-size: 10px;
+    color: var(--on-surface-variant);
+    font-family: 'JetBrains Mono', monospace;
+}
+.apply-custom-btn {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cancel-custom-btn {
+    background: none;
+    border: none;
+    color: var(--outline);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+.preset-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--on-surface-variant);
+}
+.selected-interval-label {
+    color: var(--tertiary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
 /* Action button styles */
 .action-grid {
     display: grid;
@@ -325,12 +411,12 @@ main {
 /* Main action button */
 .save-btn {
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
     border: none;
     border-radius: 8px;
     color: #000;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -377,10 +463,10 @@ main {
 /* Side Panels styling */
 .side-panel {
     position: fixed;
-    top: 56px; /* below header */
+    top: 46px; /* below header */
     left: 0;
     width: 100%;
-    height: calc(100% - 56px);
+    height: calc(100% - 46px);
     background: rgba(10, 10, 10, 0.95);
     backdrop-filter: blur(20px);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
