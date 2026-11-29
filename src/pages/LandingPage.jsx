@@ -415,7 +415,12 @@ export default function LandingPage() {
             </span>
             <p className="text-white/70 text-xs mt-1">Intent recovery for high-momentum teams.</p>
           </div>
-          <span className="font-label-mono text-[10px] text-white/60">© 2025 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
+            <span className="font-label-mono text-[10px] text-white/60">
+              Developed by : <a href="https://rayulumukku.com/" target="_blank" rel="noopener noreferrer" className="text-[#2BEE34] hover:underline font-semibold transition-colors">Rayulu Mukku</a>
+            </span>
+            <span className="font-label-mono text-[10px] text-white/60">© 2025 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
+          </div>
         </div>
       </footer>
     </div>
