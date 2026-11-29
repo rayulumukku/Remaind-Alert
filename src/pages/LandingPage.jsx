@@ -17,27 +17,23 @@ export default function LandingPage() {
 
   return (
     <div className="bg-[#141414] text-[#FFFFFF] min-h-screen relative font-body-md antialiased">
-      {/* Decorative Blobs */}
-      <div className="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#2BEE34]/10 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#2BEE34]/5 rounded-full blur-[120px] pointer-events-none" style={{ animationDelay: '2s' }}></div>
-
       {/* Header */}
       <header className="fixed top-0 w-full z-50 bg-[#141414]/90 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
         <div className="flex justify-between items-center h-16 px-4 sm:px-6 max-w-7xl mx-auto w-full">
           <div className="flex items-center gap-8">
             <span 
-              className="font-headline-lg text-headline-lg font-bold text-[#25D162] drop-shadow-[0_0_8px_rgba(37,209,98,0.4)] flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" 
+              className="font-headline-lg text-headline-lg font-bold text-[#2BEE34] flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" 
               onClick={() => navigate('/')}
             >
               <img src={logoImg} className="w-6 h-6 object-contain" alt="ResumeFlow Logo" />
               ResumeFlow
             </span>
             <nav className="hidden md:flex items-center gap-6">
-              <a className="font-label-mono text-xs text-[#25D162] border-b-2 border-[#25D162] hover:text-[#25D162] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#">Home</a>
-              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#25D162] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#features">Features</a>
-              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#25D162] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#flow">Flow</a>
-              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#25D162] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#pricing">Pricing</a>
-              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#25D162] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#faq">FAQ</a>
+              <a className="font-label-mono text-xs text-[#2BEE34] border-b-2 border-[#2BEE34] hover:text-[#2BEE34] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#">Home</a>
+              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#2BEE34] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#features">Features</a>
+              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#2BEE34] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#flow">Flow</a>
+              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#2BEE34] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#pricing">Pricing</a>
+              <a className="font-label-mono text-xs text-[rgba(255,255,255,0.75)] hover:text-[#2BEE34] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none" href="#faq">FAQ</a>
             </nav>
           </div>
 
@@ -52,7 +48,7 @@ export default function LandingPage() {
             <button 
               type="button"
               onClick={handleLaunch} 
-              className="px-5 sm:px-6 py-2 electric-flow font-label-mono text-xs text-[#1D1D1D] rounded font-bold scale-105 active:scale-95 transition-transform cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="px-5 sm:px-6 py-2 electric-flow font-label-mono text-xs text-[#141414] rounded font-bold scale-105 active:scale-95 transition-transform cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               Get Started
             </button>
@@ -74,32 +70,32 @@ export default function LandingPage() {
 
         {/* Mobile Slide-Down Drawer Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#1D1D1D]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-5 shadow-2xl flex flex-col space-y-3 animate-slide-down">
+          <div className="md:hidden bg-[#141414]/95 backdrop-blur-2xl border-b border-white/10 px-6 py-5 shadow-2xl flex flex-col space-y-3 animate-slide-down">
             <a 
               href="#features" 
               onClick={() => setMobileMenuOpen(false)}
-              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#25D162] transition-colors py-2 border-b border-white/5"
+              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#2BEE34] transition-colors py-2 border-b border-white/5"
             >
               Features
             </a>
             <a 
               href="#flow" 
               onClick={() => setMobileMenuOpen(false)}
-              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#25D162] transition-colors py-2 border-b border-white/5"
+              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#2BEE34] transition-colors py-2 border-b border-white/5"
             >
               How it Works
             </a>
             <a 
               href="#pricing" 
               onClick={() => setMobileMenuOpen(false)}
-              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#25D162] transition-colors py-2 border-b border-white/5"
+              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#2BEE34] transition-colors py-2 border-b border-white/5"
             >
               Pricing
             </a>
             <a 
               href="#faq" 
               onClick={() => setMobileMenuOpen(false)}
-              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#25D162] transition-colors py-2 border-b border-white/5"
+              className="font-label-mono text-sm text-[#FFFFFF] hover:text-[#2BEE34] transition-colors py-2 border-b border-white/5"
             >
               FAQ
             </a>
@@ -114,7 +110,7 @@ export default function LandingPage() {
               <button 
                 type="button"
                 onClick={() => { setMobileMenuOpen(false); handleLaunch(); }}
-                className="w-full py-3 electric-flow font-label-mono text-xs text-[#1D1D1D] rounded-lg font-bold shadow-lg"
+                className="w-full py-3 electric-flow font-label-mono text-xs text-[#141414] rounded-lg font-bold shadow-lg"
               >
                 Open App
               </button>
@@ -130,7 +126,7 @@ export default function LandingPage() {
           <div className="relative z-10 max-w-4xl space-y-6">
             <h1 className="font-display-lg text-4xl md:text-6xl mb-stack-sm tracking-tighter leading-tight font-black">
               <span className="block text-white">Flow State,</span>
-              <span className="text-[#25D162] glow-text">Found.</span>
+              <span className="text-[#2BEE34]">Found.</span>
             </h1>
             <p className="font-body-md text-sm md:text-base text-[rgba(255,255,255,0.75)] max-w-2xl mx-auto leading-relaxed">
               The hyper-performance Intent Recovery System. Reconnect with interrupted digital journeys, track developer context, and sustain peak productivity.
@@ -139,14 +135,14 @@ export default function LandingPage() {
               <button 
                 type="button"
                 onClick={handleLaunch} 
-                className="px-8 py-4 electric-flow text-[#1D1D1D] rounded font-bold flex items-center gap-2 group transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="px-8 py-4 electric-flow text-[#141414] rounded font-bold flex items-center gap-2 group transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 Launch Dashboard
                 <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
               </button>
               <a 
                 href="#features" 
-                className="px-8 py-4 glass-panel text-[#FFFFFF] rounded font-bold border border-white/10 hover:border-[#25D162]/50 transition-all text-sm no-underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="px-8 py-4 glass-panel text-[#FFFFFF] rounded font-bold border border-white/10 hover:border-[#2BEE34]/50 transition-all text-sm no-underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 Explore Features
               </a>
@@ -166,7 +162,7 @@ export default function LandingPage() {
                   <div className="w-full h-1 bg-white/10 rounded-full"></div>
                 </div>
               </div>
-              <div className="relative aspect-video bg-[#141414] p-4 md:p-6 overflow-hidden flex flex-col justify-between select-none border-t border-white/10">
+              <div className="relative min-h-[300px] sm:aspect-video bg-[#141414] p-3 sm:p-5 md:p-6 overflow-hidden flex flex-col justify-between select-none border-t border-white/10">
                 {/* Mockup Top Sub-header */}
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
@@ -251,33 +247,6 @@ export default function LandingPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* Floating telemetry indicators */}
-                <div className="absolute top-1/4 -right-2 md:-right-6 w-52 p-3.5 glass-panel rounded-lg hidden md:block transform rotate-2 hover:rotate-0 transition-transform cursor-pointer border border-white/10">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="material-symbols-outlined text-[#2BEE34] text-base">insights</span>
-                    <span className="font-label-mono text-[10px] text-white font-semibold">Momentum Index</span>
-                  </div>
-                  <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full w-[85%] bg-[#2BEE34]"></div>
-                  </div>
-                  <p className="text-[9px] mt-1.5 text-white/75 font-label-mono">85% Optimization Achieved</p>
-                </div>
-
-                <div className="absolute bottom-6 -left-2 md:-left-6 w-44 p-3.5 glass-panel rounded-lg hidden md:block transform -rotate-2 hover:rotate-0 transition-transform cursor-pointer border border-white/10">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="material-symbols-outlined text-[#2BEE34] text-base">rocket_launch</span>
-                    <span className="font-label-mono text-[10px] text-white font-semibold">Sync uplink</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <div className="w-7 h-7 rounded bg-[#141414] flex items-center justify-center border border-white/15 text-white/80">
-                      <span className="material-symbols-outlined text-xs">phone_iphone</span>
-                    </div>
-                    <div className="w-7 h-7 rounded bg-[#141414] flex items-center justify-center border border-white/15 text-white/80">
-                      <span className="material-symbols-outlined text-xs">laptop_mac</span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -294,7 +263,7 @@ export default function LandingPage() {
             <div className="col-span-12 md:col-span-8 h-80 glass-panel rounded-xl p-8 relative overflow-hidden group">
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <span className="material-symbols-outlined text-[#25D162] text-4xl mb-4">grid_view</span>
+                  <span className="material-symbols-outlined text-[#2BEE34] text-4xl mb-4">grid_view</span>
                   <h3 className="font-headline-lg text-xl font-bold mb-2">Unified Dashboard</h3>
                   <p className="text-[rgba(255,255,255,0.75)] max-w-md text-sm leading-relaxed">
                     Track all active tabs, learning timelines, and comparative researches in one centralized glassmorphic control center.
@@ -304,7 +273,7 @@ export default function LandingPage() {
             </div>
 
             <div className="col-span-12 md:col-span-4 h-80 glass-panel rounded-xl p-8 flex flex-col justify-end">
-              <span className="material-symbols-outlined text-[#25D162] text-4xl mb-4">lock</span>
+              <span className="material-symbols-outlined text-[#2BEE34] text-4xl mb-4">lock</span>
               <h3 className="font-headline-lg text-lg font-bold mb-2">Vault Security</h3>
               <p className="text-[rgba(255,255,255,0.75)] text-xs leading-relaxed">
                 Your browsing history remains localized. Encrypted storage backups ensure strict user privacy.
@@ -312,8 +281,8 @@ export default function LandingPage() {
             </div>
 
             <div className="col-span-12 md:col-span-4 h-80 glass-panel rounded-xl p-8 flex flex-col justify-center text-center">
-              <div className="w-16 h-16 rounded-full bg-[#25D162]/10 flex items-center justify-center mx-auto mb-6">
-                <span className="material-symbols-outlined text-[#25D162] text-3xl">hub</span>
+              <div className="w-16 h-16 rounded-full bg-[#2BEE34]/10 flex items-center justify-center mx-auto mb-6">
+                <span className="material-symbols-outlined text-[#2BEE34] text-3xl">hub</span>
               </div>
               <h3 className="font-headline-lg text-lg font-bold mb-2">Neural Timelines</h3>
               <p className="text-[rgba(255,255,255,0.75)] text-xs leading-relaxed">
@@ -323,16 +292,16 @@ export default function LandingPage() {
 
             <div className="col-span-12 md:col-span-8 h-80 glass-panel rounded-xl p-8 relative overflow-hidden flex flex-col justify-between" id="flow">
               <div>
-                <span className="material-symbols-outlined text-[#25D162] text-4xl mb-4">sync</span>
+                <span className="material-symbols-outlined text-[#2BEE34] text-4xl mb-4">sync</span>
                 <h3 className="font-headline-lg text-xl font-bold mb-2">MV3 Browser Extension</h3>
                 <p className="text-[rgba(255,255,255,0.75)] max-w-md text-sm leading-relaxed">
                   Real-time activity telemetry detects interruptions automatically, triggering subtle sound alerts and native notification reminders.
                 </p>
               </div>
               <div className="flex gap-3">
-                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#25D162] border border-white/10">Chrome MV3</span>
-                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#25D162] border border-white/10">Web Audio API</span>
-                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#25D162] border border-white/10">Supabase REST</span>
+                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#2BEE34] border border-white/10">Chrome MV3</span>
+                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#2BEE34] border border-white/10">Web Audio API</span>
+                <span className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-label-mono text-[#2BEE34] border border-white/10">Supabase REST</span>
               </div>
             </div>
           </div>
@@ -354,13 +323,13 @@ export default function LandingPage() {
               </div>
               <ul className="space-y-4 mb-8 text-xs text-[rgba(255,255,255,0.75)]">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> Local Dashboard Tracking
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> Local Dashboard Tracking
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> Extension Integration
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> Extension Integration
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> 3 Saved Journeys limit
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> 3 Saved Journeys limit
                 </li>
               </ul>
               <button 
@@ -372,28 +341,28 @@ export default function LandingPage() {
               </button>
             </div>
 
-            <div className="glass-panel rounded-xl p-8 border-[#25D162]/30 relative overflow-hidden shadow-[0_0_50px_rgba(37,209,98,0.15)]">
-              <div className="absolute top-0 right-0 px-4 py-1 electric-flow text-[9px] font-label-mono font-bold uppercase text-[#1D1D1D]">Popular</div>
-              <span className="font-label-mono text-xs text-[#25D162] uppercase mb-2 block">Architect</span>
+            <div className="glass-panel rounded-xl p-8 border-[#2BEE34]/30 relative overflow-hidden border-white/15">
+              <div className="absolute top-0 right-0 px-4 py-1 electric-flow text-[9px] font-label-mono font-bold uppercase text-[#141414]">Popular</div>
+              <span className="font-label-mono text-xs text-[#2BEE34] uppercase mb-2 block">Architect</span>
               <div className="flex items-baseline gap-1 mb-6">
-                <span className="font-display-lg text-5xl font-bold text-[#25D162] glow-text">$19</span>
+                <span className="font-display-lg text-5xl font-bold text-[#2BEE34] ">$19</span>
                 <span className="text-[rgba(255,255,255,0.75)] text-xs">/mo</span>
               </div>
               <ul className="space-y-4 mb-8 text-xs text-[#FFFFFF]">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> Unlimited Journeys
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> Unlimited Journeys
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> Cross-Device Push Sync
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> Cross-Device Push Sync
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> Real-time Network Graphs
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> Real-time Network Graphs
                 </li>
               </ul>
               <button 
                 type="button"
                 onClick={handleLaunch} 
-                className="w-full py-4 electric-flow text-[#1D1D1D] rounded font-bold shadow-lg transition-all font-label-mono text-xs cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="w-full py-4 electric-flow text-[#141414] rounded font-bold shadow-lg transition-all font-label-mono text-xs cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 Go Pro
               </button>
@@ -406,13 +375,13 @@ export default function LandingPage() {
               </div>
               <ul className="space-y-4 mb-8 text-xs text-[rgba(255,255,255,0.75)]">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> Dedicated Clusters
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> Dedicated Clusters
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> SSO & Security Hardening
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> SSO & Security Hardening
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm text-[#25D162]">done</span> 24/7 Priority Support
+                  <span className="material-symbols-outlined text-sm text-[#2BEE34]">done</span> 24/7 Priority Support
                 </li>
               </ul>
               <button 
@@ -469,12 +438,12 @@ export default function LandingPage() {
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="Enter your email..." 
-                  className="bg-[#2B2B2B] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#25D162] text-sm w-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none text-[#FFFFFF]"
+                  className="bg-[#141414] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#2BEE34] text-sm w-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none text-[#FFFFFF]"
                 />
                 <button 
                   type="button"
                   onClick={handleLaunch} 
-                  className="px-6 py-3 electric-flow text-[#1D1D1D] rounded font-bold shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="px-6 py-3 electric-flow text-[#141414] rounded font-bold shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   Request Invitation
                 </button>

@@ -50,11 +50,11 @@ export default function Dashboard() {
   const getCategoryColor = (category) => {
     switch (category) {
       // dark: variants use original palette tokens for WCAG light-mode verification
-      case 'Learning':       return 'bg-[#18863F]/15 dark:bg-[#25D162]/15 text-[#157336] dark:text-[#b0c6ff] border-[#18863F]/30 dark:border-[#25D162]/35';
-      case 'Coding':         return 'bg-[#1D1D1D]/10 dark:bg-[#25D162]/10 text-[#1D1D1D] dark:text-[#ecb2ff] border-[#1D1D1D]/20 dark:border-[#25D162]/25';
+      case 'Learning':       return 'bg-[#18863F]/15 dark:bg-[#2BEE34]/15 text-[#157336] dark:text-[#b0c6ff] border-[#18863F]/30 dark:border-[#2BEE34]/35';
+      case 'Coding':         return 'bg-[#141414]/10 dark:bg-[#2BEE34]/10 text-[#141414] dark:text-[#ecb2ff] border-[#141414]/20 dark:border-[#2BEE34]/25';
       case 'Documentation':  return 'bg-[#18863F]/15 dark:bg-white/10 text-[#157336] dark:text-[#7df4ff] border-[#18863F]/30 dark:border-white/20';
-      case 'Shopping':       return 'bg-[#1D1D1D]/10 dark:bg-white/10 text-[#1D1D1D] dark:text-[#00dbe9] border-[#1D1D1D]/20 dark:border-white/20';
-      default:               return 'bg-[#1D1D1D]/10 dark:bg-[#2B2B2B] text-[#1D1D1D] dark:text-[rgba(255,255,255,0.80)] border-[#1D1D1D]/20 dark:border-white/15';
+      case 'Shopping':       return 'bg-[#141414]/10 dark:bg-white/10 text-[#141414] dark:text-[#00dbe9] border-[#141414]/20 dark:border-white/20';
+      default:               return 'bg-[#141414]/10 dark:bg-[#141414] text-[#141414] dark:text-[rgba(255,255,255,0.80)] border-[#141414]/20 dark:border-white/15';
     }
   };
 
@@ -77,13 +77,13 @@ export default function Dashboard() {
         <div>
           <h2 className="font-display-lg text-3xl font-black text-[var(--text-primary,#FFFFFF)] leading-none">Nexus Command</h2>
           <p className="font-body-md text-sm text-[var(--text-secondary,rgba(255,255,255,0.75))] mt-2">
-            System status: <span className="text-[var(--accent,#25D162)] font-bold">Optimal</span> • {activeJourneys.length} Interrupted Intent Mappings
+            System status: <span className="text-[var(--accent,#2BEE34)] font-bold">Optimal</span> • {activeJourneys.length} Interrupted Intent Mappings
           </p>
         </div>
         <div className="flex gap-2">
           <div className="px-4 py-2 glass-panel rounded-lg flex items-center gap-2 border border-[var(--border-color,rgba(255,255,255,0.1))]">
-            <span className="w-2 h-2 rounded-full bg-[var(--accent,#25D162)] animate-pulse"></span>
-            <span className="font-label-mono text-[10px] text-[var(--accent,#25D162)] uppercase tracking-widest">LIVE UPLINK ACTIVE</span>
+            <span className="w-2 h-2 rounded-full bg-[var(--accent,#2BEE34)] animate-pulse"></span>
+            <span className="font-label-mono text-[10px] text-[var(--accent,#2BEE34)] uppercase tracking-widest">LIVE UPLINK ACTIVE</span>
           </div>
         </div>
       </section>
@@ -96,7 +96,7 @@ export default function Dashboard() {
           <div className="absolute top-0 left-0 w-full h-1 bg-[#2BEE34]/50"></div>
           <div className="flex justify-between items-center mb-6">
             <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
-              <span className="material-symbols-outlined text-[var(--primary,#25D162)]">timeline</span>
+              <span className="material-symbols-outlined text-[var(--primary,#2BEE34)]">timeline</span>
               Temporal Focus Loads
             </h3>
             <div className="flex gap-1.5 bg-white/5 p-1 rounded-lg border border-white/10">
@@ -118,7 +118,7 @@ export default function Dashboard() {
           <div className="h-56 flex items-end gap-3 group-hover:opacity-90 transition-opacity">
             {barPercentages.map((pct, idx) => (
               <div key={idx} className="flex-1 bg-[rgb(var(--primary-rgb)/0.3)] hover:bg-[rgb(var(--primary-rgb)/0.6)] rounded-t transition-all relative group/bar" style={{ height: `${pct}%` }}>
-                <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-mono text-[10px] text-[var(--primary,#25D162)]">{pct}%</div>
+                <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-mono text-[10px] text-[var(--primary,#2BEE34)]">{pct}%</div>
               </div>
             ))}
           </div>
@@ -126,15 +126,15 @@ export default function Dashboard() {
           <div className="mt-4 flex justify-between border-t border-[var(--border-color,rgba(255,255,255,0.08))] pt-4">
             <div className="text-center">
               <p className="font-label-mono text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase">Focus load</p>
-              <p className="text-base font-bold text-[var(--primary,#25D162)] mt-0.5">{focusLoadDisplay}</p>
+              <p className="text-base font-bold text-[var(--primary,#2BEE34)] mt-0.5">{focusLoadDisplay}</p>
             </div>
             <div className="text-center">
               <p className="font-label-mono text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase">Latency</p>
-              <p className="text-base font-bold text-[var(--accent,#25D162)] mt-0.5">14ms</p>
+              <p className="text-base font-bold text-[var(--accent,#2BEE34)] mt-0.5">14ms</p>
             </div>
             <div className="text-center">
               <p className="font-label-mono text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase">Recovery rate</p>
-              <p className="text-base font-bold text-[var(--accent,#25D162)] mt-0.5">{recoveryRate}</p>
+              <p className="text-base font-bold text-[var(--accent,#2BEE34)] mt-0.5">{recoveryRate}</p>
             </div>
           </div>
         </div>
@@ -155,16 +155,16 @@ export default function Dashboard() {
                 <line x1="100" y1="100" x2="70" y2="150" stroke="var(--text-muted,rgba(255,255,255,0.60))" strokeWidth="0.6" />
                 <line x1="100" y1="100" x2="150" y2="140" stroke="var(--text-muted,rgba(255,255,255,0.60))" strokeWidth="0.6" strokeDasharray="4 4" />
 
-                <circle cx="100" cy="100" r="10" fill="#25D162" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('React Core')} />
+                <circle cx="100" cy="100" r="10" fill="#2BEE34" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('React Core')} />
                 <circle cx="40" cy="50" r="6" fill="var(--text-primary,#FFFFFF)" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Vite Docs')} />
-                <circle cx="160" cy="60" r="8" fill="#25D162" opacity="0.75" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Github Repo')} />
+                <circle cx="160" cy="60" r="8" fill="#2BEE34" opacity="0.75" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Github Repo')} />
                 <circle cx="70" cy="150" r="5" fill="var(--text-primary,#FFFFFF)" opacity="0.8" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Chrome API')} />
-                <circle cx="150" cy="140" r="7" fill="#25D162" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Stack Overflow')} />
+                <circle cx="150" cy="140" r="7" fill="#2BEE34" className="cursor-pointer transition-transform hover:scale-125" onClick={() => setActiveNode('Stack Overflow')} />
               </svg>
             </div>
             
             <div className="relative z-10 glass-panel px-3 py-1.5 rounded border border-[rgb(var(--primary-rgb)/0.2)] text-center pointer-events-none">
-              <span className="font-label-mono text-[9px] text-[var(--primary,#25D162)] uppercase tracking-wider block">
+              <span className="font-label-mono text-[9px] text-[var(--primary,#2BEE34)] uppercase tracking-wider block">
                 {activeNode ? `Active Node: ${activeNode}` : 'SCANNING TELEMETRY...'}
               </span>
             </div>
@@ -182,10 +182,10 @@ export default function Dashboard() {
         <div className="md:col-span-6 space-y-4">
           <div className="flex justify-between items-center">
             <h3 className="font-headline-lg text-lg font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
-              <span className="w-2.5 h-2.5 bg-[var(--accent,#25D162)] rounded-full animate-ping"></span>
+              <span className="w-2.5 h-2.5 bg-[var(--accent,#2BEE34)] rounded-full animate-ping"></span>
               Active Sessions
             </h3>
-            <span className="font-label-mono text-[10px] text-[var(--accent,#25D162)] tracking-widest">LIVE TELEMETRY</span>
+            <span className="font-label-mono text-[10px] text-[var(--accent,#2BEE34)] tracking-widest">LIVE TELEMETRY</span>
           </div>
           
           {activeSessions.length === 0 ? (
@@ -199,12 +199,12 @@ export default function Dashboard() {
               {activeSessions.map(session => {
                 const elapsedSec = session.elapsedSeconds ?? (session.startTime ? Math.max(0, Math.round((nowTime - session.startTime) / 1000)) : 0);
                 return (
-                  <div key={session.id || session.tabId} className="glass-card rounded-xl p-4 border border-[var(--border-color,rgba(255,255,255,0.08))] flex gap-4 hover:border-[var(--accent,#25D162)] transition-all relative overflow-hidden group">
+                  <div key={session.id || session.tabId} className="glass-card rounded-xl p-4 border border-[var(--border-color,rgba(255,255,255,0.08))] flex gap-4 hover:border-[var(--accent,#2BEE34)] transition-all relative overflow-hidden group">
                     {session.isTracking && (
-                      <div className="absolute top-0 right-0 h-[2px] w-24 bg-[var(--accent,#25D162)] animate-pulse"></div>
+                      <div className="absolute top-0 right-0 h-[2px] w-24 bg-[var(--accent,#2BEE34)] animate-pulse"></div>
                     )}
                     <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
-                      <span className="material-symbols-outlined text-[var(--accent,#25D162)]">
+                      <span className="material-symbols-outlined text-[var(--accent,#2BEE34)]">
                         {session.category === 'Coding' ? 'code' : session.category === 'Learning' ? 'school' : session.category === 'Documentation' ? 'description' : 'explore'}
                       </span>
                     </div>
@@ -214,8 +214,8 @@ export default function Dashboard() {
                           <span className={`px-2 py-0.5 rounded text-[8px] font-label-mono tracking-widest border ${getCategoryColor(session.category)}`}>
                             {(session.category || 'Research').toUpperCase()}
                           </span>
-                          <span className="text-[10px] text-[var(--accent,#25D162)] font-label-mono flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 bg-[var(--accent,#25D162)] rounded-full animate-pulse"></span>
+                          <span className="text-[10px] text-[var(--accent,#2BEE34)] font-label-mono flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 bg-[var(--accent,#2BEE34)] rounded-full animate-pulse"></span>
                             {formatDuration(elapsedSec)}
                           </span>
                         </div>
@@ -225,7 +225,7 @@ export default function Dashboard() {
                         <span className="text-[10px] text-[var(--text-secondary,rgba(255,255,255,0.75))] truncate flex-1 font-mono">{session.tab_url}</span>
                         <div className="flex items-center gap-1 font-label-mono text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] shrink-0">
                           <span>Scroll:</span>
-                          <span className="text-[var(--accent,#25D162)] font-bold">{session.scrollPosition || 0}%</span>
+                          <span className="text-[var(--accent,#2BEE34)] font-bold">{session.scrollPosition || 0}%</span>
                         </div>
                       </div>
                     </div>
@@ -240,12 +240,12 @@ export default function Dashboard() {
         <div className="md:col-span-6 space-y-4">
           <div className="flex justify-between items-center">
             <h3 className="font-headline-lg text-lg font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
-              <span className="material-symbols-outlined text-[var(--primary,#25D162)] text-xl">bookmark</span>
+              <span className="material-symbols-outlined text-[var(--primary,#2BEE34)] text-xl">bookmark</span>
               Saved Journey Cards
             </h3>
             <button 
               onClick={() => navigate('/journeys')}
-              className="text-xs text-[var(--primary,#25D162)] hover:underline font-label-mono uppercase tracking-wider cursor-pointer"
+              className="text-xs text-[var(--primary,#2BEE34)] hover:underline font-label-mono uppercase tracking-wider cursor-pointer"
             >
               View All
             </button>
@@ -269,7 +269,7 @@ export default function Dashboard() {
                 }
 
                 return (
-                  <div key={journey.id} className="glass-card rounded-xl p-4 flex gap-4 border border-[var(--border-color,rgba(255,255,255,0.08))] relative overflow-hidden group hover:border-[var(--primary,#25D162)] transition-all">
+                  <div key={journey.id} className="glass-card rounded-xl p-4 flex gap-4 border border-[var(--border-color,rgba(255,255,255,0.08))] relative overflow-hidden group hover:border-[var(--primary,#2BEE34)] transition-all">
                     {/* Thumbnail / Category block */}
                     <div className="w-16 h-16 rounded-lg overflow-hidden relative bg-slate-200 dark:bg-white/5 shrink-0 border border-[var(--border-color,rgba(255,255,255,0.1))]">
                       <img 
@@ -281,7 +281,7 @@ export default function Dashboard() {
                         className="w-full h-full object-cover opacity-50" 
                         alt={journey.title} 
                       />
-                      <div className="absolute inset-0 bg-[#1D1D1D]/40"></div>
+                      <div className="absolute inset-0 bg-[#141414]/40"></div>
                     </div>
                     
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -303,7 +303,7 @@ export default function Dashboard() {
                             <div className={`h-full ${getProgressColor(journey.category)}`} style={{ width: `${progress}%` }}></div>
                           </div>
                         </div>
-                        <span className="text-[10px] font-label-mono text-[var(--primary,#25D162)] shrink-0 font-bold">{progress}%</span>
+                        <span className="text-[10px] font-label-mono text-[var(--primary,#2BEE34)] shrink-0 font-bold">{progress}%</span>
                       </div>
                     </div>
                     
@@ -313,14 +313,14 @@ export default function Dashboard() {
                         <>
                           <button 
                             onClick={() => resumeJourney(journey.id)} 
-                            className="p-1.5 bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] rounded-lg hover:brightness-110 transition-all cursor-pointer flex items-center justify-center" 
+                            className="p-1.5 bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] rounded-lg hover:brightness-110 transition-all cursor-pointer flex items-center justify-center" 
                             title="Resume Journey"
                           >
                             <span className="material-symbols-outlined text-sm font-bold">play_arrow</span>
                           </button>
                           <button 
                             onClick={() => setJourneyToSnooze(journey)} 
-                            className="p-1.5 bg-slate-100 dark:bg-white/5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--accent,#25D162)] rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-all cursor-pointer flex items-center justify-center" 
+                            className="p-1.5 bg-slate-100 dark:bg-white/5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--accent,#2BEE34)] rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-all cursor-pointer flex items-center justify-center" 
                             title="Snooze Reminder"
                             aria-label={`Snooze ${journey.title}`}
                           >
@@ -328,7 +328,7 @@ export default function Dashboard() {
                           </button>
                         </>
                       ) : (
-                        <div className="p-1.5 text-[var(--accent,#25D162)] flex items-center justify-center" title="Completed">
+                        <div className="p-1.5 text-[var(--accent,#2BEE34)] flex items-center justify-center" title="Completed">
                           <span className="material-symbols-outlined text-sm">check_circle</span>
                         </div>
                       )}

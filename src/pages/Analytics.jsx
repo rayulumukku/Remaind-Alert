@@ -99,41 +99,41 @@ export default function Analytics() {
       <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6">
         
         {/* Total Journeys Recovered (2 cols) */}
-        <div className="glass-card md:col-span-2 p-6 rounded-2xl flex flex-col justify-between relative overflow-hidden group border border-white/5">
+        <div className="glass-card md:col-span-2 p-6 rounded-2xl flex flex-col justify-between relative overflow-hidden group border border-white/10">
           <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
             <span className="material-symbols-outlined text-[80px]" style={{ fontVariationSettings: "'FILL' 1" }}>autorenew</span>
           </div>
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#25D162] glow-accent animate-pulse"></span>
-              <span className="font-label-mono text-[9px] text-[#25D162] uppercase tracking-widest">Real-time Recovery</span>
+              <span className="w-2 h-2 rounded-full bg-[#2BEE34] animate-pulse"></span>
+              <span className="font-label-mono text-[9px] text-[#2BEE34] uppercase tracking-widest font-semibold">Real-time Recovery</span>
             </div>
-            <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider">Total Active Mappings</h3>
+            <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider">Total Active Mappings</h3>
             <div className="flex items-baseline gap-4 mt-2">
-              <span className="font-headline-lg text-4xl font-bold text-white">{journeys.length}</span>
-              <span className="font-label-mono text-[#25D162] text-xs font-semibold">{totalCompleted} recovered / {totalInterrupted} active</span>
+              <span className="font-headline text-4xl font-bold text-white">{journeys.length}</span>
+              <span className="font-label-mono text-[#2BEE34] text-xs font-semibold">{totalCompleted} recovered / {totalInterrupted} active</span>
             </div>
           </div>
           
           <div className="mt-8 h-12 w-full flex items-end gap-1.5">
-            <div className="flex-1 bg-[#25D162]/10 rounded-t-sm h-[40%]"></div>
-            <div className="flex-1 bg-[#25D162]/15 rounded-t-sm h-[60%]"></div>
-            <div className="flex-1 bg-[#25D162]/20 rounded-t-sm h-[80%]"></div>
-            <div className="flex-1 bg-[#25D162]/30 rounded-t-sm h-[55%]"></div>
-            <div className="flex-1 bg-[#25D162]/40 rounded-t-sm h-[90%]"></div>
-            <div className="flex-1 bg-[#25D162]/60 rounded-t-sm h-[100%]"></div>
+            <div className="flex-1 bg-[#2BEE34]/15 rounded-t-sm h-[40%]"></div>
+            <div className="flex-1 bg-[#2BEE34]/25 rounded-t-sm h-[60%]"></div>
+            <div className="flex-1 bg-[#2BEE34]/35 rounded-t-sm h-[80%]"></div>
+            <div className="flex-1 bg-[#2BEE34]/45 rounded-t-sm h-[55%]"></div>
+            <div className="flex-1 bg-[#2BEE34]/65 rounded-t-sm h-[90%]"></div>
+            <div className="flex-1 bg-[#2BEE34] rounded-t-sm h-[100%]"></div>
           </div>
         </div>
 
         {/* Focus Hours Progress Ring (1 col) */}
-        <div className="glass-card md:col-span-1 p-6 rounded-2xl flex flex-col justify-between border border-white/5">
+        <div className="glass-card md:col-span-1 p-6 rounded-2xl flex flex-col justify-between border border-white/10">
           <div>
-            <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider mb-4">Focus Index</h3>
+            <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider mb-4">Focus Index</h3>
             <div className="relative w-full aspect-square flex items-center justify-center max-w-[120px] mx-auto">
               <svg className="w-full h-full transform -rotate-90">
-                <circle className="text-white/5" cx="50%" cy="50%" fill="transparent" r="40%" stroke="currentColor" strokeWidth="4"></circle>
+                <circle className="text-white/10" cx="50%" cy="50%" fill="transparent" r="40%" stroke="currentColor" strokeWidth="4"></circle>
                 <circle 
-                  className="text-[#25D162] drop-shadow-[0_0_8px_rgba(37,209,98,0.4)]" 
+                  className="text-[#2BEE34]" 
                   cx="50%" 
                   cy="50%" 
                   fill="transparent" 
@@ -146,44 +146,44 @@ export default function Analytics() {
                 ></circle>
               </svg>
               <div className="absolute text-center">
-                <span className="block font-headline-lg text-lg font-bold text-white leading-none">{focusPercentage}%</span>
-                <span className="block font-label-mono text-[8px] text-[rgba(255,255,255,0.75)] mt-1">OPTIMIZED</span>
+                <span className="block font-headline text-lg font-bold text-white leading-none">{focusPercentage}%</span>
+                <span className="block font-label-mono text-[8px] text-white/70 mt-1 font-semibold">OPTIMIZED</span>
               </div>
             </div>
           </div>
-          <div className="mt-4 flex justify-between text-[10px] font-label-mono text-[rgba(255,255,255,0.75)]">
+          <div className="mt-4 flex justify-between text-[10px] font-label-mono text-white/75">
             <span>Optimal</span>
-            <span className="text-[#25D162]">Active Sync</span>
+            <span className="text-[#2BEE34] font-semibold">Active Sync</span>
           </div>
         </div>
 
         {/* Integrity Gauge (1 col) */}
-        <div className="glass-card md:col-span-1 p-6 rounded-2xl flex flex-col border border-white/5">
-          <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider mb-6">Session Integrity</h3>
+        <div className="glass-card md:col-span-1 p-6 rounded-2xl flex flex-col border border-white/10">
+          <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider mb-6">Session Integrity</h3>
           <div className="flex-1 flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-label-mono">
-                <span className="text-[rgba(255,255,255,0.75)]">Resumed</span>
+                <span className="text-white/75">Resumed</span>
                 <span className="text-white font-bold">{recoveryPct}%</span>
               </div>
-              <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full bg-[#25D162] rounded-full transition-all duration-700" style={{ width: `${recoveryPct}%` }}></div>
+              <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                <div className="h-full bg-[#2BEE34] rounded-full transition-all duration-700" style={{ width: `${recoveryPct}%` }}></div>
               </div>
             </div>
             
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-label-mono">
-                <span className="text-[rgba(255,255,255,0.75)]">Interrupted</span>
+                <span className="text-white/75">Interrupted</span>
                 <span className="text-white font-bold">{interruptedPct}%</span>
               </div>
-              <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+              <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
                 <div className="h-full bg-[#ffb4ab] rounded-full transition-all duration-700" style={{ width: `${interruptedPct}%` }}></div>
               </div>
             </div>
             
             <div className="border-t border-white/10 pt-4 mt-auto">
-              <div className="bg-white/5 p-3 rounded-xl border border-white/5 text-[10px] text-[rgba(255,255,255,0.75)] leading-normal">
-                <span className="font-bold text-[#25D162] block mb-0.5">TELEMETRY STATUS</span>
+              <div className="bg-white/5 p-3 rounded-xl border border-white/10 text-[10px] text-white/75 leading-normal">
+                <span className="font-bold text-[#2BEE34] block mb-0.5">TELEMETRY STATUS</span>
                 {sessions.length} sessions ({analytics.totalFocusFormatted} focus), {notifications.length} alerts.
               </div>
             </div>
@@ -191,12 +191,12 @@ export default function Analytics() {
         </div>
 
         {/* Heatmap (3 cols) */}
-        <div className="glass-card md:col-span-3 p-6 rounded-2xl overflow-hidden relative border border-white/5">
+        <div className="glass-card md:col-span-3 p-6 rounded-2xl overflow-hidden relative border border-white/10">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider">Hourly Inactivity Intensity Heatmap</h3>
+            <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider">Hourly Inactivity Intensity Heatmap</h3>
             <div className="flex items-center gap-3 text-xs font-label-mono">
-              <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded bg-[#25D162]/10"></div> Low</div>
-              <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded bg-[#25D162]/60"></div> Peak</div>
+              <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded bg-[#2BEE34]/20"></div> Low</div>
+              <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded bg-[#2BEE34]"></div> Peak</div>
             </div>
           </div>
           
@@ -227,16 +227,16 @@ export default function Analytics() {
         </div>
 
         {/* Live Signal Log (1 col) */}
-        <div className="glass-card md:col-span-1 p-6 rounded-2xl flex flex-col border border-white/5">
+        <div className="glass-card md:col-span-1 p-6 rounded-2xl flex flex-col border border-white/10">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider">Uplink logs</h3>
-            <span className="material-symbols-outlined text-sm text-[#25D162] animate-pulse">sensors</span>
+            <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider">Uplink logs</h3>
+            <span className="material-symbols-outlined text-sm text-[#2BEE34] animate-pulse">sensors</span>
           </div>
           <div className="flex-1 space-y-3 font-label-mono text-[10px]">
             {logs.map((log, i) => (
-              <div key={i} className="flex items-start gap-2 leading-relaxed border-b border-white/5 pb-1">
-                <span className="text-[#25D162] opacity-60 shrink-0">{log.time}</span>
-                <span className={log.isWarn ? 'text-[#ffb4ab]' : 'text-[rgba(255,255,255,0.75)]'}>{log.msg}</span>
+              <div key={i} className="flex items-start gap-2 leading-relaxed border-b border-white/10 pb-1">
+                <span className="text-[#2BEE34] opacity-80 shrink-0">{log.time}</span>
+                <span className={log.isWarn ? 'text-[#ffb4ab]' : 'text-white/75'}>{log.msg}</span>
               </div>
             ))}
           </div>
@@ -246,58 +246,58 @@ export default function Analytics() {
 
       {/* Smart Inactivity Monitor Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 glass-panel p-6 rounded-2xl border border-white/5">
+        <div className="lg:col-span-2 glass-panel p-6 rounded-2xl border border-white/10">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-[#ffb4ab]">warning</span>
-              <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider">Smart Inactivity Monitor</h3>
+              <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider">Smart Inactivity Monitor</h3>
             </div>
             <span className="bg-[#ffb4ab]/15 text-[#ffb4ab] border border-[#ffb4ab]/30 text-[9px] font-bold px-2 py-0.5 rounded uppercase">Optimization Active</span>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="flex flex-col justify-center border-r border-white/5 pr-6">
-              <p className="font-headline-lg text-lg text-white font-bold">Concentration drop-off</p>
-              <p className="text-[rgba(255,255,255,0.75)] text-xs mt-1">14:00 - 16:00 window of high fatigue</p>
+            <div className="flex flex-col justify-center border-r border-white/10 pr-6">
+              <p className="font-headline text-lg text-white font-bold">Concentration drop-off</p>
+              <p className="text-white/75 text-xs mt-1">14:00 - 16:00 window of high fatigue</p>
               <div className="mt-6 flex items-center gap-4">
                 <div className="bg-[#ffb4ab]/10 p-3 rounded-lg border border-[#ffb4ab]/20">
                   <span className="material-symbols-outlined text-[#ffb4ab]">timer_off</span>
                 </div>
                 <div>
                   <p className="text-white font-bold text-sm">42% Increase</p>
-                  <p className="text-[rgba(255,255,255,0.75)] text-[10px]">Unresolved session probability</p>
+                  <p className="text-white/60 text-[10px]">Unresolved session probability</p>
                 </div>
               </div>
             </div>
             
             <div className="space-y-4 flex flex-col justify-center">
-              <p className="font-label-mono text-[9px] text-[rgba(255,255,255,0.75)]/60 uppercase tracking-widest">Active Mitigation Engines</p>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5 text-xs">
+              <p className="font-label-mono text-[9px] text-white/60 uppercase tracking-widest">Active Mitigation Engines</p>
+              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#25D162] text-[16px]">bolt</span>
-                  <span>Auto-Save Telemetry</span>
+                  <span className="material-symbols-outlined text-[#2BEE34] text-[16px]">bolt</span>
+                  <span className="text-white">Auto-Save Telemetry</span>
                 </div>
-                <span className="text-[#25D162] font-bold font-mono">ACTIVE</span>
+                <span className="text-[#2BEE34] font-bold font-mono">ACTIVE</span>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5 text-xs">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#25D162] text-[16px]">notifications_active</span>
-                  <span>Push Engagement Alerts</span>
+                  <span className="material-symbols-outlined text-[#2BEE34] text-[16px]">notifications_active</span>
+                  <span className="text-white">Push Engagement Alerts</span>
                 </div>
-                <span className="text-[#25D162] font-bold font-mono">READY</span>
+                <span className="text-[#2BEE34] font-bold font-mono">READY</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Supabase Connection Setup Box */}
-        <div className="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+        <div className="glass-panel p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-label-mono text-[rgba(255,255,255,0.75)] uppercase text-[10px] tracking-wider">Supabase Sync Connection</h3>
-              <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[#25D162] glow-accent' : 'bg-[#ffb4ab]'}`}></span>
+              <h3 className="font-label-mono text-white/70 uppercase text-[10px] tracking-wider">Supabase Sync Connection</h3>
+              <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[#2BEE34]' : 'bg-[#ffb4ab]'}`}></span>
             </div>
-            <p className="text-xs text-[rgba(255,255,255,0.75)] leading-relaxed">
+            <p className="text-xs text-white/75 leading-relaxed">
               Sync your tracking extension with a live Supabase server instance. If left blank, the system operates in offline **Mock Mode**.
             </p>
           </div>
@@ -306,25 +306,25 @@ export default function Analytics() {
             <input 
               type="text" 
               placeholder="Supabase API URL" 
-              className="w-full bg-[#2B2B2B] border border-white/10 rounded-lg px-3 py-2 text-xs focus:border-[#25D162] focus:outline-none"
+              className="w-full bg-[#141414] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#2BEE34] focus:outline-none"
               value={sbUrl}
               onChange={(e) => setSbUrl(e.target.value)}
             />
             <input 
               type="password" 
               placeholder="Supabase Anon/Service Key" 
-              className="w-full bg-[#2B2B2B] border border-white/10 rounded-lg px-3 py-2 text-xs focus:border-[#25D162] focus:outline-none"
+              className="w-full bg-[#141414] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#2BEE34] focus:outline-none"
               value={sbKey}
               onChange={(e) => setSbKey(e.target.value)}
             />
 
             {statusFeedback && (
-              <p className="text-[11px] font-label-mono text-[#25D162]">{statusFeedback}</p>
+              <p className="text-[11px] font-label-mono text-[#2BEE34]">{statusFeedback}</p>
             )}
 
             <button 
               type="submit"
-              className="w-full mt-4 bg-[#25D162] text-[#1D1D1D] py-2.5 rounded-lg font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer font-label-mono"
+              className="w-full mt-4 bg-[#2BEE34] text-[#141414] py-2.5 rounded-lg font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer font-label-mono"
             >
               {supabaseConnected ? 'UPDATE CONNECTION' : 'ESTABLISH CONNECTION'}
             </button>

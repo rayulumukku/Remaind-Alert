@@ -154,7 +154,7 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="snooze-modal-title"
-        className="relative w-full max-w-md rounded-2xl bg-[var(--bg-surface,#2B2B2B)] p-6 shadow-2xl border border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--text-primary,#FFFFFF)]"
+        className="relative w-full max-w-md rounded-2xl bg-[var(--bg-surface,#141414)] p-6 shadow-2xl border border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--text-primary,#FFFFFF)]"
       >
         <button
           type="button"
@@ -166,7 +166,7 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
         </button>
 
         <div className="mb-5">
-          <div className="flex items-center gap-2 text-[var(--accent,#25D162)] font-label-mono text-[10px] uppercase tracking-widest mb-1">
+          <div className="flex items-center gap-2 text-[var(--accent,#2BEE34)] font-label-mono text-[10px] uppercase tracking-widest mb-1">
             <span className="material-symbols-outlined text-sm">snooze</span>
             <span>Smart Snooze Scheduler</span>
           </div>
@@ -189,7 +189,7 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
               className="p-3 rounded-xl bg-[rgb(var(--bg-primary-rgb)/0.6)] hover:bg-[rgb(var(--primary-rgb)/0.15)] border border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-[rgb(var(--primary-rgb)/0.4)] text-left transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none group"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="material-symbols-outlined text-base text-[var(--primary,#25D162)] group-hover:scale-110 transition-transform">
+                <span className="material-symbols-outlined text-base text-[var(--primary,#2BEE34)] group-hover:scale-110 transition-transform">
                   {preset.icon}
                 </span>
                 <span className="font-label-mono text-[9px] text-[var(--text-muted,rgba(255,255,255,0.60))] uppercase">
@@ -223,11 +223,11 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
                 setCustomDateTime(e.target.value);
                 if (validationError) setValidationError('');
               }}
-              className="flex-1 bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-xs text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex-1 bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-xs text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none shrink-0"
+              className="px-4 py-2 rounded-lg bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none shrink-0"
             >
               Schedule
             </button>

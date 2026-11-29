@@ -76,11 +76,11 @@ export default function Journeys() {
 
   const getCategoryColor = (category) => {
     switch (category) {
-      case 'Learning': return 'bg-[#18863F]/15 dark:bg-[#25D162]/15 text-[#157336] dark:text-[#25D162] border-[#18863F]/30 dark:border-[#25D162]/35';
-      case 'Coding': return 'bg-[#1D1D1D]/10 dark:bg-[#25D162]/10 text-[#1D1D1D] dark:text-[#25D162] border-[#1D1D1D]/20 dark:border-[#25D162]/25';
+      case 'Learning': return 'bg-[#18863F]/15 dark:bg-[#2BEE34]/15 text-[#157336] dark:text-[#2BEE34] border-[#18863F]/30 dark:border-[#2BEE34]/35';
+      case 'Coding': return 'bg-[#1D1D1D]/10 dark:bg-[#2BEE34]/10 text-[#1D1D1D] dark:text-[#2BEE34] border-[#1D1D1D]/20 dark:border-[#2BEE34]/25';
       case 'Documentation': return 'bg-[#18863F]/15 dark:bg-white/10 text-[#157336] dark:text-white border-[#18863F]/30 dark:border-white/20';
       case 'Shopping': return 'bg-[#1D1D1D]/10 dark:bg-white/10 text-[#1D1D1D] dark:text-white/90 border-[#1D1D1D]/20 dark:border-white/20';
-      default: return 'bg-[#1D1D1D]/10 dark:bg-[#2B2B2B] text-[#1D1D1D] dark:text-white/80 border-[#1D1D1D]/20 dark:border-white/15';
+      default: return 'bg-[#1D1D1D]/10 dark:bg-[#141414] text-[#1D1D1D] dark:text-white/80 border-[#1D1D1D]/20 dark:border-white/15';
     }
   };
 
@@ -301,7 +301,7 @@ export default function Journeys() {
                         <span className="material-symbols-outlined text-xs">schedule</span>
                         Active: {dateDisplay}
                       </span>
-                      <span className="text-[var(--primary,#25D162)] font-label-mono text-[10px] tracking-widest uppercase">
+                      <span className="text-[var(--primary,#2BEE34)] font-label-mono text-[10px] tracking-widest uppercase">
                         {progress}% complete
                       </span>
                     </div>
@@ -345,7 +345,7 @@ export default function Journeys() {
                         <span className="font-label-mono">RESUME</span>
                       </button>
                     ) : (
-                      <div className="flex-1 py-2 px-4 rounded-lg bg-[rgb(var(--primary-rgb)/0.1)] text-[var(--primary,#25D162)] font-label-mono text-center text-xs border border-[rgb(var(--primary-rgb)/0.2)]">
+                      <div className="flex-1 py-2 px-4 rounded-lg bg-[rgb(var(--primary-rgb)/0.1)] text-[var(--primary,#2BEE34)] font-label-mono text-center text-xs border border-[rgb(var(--primary-rgb)/0.2)]">
                         COMPLETED
                       </div>
                     )}

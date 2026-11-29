@@ -56,7 +56,7 @@ export default function SoundSelector({
               onChange(e.target.value);
             }
           }}
-          className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="w-full bg-[var(--bg-surface,#141414)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {profiles.map((profile) => (
             <option key={profile} value={profile}>
@@ -74,7 +74,7 @@ export default function SoundSelector({
           >
             Alert Volume
           </label>
-          <span className="font-label-mono text-xs text-[var(--primary,#25D162)] font-semibold">
+          <span className="font-label-mono text-xs text-[var(--primary,#2BEE34)] font-semibold">
             {numericVolume}%
           </span>
         </div>
@@ -92,7 +92,7 @@ export default function SoundSelector({
               onVolumeChange(Number(e.target.value));
             }
           }}
-          className={`w-full accent-[var(--primary,#25D162)] cursor-pointer ${value === 'none' ? 'opacity-40 cursor-not-allowed' : ''}`}
+          className={`w-full accent-[var(--primary,#2BEE34)] cursor-pointer ${value === 'none' ? 'opacity-40 cursor-not-allowed' : ''}`}
         />
       </div>
 
@@ -104,10 +104,10 @@ export default function SoundSelector({
         data-playing={isPlaying}
         className={`w-full py-2 px-4 rounded-xl text-xs font-label-mono uppercase tracking-wider border transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
           isMuted
-            ? 'bg-[var(--bg-surface,#2B2B2B)] border-[var(--border-color,rgba(255,255,255,0.08))] text-[var(--text-muted,rgba(255,255,255,0.60))] opacity-50 cursor-not-allowed'
+            ? 'bg-[var(--bg-surface,#141414)] border-[var(--border-color,rgba(255,255,255,0.08))] text-[var(--text-muted,rgba(255,255,255,0.60))] opacity-50 cursor-not-allowed'
             : isPlaying
-              ? 'bg-[rgb(var(--accent-rgb)/0.2)] border-[var(--accent,#25D162)] text-[var(--accent,#25D162)] shadow-[0_0_15px_rgba(37,209,98,0.25)] cursor-pointer'
-              : 'bg-[var(--bg-surface,#2B2B2B)] border-[var(--border-color,rgba(255,255,255,0.12))] text-[var(--text-primary,#FFFFFF)] hover:border-[var(--primary,#25D162)] hover:text-[var(--primary,#25D162)] cursor-pointer'
+              ? 'bg-[rgb(var(--accent-rgb)/0.2)] border-[var(--accent,#2BEE34)] text-[var(--accent,#2BEE34)] shadow-[0_0_15px_rgba(37,209,98,0.25)] cursor-pointer'
+              : 'bg-[var(--bg-surface,#141414)] border-[var(--border-color,rgba(255,255,255,0.12))] text-[var(--text-primary,#FFFFFF)] hover:border-[var(--primary,#2BEE34)] hover:text-[var(--primary,#2BEE34)] cursor-pointer'
         }`}
       >
         <span className={`material-symbols-outlined text-base ${isPlaying ? 'animate-pulse' : ''}`}>

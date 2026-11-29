@@ -152,17 +152,17 @@
   }
 }
 
-/* Brand accent CTA & glow utilities - #2BEE34 (15%) */
+/* Brand accent CTA - #2BEE34 (15%) */
 .electric-flow {
   background: #2BEE34;
   color: #141414;
-  box-shadow: 0 4px 16px rgba(43, 238, 52, 0.35);
-  transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 160ms var(--ease-out), filter 200ms var(--ease-out);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out), filter 200ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .electric-flow:hover {
-    box-shadow: 0 6px 24px rgba(43, 238, 52, 0.50);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     filter: brightness(1.06);
   }
 }
@@ -172,11 +172,11 @@
 }
 
 .glow-text {
-  text-shadow: 0 0 14px rgba(43, 238, 52, 0.40);
+  text-shadow: none;
 }
 
 .glow-accent {
-  box-shadow: 0 0 16px rgba(43, 238, 52, 0.30);
+  box-shadow: none;
 }
 
 /* Grid backgrounds for dashboards */

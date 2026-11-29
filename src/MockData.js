@@ -1,11 +1,11 @@
 // ResumeFlow Mock Data Service (Fallback storage when Supabase is not connected)
 
 export const MOCK_CATEGORIES = [
-  { id: 'cat-1', name: 'Learning', icon_key: 'school', color_hex: '#25D162' },
-  { id: 'cat-2', name: 'Coding', icon_key: 'code', color_hex: '#25D162' },
+  { id: 'cat-1', name: 'Learning', icon_key: 'school', color_hex: '#2BEE34' },
+  { id: 'cat-2', name: 'Coding', icon_key: 'code', color_hex: '#2BEE34' },
   { id: 'cat-3', name: 'Documentation', icon_key: 'description', color_hex: '#FFFFFF' },
-  { id: 'cat-4', name: 'Shopping', icon_key: 'shopping_bag', color_hex: '#25D162' },
-  { id: 'cat-5', name: 'Research', icon_key: 'explore', color_hex: '#25D162' }
+  { id: 'cat-4', name: 'Shopping', icon_key: 'shopping_bag', color_hex: '#2BEE34' },
+  { id: 'cat-5', name: 'Research', icon_key: 'explore', color_hex: '#2BEE34' }
 ];
 
 export const INITIAL_JOURNEYS = [

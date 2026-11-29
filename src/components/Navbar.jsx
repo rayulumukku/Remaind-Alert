@@ -110,12 +110,12 @@ export default function Navbar({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary,#1D1D1D)] text-[var(--text-primary,#FFFFFF)] antialiased">
+    <div className="min-h-screen bg-[var(--bg-primary,#141414)] text-[var(--text-primary,#FFFFFF)] antialiased">
       {/* 1. TopAppBar */}
       <header className="fixed top-0 left-0 w-full z-50 bg-[rgb(var(--bg-primary-rgb)/0.8)] backdrop-blur-md border-b border-[var(--border-color,rgba(255,255,255,0.08))] shadow-2xl flex justify-between items-center h-16 px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <span 
-            className="font-headline-lg text-[20px] font-bold text-[var(--primary,#25D162)] cursor-pointer drop-shadow-[0_0_8px_rgba(37,209,98,0.4)] flex items-center gap-2"
+            className="font-headline-lg text-[20px] font-bold text-[var(--primary,#2BEE34)] cursor-pointer  flex items-center gap-2"
             onClick={() => navigate('/')}
           >
             <img src={logoImg} className="w-6 h-6 object-contain" alt="ResumeFlow Logo" />
@@ -128,7 +128,7 @@ export default function Navbar({ children }) {
           <div className="relative w-full">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary,rgba(255,255,255,0.75))] text-sm">search</span>
             <input 
-              className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg py-1.5 pl-10 pr-16 font-body-sm text-[var(--text-primary,#FFFFFF)] focus:outline-none focus:border-[var(--primary,#25D162)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-all" 
+              className="w-full bg-[var(--bg-surface,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg py-1.5 pl-10 pr-16 font-body-sm text-[var(--text-primary,#FFFFFF)] focus:outline-none focus:border-[var(--primary,#2BEE34)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-all" 
               placeholder="Search journeys, tags, or URLs..." 
               type="text"
               value={searchQuery}
@@ -161,7 +161,7 @@ export default function Navbar({ children }) {
           </div>
 
           {showSearchResults && searchQuery.trim() && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-[var(--bg-surface,#2B2B2B)] rounded-xl border border-[var(--border-color,rgba(255,255,255,0.08))] shadow-2xl overflow-hidden z-50 max-h-72 overflow-y-auto p-2 space-y-1">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-[var(--bg-surface,#141414)] rounded-xl border border-[var(--border-color,rgba(255,255,255,0.08))] shadow-2xl overflow-hidden z-50 max-h-72 overflow-y-auto p-2 space-y-1">
               {searchFilteredJourneys.length === 0 ? (
                 <div className="p-3 text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] text-center font-mono">No matching journeys found</div>
               ) : (
@@ -185,7 +185,7 @@ export default function Navbar({ children }) {
                         resumeJourney(j.id);
                         setShowSearchResults(false);
                       }}
-                      className="px-2 py-1 bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] rounded text-[10px] font-bold font-label-mono shrink-0 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                      className="px-2 py-1 bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] rounded text-[10px] font-bold font-label-mono shrink-0 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                     >
                       RESUME
                     </button>
@@ -203,7 +203,7 @@ export default function Navbar({ children }) {
             type="button"
             aria-label={mobileSearchOpen ? "Close search bar" : "Open search bar"}
             onClick={() => setMobileSearchOpen(prev => !prev)}
-            className="md:hidden p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)] transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer flex items-center justify-center"
+            className="md:hidden p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)] transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer flex items-center justify-center"
           >
             <span className="material-symbols-outlined text-[20px]">
               {mobileSearchOpen ? 'close' : 'search'}
@@ -216,7 +216,7 @@ export default function Navbar({ children }) {
             onClick={toggleTheme}
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
             title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            className="p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)] transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)] transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
             <span className="material-symbols-outlined text-[20px]">
               {isDark ? 'light_mode' : 'dark_mode'}
@@ -227,7 +227,7 @@ export default function Navbar({ children }) {
           <div className="relative" ref={notifRef}>
             <button 
               type="button"
-              className="material-symbols-outlined text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)] transition-colors scale-105 active:scale-95 cursor-pointer relative p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="material-symbols-outlined text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)] transition-colors scale-105 active:scale-95 cursor-pointer relative p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               onClick={() => {
                 setShowNotifMenu(!showNotifMenu);
                 if (!showNotifMenu) markAllNotificationsRead();
@@ -239,7 +239,7 @@ export default function Navbar({ children }) {
             >
               notifications
               {unreadNotifs.length > 0 && (
-                <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-[var(--accent,#25D162)] rounded-full animate-pulse"></span>
+                <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-[var(--accent,#2BEE34)] rounded-full animate-pulse"></span>
               )}
             </button>
 
@@ -247,10 +247,10 @@ export default function Navbar({ children }) {
               <div 
                 role="dialog"
                 aria-label="Signal Alerts"
-                className="absolute right-0 mt-3 w-80 bg-[var(--bg-surface,#2B2B2B)] rounded-xl overflow-hidden shadow-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] z-[100] p-4 space-y-3"
+                className="absolute right-0 mt-3 w-80 bg-[var(--bg-surface,#141414)] rounded-xl overflow-hidden shadow-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] z-[100] p-4 space-y-3"
               >
                 <div className="flex justify-between items-center border-b border-[var(--border-color,rgba(255,255,255,0.08))] pb-2">
-                  <h4 className="font-label-mono text-xs text-[var(--primary,#25D162)] uppercase tracking-widest font-semibold">Signal Alerts</h4>
+                  <h4 className="font-label-mono text-xs text-[var(--primary,#2BEE34)] uppercase tracking-widest font-semibold">Signal Alerts</h4>
                   <button 
                     type="button"
                     aria-label="Close notifications"
@@ -284,7 +284,7 @@ export default function Navbar({ children }) {
 
           <button 
             type="button"
-            className="material-symbols-outlined text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)] transition-colors scale-105 active:scale-95 cursor-pointer p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="material-symbols-outlined text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)] transition-colors scale-105 active:scale-95 cursor-pointer p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             onClick={() => navigate('/auth')}
             aria-label="Log out"
             title="Log Out"
@@ -294,7 +294,7 @@ export default function Navbar({ children }) {
 
           <button 
             type="button"
-            className="p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)] transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)] transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             onClick={() => navigate('/settings')}
             aria-label="Settings"
             title="Settings"
@@ -318,7 +318,7 @@ export default function Navbar({ children }) {
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary,rgba(255,255,255,0.75))] text-sm">search</span>
             <input 
               autoFocus
-              className="w-full bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg py-2 pl-9 pr-8 text-xs text-[var(--text-primary,#FFFFFF)] focus:outline-none focus:border-[var(--primary,#25D162)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="w-full bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg py-2 pl-9 pr-8 text-xs text-[var(--text-primary,#FFFFFF)] focus:outline-none focus:border-[var(--primary,#2BEE34)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               placeholder="Search journeys, tags, or URLs..."
               type="text"
               value={searchQuery}
@@ -360,7 +360,7 @@ export default function Navbar({ children }) {
                         resumeJourney(j.id);
                         setMobileSearchOpen(false);
                       }}
-                      className="px-2 py-1 bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] rounded text-[10px] font-bold font-label-mono shrink-0"
+                      className="px-2 py-1 bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] rounded text-[10px] font-bold font-label-mono shrink-0"
                     >
                       RESUME
                     </button>
@@ -378,7 +378,7 @@ export default function Navbar({ children }) {
           <div className="flex items-center gap-3 mb-4">
             <img src={logoImg} className="w-8 h-8 object-contain rounded" alt="ResumeFlow Logo" />
             <div>
-              <p className="font-headline-lg text-[14px] font-bold text-[var(--primary,#25D162)]">ResumeFlow</p>
+              <p className="font-headline-lg text-[14px] font-bold text-[var(--primary,#2BEE34)]">ResumeFlow</p>
               <p className="text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase tracking-widest font-label-mono">Intent Recovery Shell</p>
             </div>
           </div>
@@ -386,7 +386,7 @@ export default function Navbar({ children }) {
           <button 
             type="button"
             onClick={() => setShowNewJourneyModal(true)}
-            className="w-full bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] py-2.5 rounded-lg font-body-sm font-semibold flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_15px_rgba(37,209,98,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
+            className="w-full bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] py-2.5 rounded-lg font-body-sm font-semibold flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all border border-[#2BEE34]/40 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
             New Journey
@@ -421,7 +421,7 @@ export default function Navbar({ children }) {
           <button 
             type="button"
             onClick={() => navigate('/settings')}
-            className="flex items-center gap-3 px-3 py-2 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)] transition-all text-xs w-full text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg"
+            className="flex items-center gap-3 px-3 py-2 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)] transition-all text-xs w-full text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg"
           >
             <span className="material-symbols-outlined text-[16px]">help_outline</span>
             <span>Settings & Help</span>
@@ -445,7 +445,7 @@ export default function Navbar({ children }) {
               type="button"
               onClick={() => navigate(item.path)}
               className={`flex-1 flex flex-col items-center justify-center ${
-                isActive ? 'text-[var(--primary,#25D162)] drop-shadow-[0_0_5px_rgba(37,209,98,0.6)]' : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)]'
+                isActive ? 'text-[var(--primary,#2BEE34)] ' : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)]'
               } active:scale-90 transition-transform duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none py-1`}
             >
               <span className="material-symbols-outlined text-xl">{item.icon}</span>
@@ -461,7 +461,7 @@ export default function Navbar({ children }) {
             aria-label="Create new journey"
             title="New Journey"
             onClick={() => setShowNewJourneyModal(true)}
-            className="w-12 h-12 rounded-full bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] flex items-center justify-center shadow-lg shadow-[#25D162]/40 hover:scale-110 active:scale-95 transition-all border-2 border-[var(--bg-primary,#1D1D1D)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
+            className="w-12 h-12 rounded-full bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] flex items-center justify-center shadow-lg border border-[#2BEE34]/40 hover:scale-110 active:scale-95 transition-all border-2 border-[var(--bg-primary,#141414)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
           >
             <span className="material-symbols-outlined text-2xl font-bold">add</span>
           </button>
@@ -476,7 +476,7 @@ export default function Navbar({ children }) {
               type="button"
               onClick={() => navigate(item.path)}
               className={`flex-1 flex flex-col items-center justify-center ${
-                isActive ? 'text-[var(--primary,#25D162)] drop-shadow-[0_0_5px_rgba(37,209,98,0.6)]' : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#25D162)]'
+                isActive ? 'text-[var(--primary,#2BEE34)] ' : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#2BEE34)]'
               } active:scale-90 transition-transform duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none py-1`}
             >
               <span className="material-symbols-outlined text-xl">{item.icon}</span>
@@ -500,7 +500,7 @@ export default function Navbar({ children }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="new-journey-modal-title"
-            className="w-full max-w-md p-6 rounded-2xl bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.08))] shadow-2xl relative text-[var(--text-primary,#FFFFFF)]"
+            className="w-full max-w-md p-6 rounded-2xl bg-[var(--bg-surface,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] shadow-2xl relative text-[var(--text-primary,#FFFFFF)]"
           >
             <button 
               type="button"
@@ -511,7 +511,7 @@ export default function Navbar({ children }) {
               <span className="material-symbols-outlined">close</span>
             </button>
 
-            <h3 id="new-journey-modal-title" className="font-headline-lg text-lg text-[var(--primary,#25D162)] font-bold mb-4">
+            <h3 id="new-journey-modal-title" className="font-headline-lg text-lg text-[var(--primary,#2BEE34)] font-bold mb-4">
               Start Digital Journey
             </h3>
             
@@ -523,7 +523,7 @@ export default function Navbar({ children }) {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Next.js Routing Documentation"
-                  className="w-full bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="w-full bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   required
                 />
               </div>
@@ -535,7 +535,7 @@ export default function Navbar({ children }) {
                   value={newUrl}
                   onChange={(e) => setNewUrl(e.target.value)}
                   placeholder="https://example.com"
-                  className="w-full bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="w-full bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   required
                 />
               </div>
@@ -545,7 +545,7 @@ export default function Navbar({ children }) {
                 <select 
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="w-full bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="w-full bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <option value="Learning">Learning</option>
                   <option value="Coding">Coding</option>
@@ -562,7 +562,7 @@ export default function Navbar({ children }) {
                     id="new-journey-priority"
                     value={newPriority}
                     onChange={(e) => setNewPriority(e.target.value)}
-                    className="w-full bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="w-full bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <option value="urgent">Urgent</option>
                     <option value="high">High</option>
@@ -577,7 +577,7 @@ export default function Navbar({ children }) {
                     id="new-journey-recurrence"
                     value={newRecurrence}
                     onChange={(e) => setNewRecurrence(e.target.value)}
-                    className="w-full bg-[var(--bg-primary,#1D1D1D)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="w-full bg-[var(--bg-primary,#141414)] border border-[var(--border-color,rgba(255,255,255,0.08))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <option value="none">None</option>
                     <option value="daily">Daily</option>
@@ -591,7 +591,7 @@ export default function Navbar({ children }) {
 
               <button 
                 type="submit"
-                className="w-full bg-[var(--primary,#25D162)] text-[var(--on-primary,#1D1D1D)] py-3 rounded-xl font-bold hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#25D162]/20 mt-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="w-full bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] py-3 rounded-xl font-bold hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#2BEE34]/20 mt-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 Initiate Journey
               </button>

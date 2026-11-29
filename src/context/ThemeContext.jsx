@@ -4,7 +4,7 @@ export const BRAND_PALETTE = Object.freeze({
   base: '#141414',    // 60%
   accent: '#2BEE34',  // 15%
   text: '#FFFFFF',    // 25%
-  surface: '#1E1E1E'
+  surface: '#141414'
 });
 
 export const ThemeContext = createContext({
