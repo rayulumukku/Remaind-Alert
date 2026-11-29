@@ -415,7 +415,7 @@ export default function LandingPage() {
             </span>
             <p className="text-white/70 text-xs mt-1">Intent recovery for high-momentum teams.</p>
           </div>
-          <span className="font-label-mono text-[10px] text-white/60">© 2026 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
+          <span className="font-label-mono text-[10px] text-white/60">© 2025 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
         </div>
       </footer>
     </div>
