@@ -43,17 +43,17 @@ export default function Timeline() {
         <div className="flex items-center gap-4">
           <h1 className="font-headline-lg text-xl font-bold text-white">Timeline View</h1>
           <div className="h-6 w-px bg-white/10 mx-2 hidden md:block"></div>
-          <span className="text-xs text-[#c2c6d8] hidden md:inline">Showing chronological browsing patterns</span>
+          <span className="text-xs text-[rgba(255,255,255,0.75)] hidden md:inline">Showing chronological browsing patterns</span>
         </div>
         
         <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-          <div className="flex gap-1 bg-[#1c1b1b] p-1 rounded-full border border-white/10">
+          <div className="flex gap-1 bg-[#2B2B2B] p-1 rounded-full border border-white/10">
             {['ALL', 'Learning', 'Coding', 'Research'].map(cat => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1 rounded-full font-label-mono text-[9px] uppercase transition-all cursor-pointer ${
-                  selectedCategory === cat ? 'bg-[#b0c6ff] text-[#002d6f] font-bold' : 'text-[#c2c6d8] hover:text-white'
+                  selectedCategory === cat ? 'bg-[#25D162] text-[#1D1D1D] font-bold' : 'text-[rgba(255,255,255,0.75)] hover:text-white'
                 }`}
               >
                 {cat}
@@ -63,7 +63,7 @@ export default function Timeline() {
 
           <button 
             onClick={() => setSelectedRange(prev => prev === '7_DAYS' ? '30_DAYS' : '7_DAYS')}
-            className="px-4 py-2 border border-white/10 rounded-full font-label-mono text-[9px] text-[#c2c6d8] hover:border-[#00dbe9] hover:text-[#00dbe9] flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
+            className="px-4 py-2 border border-white/10 rounded-full font-label-mono text-[9px] text-[rgba(255,255,255,0.75)] hover:border-[#25D162] hover:text-[#25D162] flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
           >
             <span className="material-symbols-outlined text-xs">calendar_today</span> RANGE: {selectedRange}
           </button>
@@ -78,7 +78,7 @@ export default function Timeline() {
         {/* Timeline Entries */}
         <div className="space-y-12">
           {filteredSessions.length === 0 ? (
-            <p className="text-center text-sm text-[#c2c6d8] py-16 font-mono">No session streams found for selected filters.</p>
+            <p className="text-center text-sm text-[rgba(255,255,255,0.75)] py-16 font-mono">No session streams found for selected filters.</p>
           ) : (
             filteredSessions.map((session, index) => {
               const isEven = index % 2 === 0;
@@ -92,31 +92,31 @@ export default function Timeline() {
                 >
                   {/* Left Side (Desktop Only) */}
                   <div className={`flex-1 w-full md:pr-12 md:text-right hidden md:block ${isEven ? '' : 'order-3 text-left pl-12 pr-0'}`}>
-                    <div className="font-label-mono text-[#00dbe9] text-[10px] mb-1">
+                    <div className="font-label-mono text-[#25D162] text-[10px] mb-1">
                       {formatDate(session.created_at)} · {formatTime(session.created_at)}
                     </div>
                     <h3 className="font-headline-lg text-white text-base font-bold truncate">{session.tab_title}</h3>
-                    <p className="text-[#c2c6d8] text-xs mt-2 opacity-60 line-clamp-2">{session.tab_url}</p>
+                    <p className="text-[rgba(255,255,255,0.75)] text-xs mt-2 opacity-60 line-clamp-2">{session.tab_url}</p>
                   </div>
 
                   {/* Central Node Icon */}
-                  <div className="z-10 w-12 h-12 rounded-full glass-panel flex items-center justify-center border-2 border-[#b0c6ff]/40 glow-node relative animate-pulse-glow order-2">
-                    <span className="material-symbols-outlined text-[#b0c6ff] text-sm">
+                  <div className="z-10 w-12 h-12 rounded-full glass-panel flex items-center justify-center border-2 border-[#25D162]/40 glow-node relative animate-pulse-glow order-2">
+                    <span className="material-symbols-outlined text-[#25D162] text-sm">
                       {category === 'Learning' ? 'school' : category === 'Coding' ? 'code' : 'explore'}
                     </span>
-                    <div className="absolute -inset-2 bg-[#b0c6ff]/10 rounded-full blur-md -z-10"></div>
+                    <div className="absolute -inset-2 bg-[#25D162]/10 rounded-full blur-md -z-10"></div>
                   </div>
 
                   {/* Right Side (Content for mobile & alternate desktop) */}
                   <div className={`flex-1 w-full md:pl-12 mt-4 md:mt-0 ${isEven ? 'order-3' : 'order-1 md:pr-12 md:pl-0 md:text-right'}`}>
-                    <div className="md:hidden font-label-mono text-[#00dbe9] text-[10px] mb-1">
+                    <div className="md:hidden font-label-mono text-[#25D162] text-[10px] mb-1">
                       {formatDate(session.created_at)} · {formatTime(session.created_at)}
                     </div>
                     
-                    <div className="glass-panel p-5 rounded-2xl group-hover:border-[#b0c6ff]/40 group-hover:shadow-[0_0_20px_rgba(176,198,255,0.15)] transition-all duration-500 overflow-hidden relative border border-white/5">
+                    <div className="glass-panel p-5 rounded-2xl group-hover:border-[#25D162]/40 group-hover:shadow-[0_0_20px_rgba(37,209,98,0.15)] transition-all duration-500 overflow-hidden relative border border-white/5">
                       <div className="md:hidden">
                         <h3 className="font-headline-lg text-white text-base font-bold">{session.tab_title}</h3>
-                        <p className="text-[#c2c6d8] text-xs mt-1 mb-4 truncate">{session.tab_url}</p>
+                        <p className="text-[rgba(255,255,255,0.75)] text-xs mt-1 mb-4 truncate">{session.tab_url}</p>
                       </div>
 
                       <div className="flex gap-2 mb-4 justify-start md:group-hover:scale-102 transition-transform">
@@ -134,10 +134,10 @@ export default function Timeline() {
                       </div>
 
                       <div className="flex gap-2 items-center text-[10px]">
-                        <span className="px-2 py-0.5 bg-[#b0c6ff]/10 text-[#b0c6ff] font-label-mono rounded uppercase">
+                        <span className="px-2 py-0.5 bg-[#25D162]/10 text-[#25D162] font-label-mono rounded uppercase">
                           {category}
                         </span>
-                        <span className="text-[#c2c6d8] font-label-mono">
+                        <span className="text-[rgba(255,255,255,0.75)] font-label-mono">
                           {session.duration_seconds > 0 ? `${Math.round(session.duration_seconds / 60)} mins active` : 'Just opened'}
                         </span>
                       </div>
@@ -154,9 +154,9 @@ export default function Timeline() {
       {selectedSession && (
         <div className="fixed inset-y-0 right-0 w-full md:w-[460px] z-[60] glass-panel transition-transform duration-500 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] border-l border-white/10 flex flex-col">
           <div className="p-6 flex items-center justify-between border-b border-white/5">
-            <h2 className="font-headline-lg text-lg font-bold text-[#b0c6ff] truncate w-64">Session Detail</h2>
+            <h2 className="font-headline-lg text-lg font-bold text-[#25D162] truncate w-64">Session Detail</h2>
             <button 
-              className="p-2 hover:bg-white/10 rounded-full transition-colors cursor-pointer text-[#c2c6d8] hover:text-white" 
+              className="p-2 hover:bg-white/10 rounded-full transition-colors cursor-pointer text-[rgba(255,255,255,0.75)] hover:text-white" 
               onClick={() => setSelectedSession(null)}
             >
               <span className="material-symbols-outlined">close</span>
@@ -176,62 +176,62 @@ export default function Timeline() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
               <div className="absolute bottom-4 left-4">
-                <span className="px-3 py-1 bg-[#b0c6ff] text-[#002d6f] text-[9px] font-label-mono rounded-full uppercase tracking-wider">
+                <span className="px-3 py-1 bg-[#25D162] text-[#1D1D1D] text-[9px] font-label-mono rounded-full uppercase tracking-wider">
                   {getSessionCategory(selectedSession.journey_id)}
                 </span>
               </div>
             </div>
 
             <section className="space-y-2">
-              <div className="font-label-mono text-[9px] text-[#c2c6d8] uppercase tracking-widest opacity-50">Active Path</div>
+              <div className="font-label-mono text-[9px] text-[rgba(255,255,255,0.75)] uppercase tracking-widest opacity-50">Active Path</div>
               <p className="text-white text-sm font-semibold leading-relaxed">{selectedSession.tab_title}</p>
-              <p className="text-[#c2c6d8] text-xs font-mono break-all bg-white/5 p-3 rounded-lg border border-white/5">
+              <p className="text-[rgba(255,255,255,0.75)] text-xs font-mono break-all bg-white/5 p-3 rounded-lg border border-white/5">
                 {selectedSession.tab_url}
               </p>
             </section>
 
             <section className="space-y-3">
-              <div className="font-label-mono text-[9px] text-[#c2c6d8] uppercase tracking-widest opacity-50">Session Metrics</div>
+              <div className="font-label-mono text-[9px] text-[rgba(255,255,255,0.75)] uppercase tracking-widest opacity-50">Session Metrics</div>
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-white/5 p-4 rounded-xl border border-white/5 text-center">
-                  <div className="text-[#b0c6ff] font-display-lg text-lg font-bold">
+                  <div className="text-[#25D162] font-display-lg text-lg font-bold">
                     {selectedSession.metadata?.scroll_position || 0}%
                   </div>
-                  <div className="font-label-mono text-[8px] text-[#c2c6d8] opacity-60 mt-1 uppercase">Scroll depth</div>
+                  <div className="font-label-mono text-[8px] text-[rgba(255,255,255,0.75)] opacity-60 mt-1 uppercase">Scroll depth</div>
                 </div>
                 <div className="bg-white/5 p-4 rounded-xl border border-white/5 text-center">
-                  <div className="text-[#00dbe9] font-display-lg text-lg font-bold">
+                  <div className="text-[#25D162] font-display-lg text-lg font-bold">
                     {selectedSession.metadata?.interaction_count || 0}
                   </div>
-                  <div className="font-label-mono text-[8px] text-[#c2c6d8] opacity-60 mt-1 uppercase">Interactions</div>
+                  <div className="font-label-mono text-[8px] text-[rgba(255,255,255,0.75)] opacity-60 mt-1 uppercase">Interactions</div>
                 </div>
                 <div className="bg-white/5 p-4 rounded-xl border border-white/5 text-center">
-                  <div className="text-[#ecb2ff] font-display-lg text-lg font-bold">
+                  <div className="text-[#25D162] font-display-lg text-lg font-bold">
                     {selectedSession.duration_seconds > 0 ? `${Math.round(selectedSession.duration_seconds / 60)}m` : '0m'}
                   </div>
-                  <div className="font-label-mono text-[8px] text-[#c2c6d8] opacity-60 mt-1 uppercase">Dwell Time</div>
+                  <div className="font-label-mono text-[8px] text-[rgba(255,255,255,0.75)] opacity-60 mt-1 uppercase">Dwell Time</div>
                 </div>
               </div>
             </section>
 
             <section className="space-y-4">
-              <div className="font-label-mono text-[9px] text-[#c2c6d8] uppercase tracking-widest opacity-50">Temporal Events</div>
+              <div className="font-label-mono text-[9px] text-[rgba(255,255,255,0.75)] uppercase tracking-widest opacity-50">Temporal Events</div>
               <div className="space-y-4 border-l border-white/10 ml-2 pl-6 text-xs">
                 <div className="relative">
-                  <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 rounded-full bg-[#b0c6ff] glow-accent"></div>
+                  <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 rounded-full bg-[#25D162] glow-accent"></div>
                   <div className="text-white font-semibold">Intent Mapped</div>
-                  <div className="text-[#c2c6d8] mt-0.5">Capturing telemetry for {getSessionCategory(selectedSession.journey_id)} page load.</div>
+                  <div className="text-[rgba(255,255,255,0.75)] mt-0.5">Capturing telemetry for {getSessionCategory(selectedSession.journey_id)} page load.</div>
                 </div>
                 <div className="relative">
                   <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 rounded-full bg-white/20"></div>
                   <div className="text-white font-semibold">Interaction recorded</div>
-                  <div className="text-[#c2c6d8] mt-0.5">User engaged with elements (clicks/scrolls logged).</div>
+                  <div className="text-[rgba(255,255,255,0.75)] mt-0.5">User engaged with elements (clicks/scrolls logged).</div>
                 </div>
               </div>
             </section>
           </div>
 
-          <div className="p-6 bg-[#201f1f] border-t border-white/5 flex gap-3">
+          <div className="p-6 bg-[#2B2B2B] border-t border-white/5 flex gap-3">
             <button 
               onClick={() => {
                 if (selectedSession.tab_url) {
@@ -240,7 +240,7 @@ export default function Timeline() {
                 resumeJourney(selectedSession.journey_id, false);
                 setSelectedSession(null);
               }}
-              className="flex-1 py-3 bg-[#b0c6ff] text-[#002d6f] font-label-mono rounded-xl hover:shadow-[0_0_15px_rgba(176,198,255,0.4)] transition-all font-bold cursor-pointer text-sm"
+              className="flex-1 py-3 bg-[#25D162] text-[#1D1D1D] font-label-mono rounded-xl hover:shadow-[0_0_15px_rgba(37,209,98,0.4)] transition-all font-bold cursor-pointer text-sm"
             >
               RESUME WORKFLOW
             </button>

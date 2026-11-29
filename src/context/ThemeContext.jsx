@@ -1,5 +1,12 @@
 import { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 
+export const BRAND_PALETTE = Object.freeze({
+  base: '#1D1D1D',
+  surface: '#2B2B2B',
+  text: '#FFFFFF',
+  accent: '#25D162'
+});
+
 export const ThemeContext = createContext({
   theme: 'dark',
   setTheme: () => {},
@@ -58,16 +65,20 @@ export function ThemeProvider({ children }) {
 
   const isDark = resolvedTheme === 'dark';
 
-  // Apply class on document.documentElement
+  // Apply class and native color-scheme on document.documentElement
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
-    if (resolvedTheme === 'dark') {
+    const resolved = resolvedTheme === 'light' ? 'light' : 'dark';
+    if (resolved === 'dark') {
       root.classList.remove('light');
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
+    }
+    if (root.style) {
+      root.style.colorScheme = resolved;
     }
   }, [resolvedTheme]);
 

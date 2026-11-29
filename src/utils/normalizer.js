@@ -373,16 +373,16 @@ export function filterAndSortJourneys(journeys = [], options = {}) {
  */
 export function getFallbackCategoryIcon(category) {
   const cat = String(category || 'Research').toLowerCase();
-  const colors = {
-    learning: '%23b0c6ff',
-    coding: '%23ecb2ff',
-    documentation: '%237df4ff',
-    shopping: '%2300dbe9',
-    research: '%2300a0aa'
+  const categoryStyles = {
+    learning: { ring: '%23FFFFFF', text: '%23FFFFFF' },
+    coding: { ring: '%2325D162', text: '%2325D162' },
+    documentation: { ring: '%23FFFFFF', text: '%23FFFFFF' },
+    shopping: { ring: '%2325D162', text: '%23FFFFFF' },
+    research: { ring: '%2325D162', text: '%23FFFFFF' }
   };
-  const color = colors[cat] || '%2300dbe9';
-  const label = String(category || 'Research').slice(0, 3).toUpperCase();
-  return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200"><rect width="300" height="200" fill="%231a1a24"/><circle cx="150" cy="100" r="40" fill="${color}" opacity="0.3"/><text x="150" y="108" font-family="monospace" font-size="20" font-weight="bold" fill="${color}" text-anchor="middle">${label}</text></svg>`;
+  const style = Object.hasOwn(categoryStyles, cat) ? categoryStyles[cat] : categoryStyles.research;
+  const label = String(category || 'Research').replace(/[<>&"']/g, '').slice(0, 3).toUpperCase() || 'RES';
+  return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200"><rect width="300" height="200" fill="%231D1D1D"/><rect x="20" y="20" width="260" height="160" rx="16" fill="%232B2B2B" stroke="%23FFFFFF" stroke-opacity="0.12"/><circle cx="256" cy="40" r="4" fill="%2325D162"/><circle cx="150" cy="100" r="40" fill="${style.ring}" opacity="0.16" stroke="${style.ring}" stroke-opacity="0.45"/><text x="150" y="108" font-family="monospace" font-size="20" font-weight="bold" fill="${style.text}" text-anchor="middle">${label}</text></svg>`;
 }
 
 /**
@@ -449,10 +449,10 @@ export const DEFAULT_TOAST_DURATION = 5000;
 export const MAX_TOASTS = 4;
 
 export const TOAST_TYPE_STYLES = {
-  info: 'border-primary/30 text-on-surface bg-surface-container-high',
-  success: 'border-emerald-500/30 text-on-surface bg-surface-container-high',
-  error: 'border-error/30 text-on-surface bg-surface-container-high',
-  warning: 'border-amber-500/30 text-on-surface bg-surface-container-high'
+  info: 'border-primary/35 text-on-surface bg-surface-container-high',
+  success: 'border-primary/60 text-on-surface bg-surface-container-high',
+  error: 'border-error/40 text-on-surface bg-surface-container-high',
+  warning: 'border-white/30 text-on-surface bg-surface-container-high'
 };
 
 export function createToastPayload(detail, type = 'info') {

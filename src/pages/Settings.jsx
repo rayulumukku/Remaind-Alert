@@ -199,8 +199,8 @@ export default function Settings() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-display-lg text-3xl font-black text-[var(--text-primary,#ffffff)] mb-2">System Settings</h1>
-        <p className="text-[var(--text-secondary,#c2c6d8)] text-sm">Configure telemetry uplinks, audio alerts, data backups, and notification endpoints.</p>
+        <h1 className="font-display-lg text-3xl font-black text-[var(--text-primary,#FFFFFF)] mb-2">System Settings</h1>
+        <p className="text-[var(--text-secondary,rgba(255,255,255,0.75))] text-sm">Configure telemetry uplinks, audio alerts, data backups, and notification endpoints.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -210,41 +210,41 @@ export default function Settings() {
             
             {/* Supabase connection */}
             <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[var(--primary,#b0c6ff)]">database</span>
                 Supabase Telemetry Sync
               </h3>
-              <p className="text-xs text-[var(--text-secondary,#c2c6d8)] leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] leading-relaxed">
                 Sync saved tab metrics with a live Supabase server instance. When Supabase configuration is active, the extension and dashboard push updates in real-time.
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">API Endpoint URL</label>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">API Endpoint URL</label>
                   <input 
                     type="text"
                     value={sbUrl}
                     onChange={(e) => setSbUrl(e.target.value)}
                     placeholder="https://your-project.supabase.co"
-                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#e5e2e1)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+                    className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">Service Anon Key</label>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">Service Anon Key</label>
                   <input 
                     type="password"
                     value={sbKey}
                     onChange={(e) => setSbKey(e.target.value)}
                     placeholder="eyJhbGciOiJIUzI1NiIsIn..."
-                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#e5e2e1)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+                    className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none"
                   />
-                  <p className="text-[9px] text-[var(--text-muted,#8c90a1)] mt-1">Use the <span className="text-[var(--primary,#b0c6ff)] font-semibold">anon</span> or <span className="text-[var(--primary,#b0c6ff)] font-semibold">service_role</span> key — not the publishable key.</p>
+                  <p className="text-[9px] text-[var(--text-muted,rgba(255,255,255,0.60))] mt-1">Use the <span className="text-[var(--primary,#25D162)] font-semibold">anon</span> or <span className="text-[var(--primary,#25D162)] font-semibold">service_role</span> key — not the publishable key.</p>
                 </div>
               </div>
               
               <div className="flex items-center gap-2 text-xs">
-                <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[var(--accent,#00dbe9)] glow-accent' : 'bg-[var(--text-error,#ffb4ab)]'}`}></span>
-                <span className="text-[var(--text-secondary,#c2c6d8)]">
+                <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[var(--accent,#25D162)] glow-accent' : 'bg-[var(--text-error,#FFB4AB)]'}`}></span>
+                <span className="text-[var(--text-secondary,rgba(255,255,255,0.75))]">
                   Status: {supabaseConnected ? 'Uplink Established' : 'Offline Mock Mode Active'}
                 </span>
               </div>
@@ -253,18 +253,18 @@ export default function Settings() {
 
             {/* Inactivity parameters */}
             <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
+              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">timer</span>
                 Inactivity Engine Parameters
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">Default Inactivity Limit</label>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">Default Inactivity Limit</label>
                   <select 
                     value={inactivityLimit}
                     onChange={(e) => setInactivityLimit(e.target.value)}
-                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm focus:border-[var(--primary,#b0c6ff)] focus:outline-none text-[var(--text-primary,#e5e2e1)]"
+                    className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm focus:border-[var(--primary,#25D162)] focus:outline-none text-[var(--text-primary,#FFFFFF)]"
                   >
                     <option value="1800">30 minutes</option>
                     <option value="3600">1 hour</option>
@@ -274,12 +274,12 @@ export default function Settings() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,#c2c6d8)] uppercase mb-1 tracking-wider">Excluded Domains</label>
+                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">Excluded Domains</label>
                   <input 
                     type="text"
                     value={excludedDomainList}
                     onChange={(e) => setExcludedDomainList(e.target.value)}
-                    className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#e5e2e1)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+                    className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#25D162)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function Settings() {
             {/* Save Button */}
             <button 
               type="submit"
-              className="px-8 py-3.5 electric-flow text-[#002d6f] font-bold rounded-xl active:scale-[0.98] transition-transform text-sm cursor-pointer"
+              className="px-8 py-3.5 electric-flow text-[var(--on-primary,#1D1D1D)] font-bold rounded-xl active:scale-[0.98] transition-transform text-sm cursor-pointer"
             >
               Save Configuration
             </button>
@@ -296,11 +296,11 @@ export default function Settings() {
 
           {/* Data Backup & Restore */}
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
-              <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">backup</span>
+            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[var(--accent,#25D162)]">backup</span>
               Data Backup &amp; Restore
             </h3>
-            <p className="text-xs text-[var(--text-secondary,#c2c6d8)] leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] leading-relaxed">
               Export all journeys, categories, active sessions, and preferences as a schema-validated JSON file, or restore from a previous backup.
             </p>
 
@@ -308,21 +308,21 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="px-4 py-2.5 rounded-xl bg-[rgb(var(--primary-rgb)/0.15)] hover:bg-[rgb(var(--primary-rgb)/0.25)] text-[var(--primary,#b0c6ff)] border border-[rgb(var(--primary-rgb)/0.3)] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="px-4 py-2.5 rounded-xl bg-[rgb(var(--primary-rgb)/0.15)] hover:bg-[rgb(var(--primary-rgb)/0.25)] text-[var(--primary,#25D162)] border border-[rgb(var(--primary-rgb)/0.3)] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span className="material-symbols-outlined text-base">download</span>
                 Export JSON Backup
               </button>
 
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1 bg-[var(--bg-surface,#1c1b1b)] p-1 rounded-lg border border-[var(--border-color,rgba(255,255,255,0.08))]" role="group" aria-label="Import strategy">
+                <div className="flex items-center gap-1 bg-[var(--bg-surface,#2B2B2B)] p-1 rounded-lg border border-[var(--border-color,rgba(255,255,255,0.08))]" role="group" aria-label="Import strategy">
                   <button
                     type="button"
                     onClick={() => setImportStrategy('merge')}
                     className={`px-2.5 py-1 rounded text-[10px] font-label-mono uppercase transition-colors cursor-pointer ${
                       importStrategy === 'merge'
-                        ? 'bg-[rgb(var(--primary-rgb)/0.2)] text-[var(--primary,#b0c6ff)] font-semibold'
-                        : 'text-[var(--text-secondary,#c2c6d8)] hover:text-[var(--text-primary,#e5e2e1)]'
+                        ? 'bg-[rgb(var(--primary-rgb)/0.2)] text-[var(--primary,#25D162)] font-semibold'
+                        : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--text-primary,#FFFFFF)]'
                     }`}
                   >
                     Merge
@@ -332,8 +332,8 @@ export default function Settings() {
                     onClick={() => setImportStrategy('replace')}
                     className={`px-2.5 py-1 rounded text-[10px] font-label-mono uppercase transition-colors cursor-pointer ${
                       importStrategy === 'replace'
-                        ? 'bg-[rgb(var(--error-rgb)/0.2)] text-[var(--text-error,#ffb4ab)] font-semibold'
-                        : 'text-[var(--text-secondary,#c2c6d8)] hover:text-[var(--text-primary,#e5e2e1)]'
+                        ? 'bg-[rgb(var(--error-rgb)/0.2)] text-[var(--text-error,#FFB4AB)] font-semibold'
+                        : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--text-primary,#FFFFFF)]'
                     }`}
                   >
                     Replace
@@ -351,7 +351,7 @@ export default function Settings() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface,#1c1b1b)] hover:bg-slate-100 dark:hover:bg-white/10 text-[var(--text-primary,#e5e2e1)] border border-[var(--border-color,rgba(255,255,255,0.12))] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface,#2B2B2B)] hover:bg-slate-100 dark:hover:bg-white/10 text-[var(--text-primary,#FFFFFF)] border border-[var(--border-color,rgba(255,255,255,0.12))] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <span className="material-symbols-outlined text-base">upload_file</span>
                   Import JSON Backup
@@ -360,7 +360,7 @@ export default function Settings() {
             </div>
 
             {importError && (
-              <div role="alert" className="p-3 rounded-xl bg-[rgb(var(--error-rgb)/0.1)] border border-[rgb(var(--error-rgb)/0.3)] text-xs text-[var(--text-error,#ffb4ab)] flex items-center gap-2">
+              <div role="alert" className="p-3 rounded-xl bg-[rgb(var(--error-rgb)/0.1)] border border-[rgb(var(--error-rgb)/0.3)] text-xs text-[var(--text-error,#FFB4AB)] flex items-center gap-2">
                 <span className="material-symbols-outlined text-base">error</span>
                 <span>{importError}</span>
               </div>
@@ -371,15 +371,15 @@ export default function Settings() {
         {/* Right column notifications & audio (4 cols) */}
         <div className="md:col-span-4 space-y-6">
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
-              <span className="material-symbols-outlined text-purple-700 dark:text-[#ecb2ff]">notifications_active</span>
+            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[var(--accent,#25D162)]">notifications_active</span>
               Notification Endpoints
             </h3>
             
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-xs text-[var(--text-secondary,#c2c6d8)]">Browser Push Notifications</span>
+                  <span className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))]">Browser Push Notifications</span>
                   <input 
                     type="checkbox" 
                     checked={notifBrowser} 
@@ -393,11 +393,11 @@ export default function Settings() {
                         }
                       }
                     }}
-                    className="rounded bg-[var(--bg-surface,#1c1b1b)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#b0c6ff)] focus:ring-0 cursor-pointer"
+                    className="rounded bg-[var(--bg-surface,#2B2B2B)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#25D162)] focus:ring-0 cursor-pointer"
                   />
                 </label>
-                <div className="flex items-center justify-between text-[10px] font-label-mono text-[var(--text-muted,#8c90a1)] pt-0.5">
-                  <span>Native Permission: <strong className={permissionStatus === 'granted' ? 'text-[var(--accent,#00dbe9)]' : permissionStatus === 'denied' ? 'text-[var(--text-error,#ffb4ab)]' : 'text-[var(--primary,#b0c6ff)]'}>{permissionStatus.toUpperCase()}</strong></span>
+                <div className="flex items-center justify-between text-[10px] font-label-mono text-[var(--text-muted,rgba(255,255,255,0.60))] pt-0.5">
+                  <span>Native Permission: <strong className={permissionStatus === 'granted' ? 'text-[var(--accent,#25D162)]' : permissionStatus === 'denied' ? 'text-[var(--text-error,#FFB4AB)]' : 'text-[var(--primary,#25D162)]'}>{permissionStatus.toUpperCase()}</strong></span>
                   {permissionStatus !== 'granted' && typeof window !== 'undefined' && 'Notification' in window && (
                     <button
                       type="button"
@@ -409,7 +409,7 @@ export default function Settings() {
                           addNotification('Browser desktop notifications enabled!');
                         }
                       }}
-                      className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/20 text-[var(--primary,#b0c6ff)] cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/20 text-[var(--primary,#25D162)] cursor-pointer"
                     >
                       REQUEST PERMISSION
                     </button>
@@ -418,22 +418,22 @@ export default function Settings() {
               </div>
 
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-xs text-[var(--text-secondary,#c2c6d8)]">Mobile App Notifications</span>
+                <span className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))]">Mobile App Notifications</span>
                 <input 
                   type="checkbox" 
                   checked={notifMobile} 
                   onChange={(e) => setNotifMobile(e.target.checked)}
-                  className="rounded bg-[var(--bg-surface,#1c1b1b)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#b0c6ff)] focus:ring-0 cursor-pointer"
+                  className="rounded bg-[var(--bg-surface,#2B2B2B)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#25D162)] focus:ring-0 cursor-pointer"
                 />
               </label>
 
               <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-xs text-[var(--text-secondary,#c2c6d8)]">Email Summaries</span>
+                <span className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))]">Email Summaries</span>
                 <input 
                   type="checkbox" 
                   checked={notifEmail} 
                   onChange={(e) => setNotifEmail(e.target.checked)}
-                  className="rounded bg-[var(--bg-surface,#1c1b1b)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#b0c6ff)] focus:ring-0 cursor-pointer"
+                  className="rounded bg-[var(--bg-surface,#2B2B2B)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#25D162)] focus:ring-0 cursor-pointer"
                 />
               </label>
             </div>
@@ -441,8 +441,8 @@ export default function Settings() {
 
           {/* Audio Alert Sound Selector */}
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#ffffff)] flex items-center gap-2">
-              <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">music_note</span>
+            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[var(--accent,#25D162)]">music_note</span>
               Audio Alert Engine
             </h3>
             <SoundSelector
@@ -454,15 +454,15 @@ export default function Settings() {
           </div>
           
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-2">
-            <h4 className="font-label-mono text-[9px] text-[var(--text-secondary,#c2c6d8)] uppercase tracking-widest">Extension Integration ID</h4>
+            <h4 className="font-label-mono text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase tracking-widest">Extension Integration ID</h4>
             <input 
               type="text"
               value={extId}
               onChange={(e) => setExtId(e.target.value)}
-              className="w-full bg-[var(--bg-surface,#1c1b1b)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-xs font-mono text-[var(--primary,#b0c6ff)] focus:border-[var(--primary,#b0c6ff)] focus:outline-none"
+              className="w-full bg-[var(--bg-surface,#2B2B2B)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-xs font-mono text-[var(--primary,#25D162)] focus:border-[var(--primary,#25D162)] focus:outline-none"
               placeholder="Paste Chrome Extension ID here..."
             />
-            <p className="text-[10px] text-[var(--text-muted,#8c90a1)] mt-2">Enter your unpacked Extension ID here to link settings changes automatically.</p>
+            <p className="text-[10px] text-[var(--text-muted,rgba(255,255,255,0.60))] mt-2">Enter your unpacked Extension ID here to link settings changes automatically.</p>
           </div>
         </div>
 

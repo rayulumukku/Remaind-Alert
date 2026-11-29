@@ -398,10 +398,10 @@ describe('Milestone 5: Advanced Domain Features (Features 29–34)', () => {
   describe('M5 Iteration 2 Remediations: CSS Compilation, WCAG, a11y & Edge Cases', () => {
     it('index.css defines RGB variables and compiled dist CSS contains actual rgb(var(--primary-rgb)) and rgb(var(--accent-rgb)) rules', () => {
       const cssSrc = fs.readFileSync(path.join(rootDir, 'src', 'index.css'), 'utf8');
-      assert.ok(cssSrc.includes('--primary-rgb: 176 198 255'));
-      assert.ok(cssSrc.includes('--primary-rgb: 37 99 235'));
-      assert.ok(cssSrc.includes('--accent-rgb: 0 219 233'));
-      assert.ok(cssSrc.includes('--accent-rgb: 2 132 199'));
+      assert.ok(cssSrc.includes('--primary-rgb: 37 209 98'));
+      assert.ok(cssSrc.slice(cssSrc.indexOf(':root.light')).includes('--primary-rgb: 37 209 98'));
+      assert.ok(cssSrc.includes('--accent-rgb: 37 209 98'));
+      assert.ok(cssSrc.includes('--accent-rgb: 24 134 63'));
       assert.ok(cssSrc.includes('--on-primary:'));
       assert.ok(cssSrc.includes('--text-error:'));
 
@@ -597,8 +597,8 @@ describe('Milestone 5: Advanced Domain Features (Features 29–34)', () => {
 
     it('Settings.jsx, Dashboard.jsx, and index.css pass WCAG AA (>= 4.5:1) contrast in light mode', () => {
       const cssSrc = fs.readFileSync(path.join(rootDir, 'src', 'index.css'), 'utf8');
-      assert.ok(cssSrc.includes('--accent: #0284c7;'), 'Light-mode --accent is #0284c7');
-      assert.ok(cssSrc.includes('--accent-rgb: 2 132 199;'), 'Light-mode --accent-rgb aligns with #0284c7');
+      assert.ok(cssSrc.includes('--accent: #18863F;'), 'Light-mode --accent is #18863F');
+      assert.ok(cssSrc.includes('--accent-rgb: 24 134 63;'), 'Light-mode --accent-rgb aligns with #18863F');
 
       const settingsCode = fs.readFileSync(path.join(rootDir, 'src', 'pages', 'Settings.jsx'), 'utf8');
       assert.ok(!settingsCode.includes('text-[#b0c6ff]'), 'Settings.jsx removes dark-only text-[#b0c6ff]');

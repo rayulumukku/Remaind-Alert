@@ -895,14 +895,14 @@ describe('Tier 1 - Feature Coverage (All 36 Features)', () => {
     it('returns category-specific SVG icon for Coding via getFallbackCategoryIcon', () => {
       const iconUri = getFallbackCategoryIcon('Coding');
       assert.ok(iconUri.startsWith('data:image/svg+xml;utf8,<svg'));
-      assert.ok(iconUri.includes('%23ecb2ff'), 'Contains Coding accent color');
+      assert.ok(iconUri.includes('%2325D162'), 'Contains Coding brand accent color');
       assert.ok(iconUri.includes('COD'), 'Contains COD label');
     });
 
     it('returns category-specific SVG icon for Learning via getFallbackCategoryIcon', () => {
       const iconUri = getFallbackCategoryIcon('Learning');
       assert.ok(iconUri.startsWith('data:image/svg+xml;utf8,<svg'));
-      assert.ok(iconUri.includes('%23b0c6ff'), 'Contains Learning accent color');
+      assert.ok(iconUri.includes('%23FFFFFF'), 'Contains Learning brand text/ring color');
       assert.ok(iconUri.includes('LEA'), 'Contains LEA label');
     });
 
@@ -968,15 +968,15 @@ describe('Tier 1 - Feature Coverage (All 36 Features)', () => {
   describe('F22: Dual-Theme Light/Dark Engine', () => {
     it('verifies dark theme token definitions in src/index.css', () => {
       const css = fs.readFileSync(path.join(rootDir, 'src', 'index.css'), 'utf8');
-      assert.ok(css.includes('--bg-primary: #050505'), 'Dark bg-primary defined');
-      assert.ok(css.includes('--text-primary: #e5e2e1'), 'Dark text-primary defined');
+      assert.ok(css.includes('--bg-primary: #1D1D1D'), 'Dark bg-primary defined');
+      assert.ok(css.includes('--text-primary: #FFFFFF'), 'Dark text-primary defined');
     });
 
     it('verifies light theme token definitions in src/index.css', () => {
       const css = fs.readFileSync(path.join(rootDir, 'src', 'index.css'), 'utf8');
       assert.ok(css.includes(':root.light') || css.includes('.light'), 'Light selector defined');
-      assert.ok(css.includes('--bg-primary: #ffffff'), 'Light bg-primary defined');
-      assert.ok(css.includes('--text-primary: #0f172a'), 'Light text-primary defined');
+      assert.ok(css.includes('--bg-primary: #FFFFFF'), 'Light bg-primary defined');
+      assert.ok(css.includes('--text-primary: #1D1D1D'), 'Light text-primary defined');
     });
 
     it('ThemeContext.jsx exports ThemeContext, ThemeProvider, and useTheme', () => {
@@ -1052,7 +1052,7 @@ describe('Tier 1 - Feature Coverage (All 36 Features)', () => {
         const l2 = getLuminance(hex2);
         return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       }
-      const ratio = getContrast('#e5e2e1', '#131313');
+      const ratio = getContrast('#FFFFFF', '#1D1D1D');
       assert.ok(ratio >= 4.5, `Contrast ratio ${ratio.toFixed(2)} must be >= 4.5:1`);
     });
 
@@ -1104,9 +1104,9 @@ describe('Tier 1 - Feature Coverage (All 36 Features)', () => {
 
     it('defines semantic toast type styles in TOAST_TYPE_STYLES', () => {
       assert.ok(TOAST_TYPE_STYLES.info.includes('primary'), 'Info uses primary token');
-      assert.ok(TOAST_TYPE_STYLES.success.includes('emerald'), 'Success uses emerald token');
+      assert.ok(TOAST_TYPE_STYLES.success.includes('primary'), 'Success uses brand primary token');
       assert.ok(TOAST_TYPE_STYLES.error.includes('error'), 'Error uses error token');
-      assert.ok(TOAST_TYPE_STYLES.warning.includes('amber'), 'Warning uses amber token');
+      assert.ok(TOAST_TYPE_STYLES.warning.includes('white'), 'Warning uses brand white border token');
     });
 
     it('supports stacking up to maximum concurrent toasts using MAX_TOASTS', () => {
@@ -1911,8 +1911,8 @@ describe('Tier 3 - Pairwise & Cross-Feature Interactions', () => {
   it('Pair 5: Theme Engine + Notification Toast respects active theme tokens', () => {
     assert.ok(TOAST_TYPE_STYLES.info.includes('bg-surface-container-high'), 'Toast uses bg-surface-container-high');
     assert.ok(TOAST_TYPE_STYLES.info.includes('text-on-surface'), 'Toast uses text-on-surface');
-    assert.equal(tailwindConfig.theme.extend.colors['surface-container-high'], '#2a2a2a');
-    assert.equal(tailwindConfig.theme.extend.colors['on-surface'], '#e5e2e1');
+    assert.equal(tailwindConfig.theme.extend.colors['surface-container-high'], '#333333');
+    assert.equal(tailwindConfig.theme.extend.colors['on-surface'], '#FFFFFF');
   });
 
   it('Pair 6: Command Palette + Quick Snooze Action executes and updates state', () => {

@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     const mins = Math.round(selectedTimeout / 60);
                     if (customIntervalLink) {
                         customIntervalLink.innerText = `${mins} mins`;
-                        customIntervalLink.style.color = '#00dbe9';
+                        customIntervalLink.style.color = '#25D162';
                     }
                     if (customIntervalToggle) {
                         customIntervalToggle.innerText = `${mins}m`;
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             if (customIntervalLink) {
                 customIntervalLink.innerText = `${mins} mins`;
-                customIntervalLink.style.color = '#00dbe9';
+                customIntervalLink.style.color = '#25D162';
             }
             if (customIntervalRow) {
                 customIntervalRow.classList.add('hidden');
