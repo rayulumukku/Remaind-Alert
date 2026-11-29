@@ -105,16 +105,16 @@ export default function Dashboard() {
               <span className="material-symbols-outlined text-[var(--primary,#25D162)]">timeline</span>
               Temporal Focus Loads
             </h3>
-            <div className="flex gap-1.5 bg-slate-100 dark:bg-white/5 p-1 rounded-lg border border-[var(--border-color,rgba(255,255,255,0.08))]">
+            <div className="flex gap-1.5 bg-white/5 p-1 rounded-lg border border-white/10">
               <button 
                 onClick={() => setTemporalRange('24H')} 
-                className={`font-label-mono text-[9px] px-2 py-0.5 rounded cursor-pointer transition-colors ${temporalRange === '24H' ? 'bg-[rgb(var(--primary-rgb)/0.2)] text-[var(--text-primary,#FFFFFF)] font-semibold' : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--text-primary,#FFFFFF)]'}`}
+                className={`font-label-mono text-[9px] px-2 py-0.5 rounded cursor-pointer transition-colors ${temporalRange === '24H' ? 'bg-[#2BEE34]/20 text-[#2BEE34] font-semibold' : 'text-[var(--text-secondary,rgba(255,255,255,0.78))] hover:text-[var(--text-primary,#FFFFFF)]'}`}
               >
                 24H
               </button>
               <button 
                 onClick={() => setTemporalRange('7D')} 
-                className={`font-label-mono text-[9px] px-2 py-0.5 rounded cursor-pointer transition-colors ${temporalRange === '7D' ? 'bg-[rgb(var(--primary-rgb)/0.2)] text-[var(--text-primary,#FFFFFF)] font-semibold' : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--text-primary,#FFFFFF)]'}`}
+                className={`font-label-mono text-[9px] px-2 py-0.5 rounded cursor-pointer transition-colors ${temporalRange === '7D' ? 'bg-[#2BEE34]/20 text-[#2BEE34] font-semibold' : 'text-[var(--text-secondary,rgba(255,255,255,0.78))] hover:text-[var(--text-primary,#FFFFFF)]'}`}
               >
                 7D
               </button>
@@ -209,7 +209,7 @@ export default function Dashboard() {
                     {session.isTracking && (
                       <div className="absolute top-0 right-0 h-[2px] w-24 bg-[var(--accent,#25D162)] animate-pulse"></div>
                     )}
-                    <div className="w-12 h-12 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center shrink-0 border border-[var(--border-color,rgba(255,255,255,0.1))]">
+                    <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
                       <span className="material-symbols-outlined text-[var(--accent,#25D162)]">
                         {session.category === 'Coding' ? 'code' : session.category === 'Learning' ? 'school' : session.category === 'Documentation' ? 'description' : 'explore'}
                       </span>

@@ -403,8 +403,8 @@ export default function Navbar({ children }) {
                 onClick={() => navigate(item.path)}
                 className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-300 group cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                   isActive 
-                    ? 'bg-[rgb(var(--primary-rgb)/0.1)] text-[var(--primary,#25D162)] border-r-2 border-[var(--primary,#25D162)] drop-shadow-[0_0_12px_rgba(37,209,98,0.3)]' 
-                    : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:bg-slate-100 dark:hover:bg-white/5 hover:text-[var(--primary,#25D162)]'
+                    ? 'bg-[rgb(var(--primary-rgb)/0.15)] text-[var(--primary,#2BEE34)] border border-[var(--primary,#2BEE34)]/40 drop-shadow-[0_0_12px_rgba(43,238,52,0.25)]' 
+                    : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:bg-white/5 hover:text-[var(--primary,#2BEE34)]'
                 }`}
               >
                 <span className={`material-symbols-outlined ${isActive ? 'fill-current' : ''}`}>

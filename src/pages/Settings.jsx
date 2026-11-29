@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { useIntent } from '../context/IntentContext';
-import { useTheme } from '../context/ThemeContext';
 import SoundSelector from '../components/SoundSelector';
 import ConfirmModal from '../components/ConfirmModal';
 import { validateBackupPayload } from '../utils/backupService';
@@ -19,7 +18,6 @@ export default function Settings() {
     exportAppBackup,
     importAppBackup
   } = useIntent();
-  const { setTheme, isDark } = useTheme();
   const [permissionStatus, setPermissionStatus] = useState(() => (typeof window !== 'undefined' && 'Notification' in window) ? Notification.permission : 'denied');
 
   useEffect(() => {
@@ -441,50 +439,40 @@ export default function Settings() {
             </div>
           </div>
 
-          {/* Theme Mode Selector Card */}
+          {/* Theme Palette Specification Card */}
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
-                <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">
-                  {isDark ? 'dark_mode' : 'light_mode'}
+                <span className="material-symbols-outlined text-[var(--primary,#2BEE34)]">
+                  palette
                 </span>
-                Appearance & Theme
+                Active Brand Palette
               </h3>
-              <span className="font-label-mono text-[9px] uppercase tracking-wider text-[var(--text-muted,rgba(255,255,255,0.60))]">
-                {isDark ? 'Dark Mode' : 'Light Mode'}
+              <span className="font-label-mono text-[9px] uppercase tracking-wider text-[var(--primary,#2BEE34)] bg-[var(--primary,#2BEE34)]/10 px-2.5 py-0.5 rounded-full border border-[var(--primary,#2BEE34)]/20">
+                Single Unified Theme
               </span>
             </div>
 
-            <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] leading-relaxed">
-              Select your visual preference. Light mode utilizes #F4F4F2 (60%), #1A1A1A (30%), and #7CFF4F (10%). Dark mode utilizes #1A1A1A (60%), #F4F4F2 (30%), and #7CFF4F (10%).
+            <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.78))] leading-relaxed">
+              ResumeFlow operates with a unified high-contrast interface: <strong>#141414 (60% Base)</strong>, <strong>white (25% Typography & Linework)</strong>, and <strong>#2BEE34 (15% High-Energy Accent)</strong>.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setTheme('light')}
-                className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
-                  !isDark
-                    ? 'bg-[#F4F4F2] text-[#1A1A1A] border-[#7CFF4F] shadow-md ring-2 ring-[#7CFF4F]/40'
-                    : 'bg-[var(--bg-surface,#2B2B2B)] text-[var(--text-secondary,rgba(255,255,255,0.75))] border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-white/20'
-                }`}
-              >
-                <span className="material-symbols-outlined text-xl">light_mode</span>
-                <span className="font-label-mono text-xs font-semibold uppercase">Light Mode</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setTheme('dark')}
-                className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
-                  isDark
-                    ? 'bg-[#1A1A1A] text-[#F4F4F2] border-[#7CFF4F] shadow-md ring-2 ring-[#7CFF4F]/40'
-                    : 'bg-[var(--bg-surface,#2B2B2B)] text-[var(--text-secondary,rgba(255,255,255,0.75))] border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-black/20'
-                }`}
-              >
-                <span className="material-symbols-outlined text-xl">dark_mode</span>
-                <span className="font-label-mono text-xs font-semibold uppercase">Dark Mode</span>
-              </button>
+            <div className="grid grid-cols-3 gap-2.5 pt-1">
+              <div className="p-3 rounded-xl bg-[#141414] border border-white/10 flex flex-col items-center justify-center text-center">
+                <span className="w-5 h-5 rounded-full bg-[#141414] border border-white/20 mb-1"></span>
+                <span className="font-label-mono text-[10px] text-white font-bold">#141414</span>
+                <span className="font-label-mono text-[8px] text-white/60 uppercase">60% Canvas</span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#1E1E1E] border border-white/10 flex flex-col items-center justify-center text-center">
+                <span className="w-5 h-5 rounded-full bg-white mb-1"></span>
+                <span className="font-label-mono text-[10px] text-white font-bold">White</span>
+                <span className="font-label-mono text-[8px] text-white/60 uppercase">25% Content</span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#1E1E1E] border border-white/10 flex flex-col items-center justify-center text-center">
+                <span className="w-5 h-5 rounded-full bg-[#2BEE34] mb-1"></span>
+                <span className="font-label-mono text-[10px] text-[#2BEE34] font-bold">#2BEE34</span>
+                <span className="font-label-mono text-[8px] text-[#2BEE34]/80 uppercase">15% Accent</span>
+              </div>
             </div>
           </div>
 

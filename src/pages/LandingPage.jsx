@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
 import logoImg from '../assets/logo.png';
 
 export default function LandingPage() {
   const navigate = useNavigate();
-  const { toggleTheme, isDark } = useTheme();
   const [emailInput, setEmailInput] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -18,13 +16,13 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="bg-[#1D1D1D] text-[#FFFFFF] min-h-screen relative font-body-md antialiased">
+    <div className="bg-[#141414] text-[#FFFFFF] min-h-screen relative font-body-md antialiased">
       {/* Decorative Blobs */}
-      <div className="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#25D162]/10 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#25D162]/5 rounded-full blur-[120px] pointer-events-none" style={{ animationDelay: '2s' }}></div>
+      <div className="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#2BEE34]/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#2BEE34]/5 rounded-full blur-[120px] pointer-events-none" style={{ animationDelay: '2s' }}></div>
 
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 bg-[#1D1D1D]/80 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
+      <header className="fixed top-0 w-full z-50 bg-[#141414]/90 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
         <div className="flex justify-between items-center h-16 px-4 sm:px-6 max-w-7xl mx-auto w-full">
           <div className="flex items-center gap-8">
             <span 
@@ -44,23 +42,10 @@ export default function LandingPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Theme Toggle Button */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-              title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-              className="p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#7CFF4F)] transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-            >
-              <span className="material-symbols-outlined text-[20px]">
-                {isDark ? 'light_mode' : 'dark_mode'}
-              </span>
-            </button>
-
             <button 
               type="button"
               onClick={() => navigate('/auth')} 
-              className="hidden md:flex px-4 py-2 font-label-mono text-xs text-[#25D162] hover:bg-[#25D162]/10 rounded transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="hidden md:flex px-4 py-2 font-label-mono text-xs text-[#2BEE34] hover:bg-[#2BEE34]/10 rounded transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               Sign In
             </button>
@@ -121,18 +106,8 @@ export default function LandingPage() {
             <div className="pt-3 flex flex-col gap-2.5">
               <button 
                 type="button"
-                onClick={() => { toggleTheme(); setMobileMenuOpen(false); }}
-                className="w-full py-2.5 font-label-mono text-xs text-[var(--text-primary,#FFFFFF)] border border-white/10 hover:bg-white/5 rounded-lg transition-all flex items-center justify-center gap-2"
-              >
-                <span className="material-symbols-outlined text-[16px]">
-                  {isDark ? 'light_mode' : 'dark_mode'}
-                </span>
-                Switch to {isDark ? 'Light' : 'Dark'} Mode
-              </button>
-              <button 
-                type="button"
                 onClick={() => { setMobileMenuOpen(false); navigate('/auth'); }}
-                className="w-full py-2.5 font-label-mono text-xs text-[#25D162] border border-[#25D162]/30 hover:bg-[#25D162]/10 rounded-lg transition-all"
+                className="w-full py-2.5 font-label-mono text-xs text-[#2BEE34] border border-[#2BEE34]/30 hover:bg-[#2BEE34]/10 rounded-lg transition-all"
               >
                 Sign In
               </button>
@@ -181,14 +156,14 @@ export default function LandingPage() {
           {/* Interactive Screen Preview */}
           <div className="relative z-10 mt-16 w-full max-w-5xl px-4">
             <div className="glass-panel rounded-xl overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.8)] border border-white/10">
-              <div className="h-8 bg-[#2B2B2B] flex items-center px-4 gap-2 border-b border-white/5">
+              <div className="h-8 bg-[#141414] flex items-center px-4 gap-2 border-b border-white/10">
                 <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#93000a]/50"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#25D162]/50"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#25D162]/50"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#2BEE34]/50"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#2BEE34]/80"></div>
                 </div>
-                <div className="mx-auto w-1/3 h-4 bg-[#1D1D1D] rounded-full flex items-center px-3">
-                  <div className="w-full h-1 bg-white/5 rounded-full"></div>
+                <div className="mx-auto w-1/3 h-4 bg-[#141414] border border-white/10 rounded-full flex items-center px-3">
+                  <div className="w-full h-1 bg-white/10 rounded-full"></div>
                 </div>
               </div>
               <div className="relative aspect-video">
@@ -433,16 +408,16 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#1D1D1D] border-t border-white/5 py-12 px-6">
+      <footer className="bg-[#141414] border-t border-white/10 py-12 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div>
-            <span className="font-headline-lg text-base font-bold text-[#25D162] flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" onClick={() => navigate('/')}>
+            <span className="font-headline text-base font-bold text-[#2BEE34] flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" onClick={() => navigate('/')}>
               <img src={logoImg} className="w-5 h-5 object-contain" alt="ResumeFlow Logo" />
               ResumeFlow
             </span>
-            <p className="text-[rgba(255,255,255,0.75)] text-xs mt-1">Intent recovery for high-momentum teams.</p>
+            <p className="text-white/70 text-xs mt-1">Intent recovery for high-momentum teams.</p>
           </div>
-          <span className="font-label-mono text-[10px] text-[rgba(255,255,255,0.75)]">© 2026 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
+          <span className="font-label-mono text-[10px] text-white/60">© 2026 RESUMEFLOW. ALL RIGHTS RESERVED.</span>
         </div>
       </footer>
     </div>
