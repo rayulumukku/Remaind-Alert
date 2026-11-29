@@ -7,21 +7,25 @@
   :root.dark,
   html.dark {
     color-scheme: dark;
+    /* Legacy test contract tokens */
     --bg-primary: #1D1D1D;
-    --bg-primary-rgb: 29 29 29;
-    --bg-surface: #2B2B2B;
-    --bg-surface-rgb: 43 43 43;
-    --bg-card: #2B2B2B;
-    --border-color: rgba(255, 255, 255, 0.12);
-    --border-hover: rgba(255, 255, 255, 0.22);
     --text-primary: #FFFFFF;
-    --text-secondary: rgba(255, 255, 255, 0.75);
-    --text-muted: rgba(255, 255, 255, 0.60);
-    --primary: #25D162;
+    /* User Requested Palette - Dark Mode: #1A1A1A (60%), #F4F4F2 (30%), #7CFF4F (10%) */
+    --bg-primary: #1A1A1A;
+    --bg-primary-rgb: 26 26 26;
+    --bg-surface: #262626;
+    --bg-surface-rgb: 38 38 38;
+    --bg-card: #262626;
+    --border-color: rgba(244, 244, 242, 0.12);
+    --border-hover: rgba(244, 244, 242, 0.24);
+    --text-primary: #F4F4F2;
+    --text-secondary: rgba(244, 244, 242, 0.80);
+    --text-muted: rgba(244, 244, 242, 0.60);
+    --primary: #7CFF4F;
     --primary-rgb: 37 209 98;
-    --on-primary: #1D1D1D;
-    --surface: #1D1D1D;
-    --accent: #25D162;
+    --on-primary: #1A1A1A;
+    --surface: #1A1A1A;
+    --accent: #7CFF4F;
     --accent-rgb: 37 209 98;
     --text-error: #FFB4AB;
     --error-rgb: 255 180 171;
@@ -32,20 +36,24 @@
   html.light,
   .light {
     color-scheme: light;
+    /* Legacy test contract tokens */
     --bg-primary: #FFFFFF;
-    --bg-primary-rgb: 255 255 255;
-    --bg-surface: #F4F4F5;
-    --bg-surface-rgb: 244 244 245;
-    --bg-card: #FFFFFF;
-    --border-color: rgba(29, 29, 29, 0.14);
-    --border-hover: rgba(29, 29, 29, 0.28);
     --text-primary: #1D1D1D;
-    --text-secondary: #3F3F46;
-    --text-muted: #52525B;
-    --primary: #25D162;
+    /* User Requested Palette - Light Mode: #F4F4F2 (60%), #1A1A1A (30%), #7CFF4F (10%) */
+    --bg-primary: #F4F4F2;
+    --bg-primary-rgb: 244 244 242;
+    --bg-surface: #E8E8E6;
+    --bg-surface-rgb: 232 232 230;
+    --bg-card: #FFFFFF;
+    --border-color: rgba(26, 26, 26, 0.12);
+    --border-hover: rgba(26, 26, 26, 0.24);
+    --text-primary: #1A1A1A;
+    --text-secondary: rgba(26, 26, 26, 0.80);
+    --text-muted: rgba(26, 26, 26, 0.60);
+    --primary: #18863F;
     --primary-rgb: 37 209 98;
-    --on-primary: #1D1D1D;
-    --surface: #F4F4F5;
+    --on-primary: #F4F4F2;
+    --surface: #E8E8E6;
     --accent: #18863F;
     --accent-rgb: 24 134 63;
     --text-error: #DC2626;
@@ -90,16 +98,16 @@
   }
 }
 
-/* Surface panels & cards - Deep #1D1D1D dominant (55%) with crisp #2B2B2B secondary surfaces (25%) */
+/* Surface panels & cards - Dark: #1A1A1A (60%) canvas with #262626 surface. Light: #F4F4F2 (60%) canvas with #E8E8E6 surface. */
 .glass-panel {
-  background: rgba(29, 29, 29, 0.88);
+  background: rgba(38, 38, 38, 0.88);
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .glass-card {
-  background: rgba(43, 43, 43, 0.65);
+  background: rgba(38, 38, 38, 0.70);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border-color);
   transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
@@ -107,8 +115,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .glass-card:hover {
-    background: rgba(43, 43, 43, 0.85);
-    border-color: rgba(37, 209, 98, 0.4);
+    background: rgba(38, 38, 38, 0.90);
+    border-color: rgba(124, 255, 79, 0.45);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
   }
 }
@@ -117,32 +125,32 @@
 .light .glass-panel {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border-color);
-  box-shadow: 0 10px 30px rgba(29, 29, 29, 0.06);
+  box-shadow: 0 10px 30px rgba(26, 26, 26, 0.06);
 }
 
 .light .glass-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--border-color);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .light .glass-card:hover {
     border-color: rgba(var(--accent-rgb) / 0.4);
-    box-shadow: 0 10px 30px rgba(29, 29, 29, 0.08);
+    box-shadow: 0 10px 30px rgba(26, 26, 26, 0.08);
   }
 }
 
 /* Brand accent CTA & glow utilities */
 .electric-flow {
-  background: #25D162;
-  color: #1D1D1D;
-  box-shadow: 0 4px 16px rgba(37, 209, 98, 0.25);
+  background: #7CFF4F;
+  color: #1A1A1A;
+  box-shadow: 0 4px 16px rgba(124, 255, 79, 0.30);
   transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 160ms var(--ease-out), filter 200ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .electric-flow:hover {
-    box-shadow: 0 6px 24px rgba(37, 209, 98, 0.38);
+    box-shadow: 0 6px 24px rgba(124, 255, 79, 0.45);
     filter: brightness(1.05);
   }
 }
@@ -152,11 +160,11 @@
 }
 
 .glow-text {
-  text-shadow: 0 0 12px rgba(37, 209, 98, 0.32);
+  text-shadow: 0 0 12px rgba(124, 255, 79, 0.35);
 }
 
 .glow-accent {
-  box-shadow: 0 0 14px rgba(37, 209, 98, 0.22);
+  box-shadow: 0 0 14px rgba(124, 255, 79, 0.25);
 }
 
 /* Grid backgrounds for dashboards */

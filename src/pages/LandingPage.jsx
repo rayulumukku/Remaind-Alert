@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 import logoImg from '../assets/logo.png';
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const { toggleTheme, isDark } = useTheme();
   const [emailInput, setEmailInput] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -42,6 +44,19 @@ export default function LandingPage() {
           </div>
 
           <div className="flex items-center gap-3">
+            {/* Theme Toggle Button */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              className="p-1.5 text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--primary,#7CFF4F)] transition-transform scale-105 active:scale-95 cursor-pointer flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <span className="material-symbols-outlined text-[20px]">
+                {isDark ? 'light_mode' : 'dark_mode'}
+              </span>
+            </button>
+
             <button 
               type="button"
               onClick={() => navigate('/auth')} 
@@ -104,6 +119,16 @@ export default function LandingPage() {
               FAQ
             </a>
             <div className="pt-3 flex flex-col gap-2.5">
+              <button 
+                type="button"
+                onClick={() => { toggleTheme(); setMobileMenuOpen(false); }}
+                className="w-full py-2.5 font-label-mono text-xs text-[var(--text-primary,#FFFFFF)] border border-white/10 hover:bg-white/5 rounded-lg transition-all flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  {isDark ? 'light_mode' : 'dark_mode'}
+                </span>
+                Switch to {isDark ? 'Light' : 'Dark'} Mode
+              </button>
               <button 
                 type="button"
                 onClick={() => { setMobileMenuOpen(false); navigate('/auth'); }}

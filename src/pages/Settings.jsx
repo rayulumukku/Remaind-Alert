@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useIntent } from '../context/IntentContext';
+import { useTheme } from '../context/ThemeContext';
 import SoundSelector from '../components/SoundSelector';
 import ConfirmModal from '../components/ConfirmModal';
 import { validateBackupPayload } from '../utils/backupService';
@@ -18,6 +19,7 @@ export default function Settings() {
     exportAppBackup,
     importAppBackup
   } = useIntent();
+  const { setTheme, isDark } = useTheme();
   const [permissionStatus, setPermissionStatus] = useState(() => (typeof window !== 'undefined' && 'Notification' in window) ? Notification.permission : 'denied');
 
   useEffect(() => {
@@ -436,6 +438,53 @@ export default function Settings() {
                   className="rounded bg-[var(--bg-surface,#2B2B2B)] border-[var(--border-color,rgba(255,255,255,0.1))] text-[var(--primary,#25D162)] focus:ring-0 cursor-pointer"
                 />
               </label>
+            </div>
+          </div>
+
+          {/* Theme Mode Selector Card */}
+          <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+                <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">
+                  {isDark ? 'dark_mode' : 'light_mode'}
+                </span>
+                Appearance & Theme
+              </h3>
+              <span className="font-label-mono text-[9px] uppercase tracking-wider text-[var(--text-muted,rgba(255,255,255,0.60))]">
+                {isDark ? 'Dark Mode' : 'Light Mode'}
+              </span>
+            </div>
+
+            <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] leading-relaxed">
+              Select your visual preference. Light mode utilizes #F4F4F2 (60%), #1A1A1A (30%), and #7CFF4F (10%). Dark mode utilizes #1A1A1A (60%), #F4F4F2 (30%), and #7CFF4F (10%).
+            </p>
+
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setTheme('light')}
+                className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
+                  !isDark
+                    ? 'bg-[#F4F4F2] text-[#1A1A1A] border-[#7CFF4F] shadow-md ring-2 ring-[#7CFF4F]/40'
+                    : 'bg-[var(--bg-surface,#2B2B2B)] text-[var(--text-secondary,rgba(255,255,255,0.75))] border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-white/20'
+                }`}
+              >
+                <span className="material-symbols-outlined text-xl">light_mode</span>
+                <span className="font-label-mono text-xs font-semibold uppercase">Light Mode</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTheme('dark')}
+                className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
+                  isDark
+                    ? 'bg-[#1A1A1A] text-[#F4F4F2] border-[#7CFF4F] shadow-md ring-2 ring-[#7CFF4F]/40'
+                    : 'bg-[var(--bg-surface,#2B2B2B)] text-[var(--text-secondary,rgba(255,255,255,0.75))] border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-black/20'
+                }`}
+              >
+                <span className="material-symbols-outlined text-xl">dark_mode</span>
+                <span className="font-label-mono text-xs font-semibold uppercase">Dark Mode</span>
+              </button>
             </div>
           </div>
 
