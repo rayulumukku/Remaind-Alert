@@ -166,35 +166,114 @@ export default function LandingPage() {
                   <div className="w-full h-1 bg-white/10 rounded-full"></div>
                 </div>
               </div>
-              <div className="relative aspect-video">
-                <img 
-                  alt="Dashboard preview" 
-                  className="w-full h-full object-cover grayscale-[0.2]" 
-                  src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
-                />
-                
-                {/* Floating telemetry indicators */}
-                <div className="absolute top-1/4 -right-6 w-56 p-4 glass-panel rounded-lg hidden md:block transform rotate-3 hover:rotate-0 transition-transform cursor-pointer">
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="material-symbols-outlined text-[#25D162]">insights</span>
-                    <span className="font-label-mono text-[10px] text-white">Momentum Index</span>
+              <div className="relative aspect-video bg-[#141414] p-4 md:p-6 overflow-hidden flex flex-col justify-between select-none border-t border-white/10">
+                {/* Mockup Top Sub-header */}
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#2BEE34] animate-pulse"></span>
+                    <span className="font-label-mono text-[10px] text-[#2BEE34] uppercase tracking-wider font-semibold">Nexus Live Uplink Active</span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full w-[85%] bg-[#25D162]"></div>
+                  <div className="hidden sm:flex items-center gap-2">
+                    <span className="font-label-mono text-[9px] text-white/60 bg-white/5 px-2 py-0.5 rounded border border-white/10">
+                      3 Active Intent Mappings
+                    </span>
+                    <span className="font-label-mono text-[9px] text-[#2BEE34] bg-[#2BEE34]/15 px-2 py-0.5 rounded border border-[#2BEE34]/30">
+                      Optimal
+                    </span>
                   </div>
-                  <p className="text-[9px] mt-2 text-[rgba(255,255,255,0.75)] font-label-mono">85% Optimization Achieved</p>
                 </div>
 
-                <div className="absolute bottom-10 -left-6 w-48 p-4 glass-panel rounded-lg hidden md:block transform -rotate-3 hover:rotate-0 transition-transform cursor-pointer">
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="material-symbols-outlined text-[#25D162]">rocket_launch</span>
-                    <span className="font-label-mono text-[10px] text-white">Sync uplink</span>
+                {/* Mockup Content Grid */}
+                <div className="grid grid-cols-12 gap-3 md:gap-4 my-auto">
+                  {/* Focus Timeline Bar Chart (5 cols) */}
+                  <div className="col-span-12 sm:col-span-5 bg-[#141414] border border-white/10 rounded-xl p-3 flex flex-col justify-between">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-label-mono text-[9px] text-white/70 uppercase tracking-wider">Temporal Load</span>
+                      <span className="font-label-mono text-[9px] text-[#2BEE34] font-semibold">7D • 92%</span>
+                    </div>
+                    <div className="h-20 flex items-end gap-1.5 pt-2">
+                      {[40, 65, 30, 85, 95, 70, 88].map((val, i) => (
+                        <div key={i} className="flex-1 bg-white/10 rounded-t relative overflow-hidden h-full flex items-end">
+                          <div className="w-full bg-[#2BEE34]" style={{ height: `${val}%` }}></div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex justify-between items-center pt-2 mt-2 border-t border-white/10">
+                      <span className="font-label-mono text-[8px] text-white/60">Recovery: 94%</span>
+                      <span className="font-label-mono text-[8px] text-[#2BEE34] font-semibold">Latency: 14ms</span>
+                    </div>
+                  </div>
+
+                  {/* Interrupted Journey Cards (7 cols) */}
+                  <div className="col-span-12 sm:col-span-7 flex flex-col gap-2.5">
+                    {/* Card 1 */}
+                    <div className="bg-[#141414] border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 hover:border-[#2BEE34]/40 transition-colors">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-label-mono text-[8px] uppercase px-1.5 py-0.5 rounded bg-white/10 text-white/80 border border-white/10">
+                            arxiv.org
+                          </span>
+                          <span className="font-label-mono text-[8px] text-[#2BEE34]">Learning</span>
+                        </div>
+                        <h4 className="font-headline text-xs font-semibold text-white truncate">Attention Mechanisms in Neural Networks</h4>
+                        <div className="w-full bg-white/10 h-1 rounded-full mt-2 overflow-hidden">
+                          <div className="bg-[#2BEE34] h-full w-[76%]"></div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button type="button" className="px-2.5 py-1.5 rounded-lg bg-[#2BEE34] text-[#141414] font-label-mono text-[10px] font-bold flex items-center gap-1 hover:brightness-110">
+                          <span className="material-symbols-outlined text-xs">play_arrow</span>
+                          RESUME
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Card 2 */}
+                    <div className="bg-[#141414] border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 hover:border-[#2BEE34]/40 transition-colors">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-label-mono text-[8px] uppercase px-1.5 py-0.5 rounded bg-white/10 text-white/80 border border-white/10">
+                            tailwindcss.com
+                          </span>
+                          <span className="font-label-mono text-[8px] text-[#2BEE34]">Documentation</span>
+                        </div>
+                        <h4 className="font-headline text-xs font-semibold text-white truncate">Custom Variant & Color Architecture</h4>
+                        <div className="w-full bg-white/10 h-1 rounded-full mt-2 overflow-hidden">
+                          <div className="bg-[#2BEE34] h-full w-[92%]"></div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button type="button" className="px-2.5 py-1.5 rounded-lg bg-[#2BEE34] text-[#141414] font-label-mono text-[10px] font-bold flex items-center gap-1 hover:brightness-110">
+                          <span className="material-symbols-outlined text-xs">play_arrow</span>
+                          RESUME
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating telemetry indicators */}
+                <div className="absolute top-1/4 -right-2 md:-right-6 w-52 p-3.5 glass-panel rounded-lg hidden md:block transform rotate-2 hover:rotate-0 transition-transform cursor-pointer border border-white/10">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="material-symbols-outlined text-[#2BEE34] text-base">insights</span>
+                    <span className="font-label-mono text-[10px] text-white font-semibold">Momentum Index</span>
+                  </div>
+                  <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div className="h-full w-[85%] bg-[#2BEE34]"></div>
+                  </div>
+                  <p className="text-[9px] mt-1.5 text-white/75 font-label-mono">85% Optimization Achieved</p>
+                </div>
+
+                <div className="absolute bottom-6 -left-2 md:-left-6 w-44 p-3.5 glass-panel rounded-lg hidden md:block transform -rotate-2 hover:rotate-0 transition-transform cursor-pointer border border-white/10">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="material-symbols-outlined text-[#2BEE34] text-base">rocket_launch</span>
+                    <span className="font-label-mono text-[10px] text-white font-semibold">Sync uplink</span>
                   </div>
                   <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded bg-[#1D1D1D] flex items-center justify-center border border-white/5">
+                    <div className="w-7 h-7 rounded bg-[#141414] flex items-center justify-center border border-white/15 text-white/80">
                       <span className="material-symbols-outlined text-xs">phone_iphone</span>
                     </div>
-                    <div className="w-8 h-8 rounded bg-[#1D1D1D] flex items-center justify-center border border-white/5">
+                    <div className="w-7 h-7 rounded bg-[#141414] flex items-center justify-center border border-white/15 text-white/80">
                       <span className="material-symbols-outlined text-xs">laptop_mac</span>
                     </div>
                   </div>
