@@ -222,7 +222,6 @@ export default function LandingPage() {
                   </p>
                 </div>
               </div>
-              <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#25D162]/10 to-transparent pointer-events-none"></div>
             </div>
 
             <div className="col-span-12 md:col-span-4 h-80 glass-panel rounded-xl p-8 flex flex-col justify-end">
@@ -380,7 +379,6 @@ export default function LandingPage() {
         {/* CTA */}
         <section className="py-20 px-6">
           <div className="glass-panel rounded-3xl p-12 text-center relative overflow-hidden border border-white/10">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#25D162]/10 via-transparent to-[#25D162]/10 pointer-events-none"></div>
             <div className="relative z-10 space-y-6">
               <h2 className="font-display-lg text-3xl font-bold text-white">Ready to recover focus?</h2>
               <p className="text-[rgba(255,255,255,0.75)] max-w-xl mx-auto text-sm leading-relaxed">

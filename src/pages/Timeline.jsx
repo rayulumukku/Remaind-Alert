@@ -174,7 +174,7 @@ export default function Timeline() {
                 }}
                 alt="Detail preview"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+              <div className="absolute inset-0 bg-[#141414]/75"></div>
               <div className="absolute bottom-4 left-4">
                 <span className="px-3 py-1 bg-[#25D162] text-[#1D1D1D] text-[9px] font-label-mono rounded-full uppercase tracking-wider">
                   {getSessionCategory(selectedSession.journey_id)}

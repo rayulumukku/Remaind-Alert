@@ -181,19 +181,16 @@
 
 /* Grid backgrounds for dashboards */
 .node-link-canvas {
-  background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-color: var(--bg-surface, #141414);
 }
 
 .network-bg {
-  background-image: radial-gradient(circle at 2px 2px, rgba(37, 209, 98, 0.06) 1px, transparent 0);
-  background-size: 40px 40px;
+  background-color: var(--bg-surface, #141414);
 }
 
 .timeline-line {
-  background: linear-gradient(to bottom, transparent, #25D162 15%, #25D162 85%, transparent);
+  background: var(--accent, #2BEE34);
   width: 1px;
-  box-shadow: 0 0 14px rgba(37, 209, 98, 0.28);
 }
 
 @keyframes pulse-glow {

@@ -58,14 +58,8 @@ export default function Dashboard() {
     }
   };
 
-  const getProgressColor = (category) => {
-    switch (category) {
-      case 'Documentation':
-      case 'Shopping':
-        return 'bg-gradient-to-r from-[#25D162] to-[#FFFFFF]/80';
-      default:
-        return 'bg-[#25D162]';
-    }
+  const getProgressColor = () => {
+    return 'bg-[#2BEE34]';
   };
 
   const formatDuration = (seconds) => {
@@ -99,7 +93,7 @@ export default function Dashboard() {
         
         {/* Chart (8 cols) */}
         <div className="md:col-span-8 glass-panel rounded-2xl p-6 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#25D162] to-[#25D162] opacity-50"></div>
+          <div className="absolute top-0 left-0 w-full h-1 bg-[#2BEE34]/50"></div>
           <div className="flex justify-between items-center mb-6">
             <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
               <span className="material-symbols-outlined text-[var(--primary,#25D162)]">timeline</span>

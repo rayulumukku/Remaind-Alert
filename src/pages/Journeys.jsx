@@ -84,14 +84,8 @@ export default function Journeys() {
     }
   };
 
-  const getProgressColor = (category) => {
-    switch (category) {
-      case 'Documentation':
-      case 'Shopping':
-        return 'bg-gradient-to-r from-[#25D162] to-white/80';
-      default:
-        return 'bg-[#25D162]';
-    }
+  const getProgressColor = () => {
+    return 'bg-[#2BEE34]';
   };
 
   return (
@@ -260,7 +254,7 @@ export default function Journeys() {
                       e.currentTarget.src = getFallbackCategoryIcon(journey.category);
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/70 via-[#141414]/25 to-[#141414]"></div>
+                  <div className="absolute inset-0 bg-[#141414]/75"></div>
                   
                   {/* Clean Top Badges */}
                   <div className="relative z-10 flex items-center justify-between gap-2">
