@@ -199,7 +199,7 @@ export default function Journeys() {
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1 rounded-full font-label-mono text-[10px] uppercase border transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 categoryFilter === cat
-                  ? 'bg-[#2BEE34]/15 border-[#2BEE34]/50 text-[#2BEE34]'
+                  ? 'bg-[rgb(var(--accent-rgb)/0.2)] border-[rgb(var(--accent-rgb)/0.5)] text-[#2BEE34]'
                   : 'bg-[#141414] border-white/10 text-white/75 hover:border-white/25'
               }`}
             >
