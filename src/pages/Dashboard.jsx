@@ -95,7 +95,7 @@ export default function Dashboard() {
       </section>
 
       {/* Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-7">
         
         {/* Chart (8 cols) */}
         <div className="md:col-span-8 glass-panel rounded-2xl p-6 relative overflow-hidden group">

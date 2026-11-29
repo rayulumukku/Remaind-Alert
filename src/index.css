@@ -90,25 +90,26 @@
   }
 }
 
-/* Surface panels & cards */
+/* Surface panels & cards - Deep #1D1D1D dominant (55%) with crisp #2B2B2B secondary surfaces (25%) */
 .glass-panel {
-  background: rgba(43, 43, 43, 0.92);
+  background: rgba(29, 29, 29, 0.88);
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .glass-card {
-  background: rgba(43, 43, 43, 0.9);
-  backdrop-filter: blur(20px);
+  background: rgba(43, 43, 43, 0.65);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-color);
   transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .glass-card:hover {
-    border-color: rgba(37, 209, 98, 0.45);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    background: rgba(43, 43, 43, 0.85);
+    border-color: rgba(37, 209, 98, 0.4);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
   }
 }
 

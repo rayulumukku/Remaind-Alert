@@ -95,9 +95,9 @@ export default function Journeys() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
         <div>
           <h1 className="font-display-lg text-3xl font-black text-[var(--text-primary,#FFFFFF)] mb-2">Saved Journeys</h1>
           <p className="text-[var(--text-secondary,rgba(255,255,255,0.75))] text-sm max-w-xl">
@@ -124,8 +124,8 @@ export default function Journeys() {
       </div>
 
       {/* Faceted Filter Toolbar: Search, Category Chips, Priority Matrix & Sort */}
-      <div className="glass-panel rounded-2xl p-4 border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div className="glass-panel rounded-2xl p-5 border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4 shadow-lg">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           {/* Search Input */}
           <div className="md:col-span-5 relative">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,rgba(255,255,255,0.60))] text-base">
@@ -210,7 +210,7 @@ export default function Journeys() {
       </div>
 
       {/* Journeys Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {filteredJourneys.length === 0 ? (
           <div className="col-span-full">
             <EmptyState

@@ -430,7 +430,7 @@ export default function Navbar({ children }) {
       </aside>
 
       {/* 3. Main Content Wrapper */}
-      <main className="md:pl-64 pt-20 pb-24 md:pb-8 px-4 sm:px-6 min-h-screen">
+      <main className="md:pl-64 pt-20 pb-24 md:pb-12 px-4 sm:px-8 lg:px-12 min-h-screen max-w-7xl mx-auto w-full">
         {children}
       </main>
 
