@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <!-- Concept A: Precision R-Flow Mark -->
+  <!-- Left Baseline Stem -->
+  <rect x="40" y="36" width="38" height="184" rx="10" fill="#FFFFFF"/>
+  <!-- Top Flow Loop -->
+  <path d="M78 36 H144 C184 36 212 62 212 98 C212 134 184 156 144 156 H78 V120 H140 C162 120 174 110 174 96 C174 82 162 72 140 72 H78 V36 Z" fill="#2BEE34"/>
+  <!-- Dynamic Momentum Leg / Intent Vector -->
+  <path d="M122 132 L182 220 H136 L92 154 L122 132 Z" fill="#2BEE34"/>
+  <path d="M142 162 L182 220 H226 L174 144 L142 162 Z" fill="#2BEE34"/>
+</svg>

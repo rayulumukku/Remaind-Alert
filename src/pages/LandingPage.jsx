@@ -412,7 +412,7 @@ export default function LandingPage() {
             <div className="glass-panel p-6 rounded-xl border border-white/10">
               <h3 className="text-base font-bold text-white mb-2">Does ResumeFlow work offline?</h3>
               <p className="text-sm text-[rgba(255,255,255,0.75)] leading-relaxed">
-                Yes! ResumeFlow automatically falls back to local browser storage when disconnected, ensuring zero data loss and instant responsiveness even without an internet connection.
+                Yes. ResumeFlow automatically falls back to local browser storage when disconnected, ensuring zero data loss and instant responsiveness even without an internet connection.
               </p>
             </div>
             <div className="glass-panel p-6 rounded-xl border border-white/10">

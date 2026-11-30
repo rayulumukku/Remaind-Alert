@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect width="256" height="256" rx="56" fill="#141414"/>
+  <!-- Continuous curved loop starting from lower left, looping through top bowl and shooting forward -->
+  <path d="M64 212 V64 C64 46.3269 78.3269 32 96 32 H144 C181.555 32 212 62.4446 212 100 C212 137.555 181.555 168 144 168 H96" stroke="#2BEE34" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Forward Recovery Vector -->
+  <path d="M136 156 L204 224" stroke="#2BEE34" stroke-width="28" stroke-linecap="round"/>
+  <!-- Focus Anchor Dot (Intent marker) -->
+  <circle cx="96" cy="100" r="14" fill="#FFFFFF"/>
+</svg>

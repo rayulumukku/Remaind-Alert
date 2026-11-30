@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect width="256" height="256" rx="56" fill="#141414"/>
+  <!-- Left Pillar -->
+  <rect x="52" y="48" width="32" height="160" rx="8" fill="#FFFFFF"/>
+  <!-- Top Loop -->
+  <path d="M96 48 H148 C180 48 204 70 204 100 C204 130 180 152 148 152 H96 V48 Z M128 80 V120 H146 C160 120 172 112 172 100 C172 88 160 80 146 80 H128 Z" fill="#2BEE34"/>
+  <!-- Forward Recovery Vector Leg -->
+  <path d="M128 140 L196 208 H152 L102 158 L128 140 Z" fill="#2BEE34"/>
+  <circle cx="200" cy="56" r="10" fill="#2BEE34"/>
+</svg>

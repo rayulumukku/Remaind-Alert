@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <title>ResumeFlow Symbol</title>
+  <!-- Left Pillar -->
+  <rect x="36" y="32" width="36" height="192" rx="18" fill="#FFFFFF"/>
+  <!-- Upper Loop -->
+  <path d="M92 32 H152 C194 32 228 66 228 108 C228 150 194 184 152 184 H92 V146 H152 C173 146 190 129 190 108 C190 87 173 70 152 70 H92 V32 Z" fill="#2BEE34"/>
+  <!-- Lower Forward Leg -->
+  <path d="M134 156 L202 224 C206.5 228.5 203.5 236 197 236 H154 C150 236 146.5 234 144 231 L92 172 V146 H124 L134 156 Z" fill="#2BEE34"/>
+</svg>
