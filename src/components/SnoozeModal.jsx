@@ -166,40 +166,40 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
         </button>
 
         <div className="mb-5">
-          <div className="flex items-center gap-2 text-[var(--accent,#2BEE34)] font-label-mono text-[10px] uppercase tracking-widest mb-1">
+          <div className="flex items-center gap-2 text-[var(--accent,#2BEE34)] text-xs font-medium mb-1">
             <span className="material-symbols-outlined text-sm">snooze</span>
-            <span>Smart Snooze Scheduler</span>
+            <span>Smart snooze scheduler</span>
           </div>
-          <h2 id="snooze-modal-title" className="text-lg font-bold tracking-tight truncate pr-6">
+          <h2 id="snooze-modal-title" className="text-lg font-semibold truncate pr-6">
             {journey.title}
           </h2>
           {journey.scheduled_for && (
-            <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] mt-1">
+            <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] mt-1 tabular-nums">
               Currently scheduled: {new Date(journey.scheduled_for).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
             </p>
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
           {SNOOZE_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => handlePresetSelect(preset.id)}
-              className="p-3 rounded-xl bg-[rgb(var(--bg-primary-rgb)/0.6)] hover:bg-[rgb(var(--primary-rgb)/0.15)] border border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-[rgb(var(--primary-rgb)/0.4)] text-left transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none group"
+              className="p-3 rounded-xl bg-[rgb(var(--bg-primary-rgb)/0.6)] hover:bg-[rgb(var(--primary-rgb)/0.15)] border border-[var(--border-color,rgba(255,255,255,0.08))] hover:border-[rgb(var(--primary-rgb)/0.4)] text-left transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="material-symbols-outlined text-base text-[var(--primary,#2BEE34)] group-hover:scale-110 transition-transform">
+                <span className="material-symbols-outlined text-base text-[var(--primary,#2BEE34)]">
                   {preset.icon}
                 </span>
-                <span className="font-label-mono text-[9px] text-[var(--text-muted,rgba(255,255,255,0.60))] uppercase">
+                <span className="font-label-mono text-[10px] text-[var(--text-muted,rgba(255,255,255,0.60))]">
                   {preset.id}
                 </span>
               </div>
-              <p className="text-xs font-semibold text-[var(--text-primary,#FFFFFF)]">
+              <p className="text-xs font-medium text-[var(--text-primary,#FFFFFF)]">
                 {preset.label}
               </p>
-              <p className="text-[10px] font-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] mt-0.5">
+              <p className="text-[11px] font-mono tabular-nums text-[var(--text-secondary,rgba(255,255,255,0.75))] mt-0.5">
                 {formatPreviewTime(preset.id)}
               </p>
             </button>
@@ -209,9 +209,9 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
         <form onSubmit={handleCustomSubmit} className="pt-4 border-t border-[var(--border-color,rgba(255,255,255,0.08))] space-y-3">
           <label
             htmlFor="custom-snooze-datetime"
-            className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase tracking-wider"
+            className="block text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))]"
           >
-            Custom Date &amp; Time
+            Custom date &amp; time
           </label>
           <div className="flex flex-col sm:flex-row gap-2">
             <input
@@ -227,7 +227,7 @@ function SnoozeModalContent({ journey, onSnooze, onConfirm, onClose }) {
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] font-bold text-xs hover:brightness-110 active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none shrink-0"
+              className="px-4 py-2 rounded-lg bg-[var(--primary,#2BEE34)] text-[var(--on-primary,#141414)] font-semibold text-xs hover:brightness-110 active:scale-[0.98] transition-[filter,transform] duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none shrink-0"
             >
               Schedule
             </button>

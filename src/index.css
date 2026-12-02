@@ -73,13 +73,19 @@
     transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
   }
 
-  h1, h2, h3, h4, h5, h6, .font-display, .font-headline {
+  h1, h2, .font-display, .font-display-lg {
     font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.025em;
   }
 
+  h3, h4, h5, h6, .font-headline {
+    font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
   code, pre, .font-mono, .font-label-mono {
     font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Material symbols configuration */
@@ -116,20 +122,20 @@
 .glass-panel {
   background: #141414;
   border: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .glass-card {
   background: #141414;
   border: 1px solid var(--border-color);
-  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .glass-card:hover {
-    background: #141414;
-    border-color: rgba(43, 238, 52, 0.50);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.60);
+    background: #18181A;
+    border-color: rgba(43, 238, 52, 0.45);
   }
 }
 
@@ -137,7 +143,7 @@
 .light .glass-panel {
   background: #141414;
   border: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .light .glass-card {
@@ -147,8 +153,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .light .glass-card:hover {
-    border-color: rgba(43, 238, 52, 0.50);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.60);
+    background: #18181A;
+    border-color: rgba(43, 238, 52, 0.45);
   }
 }
 

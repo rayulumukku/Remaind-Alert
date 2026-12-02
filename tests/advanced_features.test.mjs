@@ -2008,7 +2008,7 @@ describe('Tier 4 - Real-World End-User Workload Scenarios', () => {
     assert.equal(resolvedIcon, 'icons/icon128.png');
     const notifOptions = {
       id: `remind_${parsedJourneyId}`,
-      title: 'ResumeFlow Alert',
+      title: 'StillPoint Alert',
       iconUrl: resolvedIcon,
       message: `You paused your Coding journey: "${inactiveTab.title}"`
     };

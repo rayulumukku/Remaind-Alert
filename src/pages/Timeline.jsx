@@ -10,7 +10,7 @@ export default function Timeline() {
   const [selectedRange, setSelectedRange] = useState('7_DAYS');
 
   useEffect(() => {
-    document.title = "Timeline | ResumeFlow";
+    document.title = "Timeline | StillPoint";
   }, []);
 
   const formatTime = (isoString) => {
@@ -39,33 +39,33 @@ export default function Timeline() {
   return (
     <div className="space-y-8 relative overflow-hidden">
       {/* Filters and Header */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-stack-lg glass-panel p-4 rounded-xl border border-white/5">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-stack-lg glass-panel p-4 rounded-xl border border-white/10">
         <div className="flex items-center gap-4">
-          <h1 className="font-headline-lg text-xl font-bold text-white">Timeline View</h1>
+          <h1 className="font-headline-lg text-xl font-semibold text-white">Timeline View</h1>
           <div className="h-6 w-px bg-white/10 mx-2 hidden md:block"></div>
-          <span className="text-xs text-[rgba(255,255,255,0.75)] hidden md:inline">Showing chronological browsing patterns</span>
+          <span className="text-xs text-[rgba(255,255,255,0.75)] hidden md:inline">Chronological browsing patterns</span>
         </div>
         
         <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-          <div className="flex gap-1 bg-[#141414] p-1 rounded-full border border-white/10">
+          <div className="flex gap-1 bg-[#141414] p-1 rounded-lg border border-white/10">
             {['ALL', 'Learning', 'Coding', 'Research'].map(cat => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full font-label-mono text-[9px] uppercase transition-all cursor-pointer ${
-                  selectedCategory === cat ? 'bg-[#2BEE34] text-[#141414] font-bold' : 'text-white/75 hover:text-white'
+                className={`px-3 py-1 rounded-md font-label-mono text-[11px] transition-colors cursor-pointer ${
+                  selectedCategory === cat ? 'bg-[#2BEE34] text-[#141414] font-semibold' : 'text-white/75 hover:text-white'
                 }`}
               >
-                {cat}
+                {cat === 'ALL' ? 'All' : cat}
               </button>
             ))}
           </div>
 
           <button 
             onClick={() => setSelectedRange(prev => prev === '7_DAYS' ? '30_DAYS' : '7_DAYS')}
-            className="px-4 py-2 border border-white/10 rounded-full font-label-mono text-[9px] text-white/75 hover:border-[#2BEE34] hover:text-[#2BEE34] flex items-center gap-1.5 transition-all shrink-0 cursor-pointer"
+            className="px-3.5 py-1.5 border border-white/10 rounded-lg font-label-mono text-[11px] text-white/75 hover:border-[#2BEE34] hover:text-[#2BEE34] flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer tabular-nums"
           >
-            <span className="material-symbols-outlined text-xs">calendar_today</span> RANGE: {selectedRange}
+            <span className="material-symbols-outlined text-xs">calendar_today</span> {selectedRange === '7_DAYS' ? '7 days' : '30 days'}
           </button>
         </div>
       </div>
@@ -112,28 +112,28 @@ export default function Timeline() {
                       {formatDate(session.created_at)} · {formatTime(session.created_at)}
                     </div>
                     
-                    <div className="glass-panel p-5 rounded-2xl group-hover:border-[#2BEE34]/50 transition-all duration-300 overflow-hidden relative border border-white/10">
+                    <div className="glass-panel p-5 rounded-2xl group-hover:border-[#2BEE34]/50 transition-colors duration-150 overflow-hidden relative border border-white/10">
                       <div className="md:hidden">
-                        <h3 className="font-headline-lg text-white text-base font-bold">{session.tab_title}</h3>
+                        <h3 className="font-headline-lg text-white text-base font-semibold">{session.tab_title}</h3>
                         <p className="text-white/70 text-xs mt-1 mb-4 truncate">{session.tab_url}</p>
                       </div>
 
-                      <div className="flex gap-2 mb-4 justify-start md:group-hover:scale-102 transition-transform">
-                        <div className="h-16 rounded bg-white/5 overflow-hidden flex-1 border border-white/5">
+                      <div className="flex gap-2 mb-4 justify-start">
+                        <div className="h-16 rounded-lg bg-[#19191B] overflow-hidden flex-1 border border-white/10">
                           <img 
-                            className="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all" 
+                            className="w-full h-full object-cover opacity-50" 
                             src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=150&auto=format&fit=crop" 
                             onError={(e) => {
                               e.currentTarget.onerror = null;
                               e.currentTarget.src = getFallbackCategoryIcon(category);
                             }}
-                            alt="Mock preview"
+                            alt="Session preview"
                           />
                         </div>
                       </div>
 
-                      <div className="flex gap-2 items-center text-[10px]">
-                        <span className="px-2 py-0.5 bg-[#2BEE34]/15 text-[#2BEE34] font-label-mono rounded uppercase font-semibold">
+                      <div className="flex gap-2 items-center text-[11px] tabular-nums">
+                        <span className="px-2 py-0.5 bg-[#2BEE34]/15 text-[#2BEE34] font-label-mono rounded font-medium">
                           {category}
                         </span>
                         <span className="text-white/75 font-label-mono">
@@ -175,14 +175,14 @@ export default function Timeline() {
               />
               <div className="absolute inset-0 bg-[#141414]/75"></div>
               <div className="absolute bottom-4 left-4">
-                <span className="px-3 py-1 bg-[#2BEE34] text-[#141414] text-[9px] font-label-mono rounded-full uppercase tracking-wider font-bold">
+                <span className="px-3 py-1 bg-[#2BEE34] text-[#141414] text-[11px] font-label-mono rounded-md font-semibold">
                   {getSessionCategory(selectedSession.journey_id)}
                 </span>
               </div>
             </div>
 
             <section className="space-y-2">
-              <div className="font-label-mono text-[9px] text-white/60 uppercase tracking-widest">Active Path</div>
+              <div className="font-label-mono text-xs text-white/60">Active path</div>
               <p className="text-white text-sm font-semibold leading-relaxed">{selectedSession.tab_title}</p>
               <p className="text-white/75 text-xs font-mono break-all bg-white/5 p-3 rounded-lg border border-white/10">
                 {selectedSession.tab_url}
@@ -190,35 +190,35 @@ export default function Timeline() {
             </section>
 
             <section className="space-y-3">
-              <div className="font-label-mono text-[9px] text-white/60 uppercase tracking-widest">Session Metrics</div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="font-label-mono text-xs text-white/60">Session metrics</div>
+              <div className="grid grid-cols-3 gap-3 tabular-nums">
                 <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
-                  <div className="text-[#2BEE34] font-display text-lg font-bold">
+                  <div className="text-[#2BEE34] font-display text-lg font-semibold">
                     {selectedSession.metadata?.scroll_position || 0}%
                   </div>
-                  <div className="font-label-mono text-[8px] text-white/60 mt-1 uppercase">Scroll depth</div>
+                  <div className="font-label-mono text-[10px] text-white/60 mt-1">Scroll depth</div>
                 </div>
                 <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
-                  <div className="text-[#2BEE34] font-display text-lg font-bold">
+                  <div className="text-[#2BEE34] font-display text-lg font-semibold">
                     {selectedSession.metadata?.interaction_count || 0}
                   </div>
-                  <div className="font-label-mono text-[8px] text-white/60 mt-1 uppercase">Interactions</div>
+                  <div className="font-label-mono text-[10px] text-white/60 mt-1">Interactions</div>
                 </div>
                 <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
-                  <div className="text-[#2BEE34] font-display text-lg font-bold">
+                  <div className="text-[#2BEE34] font-display text-lg font-semibold">
                     {selectedSession.duration_seconds > 0 ? `${Math.round(selectedSession.duration_seconds / 60)}m` : '0m'}
                   </div>
-                  <div className="font-label-mono text-[8px] text-white/60 mt-1 uppercase">Dwell Time</div>
+                  <div className="font-label-mono text-[10px] text-white/60 mt-1">Dwell time</div>
                 </div>
               </div>
             </section>
 
             <section className="space-y-4">
-              <div className="font-label-mono text-[9px] text-white/60 uppercase tracking-widest">Temporal Events</div>
+              <div className="font-label-mono text-xs text-white/60">Temporal events</div>
               <div className="space-y-4 border-l border-white/10 ml-2 pl-6 text-xs">
                 <div className="relative">
                   <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 rounded-full bg-[#2BEE34]"></div>
-                  <div className="text-white font-semibold">Intent Mapped</div>
+                  <div className="text-white font-semibold">Intent mapped</div>
                   <div className="text-white/75 mt-0.5">Capturing telemetry for {getSessionCategory(selectedSession.journey_id)} page load.</div>
                 </div>
                 <div className="relative">
@@ -239,9 +239,9 @@ export default function Timeline() {
                 resumeJourney(selectedSession.journey_id, false);
                 setSelectedSession(null);
               }}
-              className="flex-1 py-3 bg-[#2BEE34] text-[#141414] font-label-mono rounded-xl hover:brightness-110 transition-all font-bold cursor-pointer text-sm"
+              className="flex-1 py-3 bg-[#2BEE34] text-[#141414] font-label-mono rounded-xl hover:brightness-110 active:scale-[0.98] transition-[filter,transform] duration-150 font-semibold cursor-pointer text-sm"
             >
-              RESUME WORKFLOW
+              Resume workflow
             </button>
           </div>
         </div>

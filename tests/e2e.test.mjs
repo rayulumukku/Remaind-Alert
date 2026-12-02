@@ -212,7 +212,7 @@ test('Chrome Extension Bundle & Permissions', async (t) => {
 
   await t.test('Manifest is valid MV3', () => {
     assert.equal(manifest.manifest_version, 3);
-    assert.equal(manifest.name, 'ResumeFlow - Intent Recovery System');
+    assert.equal(manifest.name, 'StillPoint - Intent Recovery System');
     assert.ok(manifest.version);
     assert.ok(manifest.permissions.includes('tabs'));
     assert.ok(manifest.permissions.includes('storage'));
@@ -259,7 +259,7 @@ test('Production Build Output Verification', async (t) => {
   const indexHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
 
   await t.test('dist/index.html has title and valid script bundle links', () => {
-    assert.ok(indexHtml.includes('ResumeFlow'), 'Contains application title');
+    assert.ok(indexHtml.includes('StillPoint'), 'Contains application title');
     assert.ok(indexHtml.includes('/assets/index-'), 'Contains bundled JS assets link');
     assert.ok(indexHtml.includes('.css'), 'Contains CSS bundle link');
     assert.ok(indexHtml.includes('viewport'), 'Contains viewport meta tag');

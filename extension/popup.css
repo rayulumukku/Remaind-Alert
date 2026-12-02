@@ -1,18 +1,18 @@
-/* ResumeFlow Extension Popup Styles */
+/* StillPoint Extension Popup Styles */
 :root {
-    --primary: #25D162;
-    --primary-container: #1aaa50;
-    --on-primary-container: #1D1D1D;
-    --surface: #1D1D1D;
-    --surface-container: #2B2B2B;
-    --surface-container-high: #333333;
-    --surface-container-highest: #3A3A3A;
+    --primary: #2BEE34;
+    --primary-container: #22C52B;
+    --on-primary-container: #141414;
+    --surface: #141414;
+    --surface-container: #19191B;
+    --surface-container-high: #232325;
+    --surface-container-highest: #2A2A2D;
     --on-surface: #FFFFFF;
     --on-surface-variant: rgba(255,255,255,0.75);
-    --tertiary: #25D162;
-    --secondary: #25D162;
+    --tertiary: #2BEE34;
+    --secondary: #2BEE34;
     --error: #ffb4ab;
-    --outline: rgba(255,255,255,0.40);
+    --outline: rgba(255,255,255,0.12);
 }
 
 * {
@@ -57,10 +57,9 @@ header {
 }
 
 header h1 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--primary);
-    text-shadow: 0 0 8px rgba(176, 198, 255, 0.4);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--on-surface);
     letter-spacing: -0.02em;
 }
 

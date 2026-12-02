@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ResumeFlow - Intent Recovery System",
+  "name": "StillPoint - Intent Recovery System",
   "version": "1.0.0",
-  "description": "Intelligently track and recover your digital learning and development flows.",
+  "description": "Calmly capture and return to your interrupted digital research and development flows.",
   "permissions": [
     "tabs",
     "storage",

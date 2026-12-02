@@ -246,7 +246,7 @@ chrome.runtime.onInstalled.addListener(() => {
             updateBadgeCounter();
         });
     });
-    console.log("ResumeFlow Intent Recovery Engine Initialized.");
+    console.log("StillPoint Intent Recovery Engine Initialized.");
 });
 
 // 2. Track tab activity and measure duration
@@ -420,7 +420,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
                     const notifOptions = {
                         type: 'basic',
                         iconUrl: iconUrl,
-                        title: 'ResumeFlow Alert',
+                        title: 'StillPoint Alert',
                         message: `You paused your ${journey.category} journey midway: "${journey.title}"`,
                         buttons: [{ title: 'Resume Now' }, { title: 'Snooze' }],
                         priority: 2

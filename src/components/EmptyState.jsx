@@ -18,7 +18,7 @@ export default function EmptyState({
 
   return (
     <div className="flex flex-col items-center justify-center p-8 text-center min-h-[300px] w-full rounded-2xl bg-surface-container/40 border border-outline/10">
-      <div className="w-16 h-16 rounded-2xl bg-surface-container-high/80 flex items-center justify-center mb-4 text-primary shadow-inner">
+      <div className="w-16 h-16 rounded-2xl bg-surface-container-high/80 border border-[var(--border-color,rgba(255,255,255,0.08))] flex items-center justify-center mb-4 text-primary">
         {icon ? (
           icon
         ) : isSearch ? (
@@ -45,7 +45,7 @@ export default function EmptyState({
           <button
             type="button"
             onClick={onAction}
-            className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary text-on-primary hover:bg-primary/90 transition-all shadow-md active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary text-on-primary hover:bg-primary/90 transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
             {primaryLabel}
           </button>

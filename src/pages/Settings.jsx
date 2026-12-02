@@ -21,7 +21,7 @@ export default function Settings() {
   const [permissionStatus, setPermissionStatus] = useState(() => (typeof window !== 'undefined' && 'Notification' in window) ? Notification.permission : 'denied');
 
   useEffect(() => {
-    document.title = "Settings | ResumeFlow";
+    document.title = "Settings | StillPoint";
   }, []);
 
   const [sbUrl, setSbUrl] = useState(localStorage.getItem('supabase_url') || import.meta.env.VITE_SUPABASE_URL || '');
@@ -199,7 +199,7 @@ export default function Settings() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-display-lg text-3xl font-black text-[var(--text-primary,#FFFFFF)] mb-2">System Settings</h1>
+        <h1 className="font-display-lg text-3xl font-semibold text-[var(--text-primary,#FFFFFF)] mb-2">System Settings</h1>
         <p className="text-[var(--text-secondary,rgba(255,255,255,0.75))] text-sm">Configure telemetry uplinks, audio alerts, data backups, and notification endpoints.</p>
       </div>
 
@@ -210,7 +210,7 @@ export default function Settings() {
             
             {/* Supabase connection */}
             <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+              <h3 className="font-headline-lg text-base font-semibold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[var(--primary,#b0c6ff)]">database</span>
                 Supabase Telemetry Sync
               </h3>
@@ -220,7 +220,7 @@ export default function Settings() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">API Endpoint URL</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))] mb-1.5">API endpoint URL</label>
                   <input 
                     type="text"
                     value={sbUrl}
@@ -230,7 +230,7 @@ export default function Settings() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">Service Anon Key</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))] mb-1.5">Service anon key</label>
                   <input 
                     type="password"
                     value={sbKey}
@@ -238,14 +238,14 @@ export default function Settings() {
                     placeholder="eyJhbGciOiJIUzI1NiIsIn..."
                     className="w-full bg-[var(--bg-surface,#141414)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-sm text-[var(--text-primary,#FFFFFF)] focus:border-[var(--primary,#2BEE34)] focus:outline-none"
                   />
-                  <p className="text-[9px] text-[var(--text-muted,rgba(255,255,255,0.60))] mt-1">Use the <span className="text-[var(--primary,#2BEE34)] font-semibold">anon</span> or <span className="text-[var(--primary,#2BEE34)] font-semibold">service_role</span> key — not the publishable key.</p>
+                  <p className="text-[11px] text-[var(--text-muted,rgba(255,255,255,0.60))] mt-1">Use the <span className="text-[var(--primary,#2BEE34)] font-medium">anon</span> or <span className="text-[var(--primary,#2BEE34)] font-medium">service_role</span> key — not the publishable key.</p>
                 </div>
               </div>
               
               <div className="flex items-center gap-2 text-xs">
                 <span className={`w-2 h-2 rounded-full ${supabaseConnected ? 'bg-[var(--accent,#2BEE34)] ' : 'bg-[var(--text-error,#FFB4AB)]'}`}></span>
                 <span className="text-[var(--text-secondary,rgba(255,255,255,0.75))]">
-                  Status: {supabaseConnected ? 'Uplink Established' : 'Offline Mock Mode Active'}
+                  Status: {supabaseConnected ? 'Uplink established' : 'Offline mock mode active'}
                 </span>
               </div>
             </div>
@@ -253,14 +253,14 @@ export default function Settings() {
 
             {/* Inactivity parameters */}
             <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+              <h3 className="font-headline-lg text-base font-semibold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[var(--accent,#00dbe9)]">timer</span>
                 Inactivity Engine Parameters
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">Default Inactivity Limit</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))] mb-1.5">Default inactivity limit</label>
                   <select 
                     value={inactivityLimit}
                     onChange={(e) => setInactivityLimit(e.target.value)}
@@ -274,7 +274,7 @@ export default function Settings() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1 tracking-wider">Excluded Domains</label>
+                  <label className="block text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))] mb-1.5">Excluded domains</label>
                   <input 
                     type="text"
                     value={excludedDomainList}
@@ -288,15 +288,15 @@ export default function Settings() {
             {/* Save Button */}
             <button 
               type="submit"
-              className="px-8 py-3.5 electric-flow text-[var(--on-primary,#141414)] font-bold rounded-xl active:scale-[0.98] transition-transform text-sm cursor-pointer"
+              className="px-6 py-3 electric-flow text-[var(--on-primary,#141414)] font-semibold rounded-xl active:scale-[0.98] transition-[filter,transform] duration-150 text-sm cursor-pointer"
             >
-              Save Configuration
+              Save configuration
             </button>
           </form>
 
           {/* Data Backup & Restore */}
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-            <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+            <h3 className="font-headline-lg text-base font-semibold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
               <span className="material-symbols-outlined text-[var(--accent,#2BEE34)]">backup</span>
               Data Backup &amp; Restore
             </h3>
@@ -308,10 +308,10 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="px-4 py-2.5 rounded-xl bg-[rgb(var(--primary-rgb)/0.15)] hover:bg-[rgb(var(--primary-rgb)/0.25)] text-[var(--primary,#2BEE34)] border border-[rgb(var(--primary-rgb)/0.3)] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="px-4 py-2.5 rounded-xl bg-[rgb(var(--primary-rgb)/0.15)] hover:bg-[rgb(var(--primary-rgb)/0.25)] text-[var(--primary,#2BEE34)] border border-[rgb(var(--primary-rgb)/0.3)] font-label-mono text-xs flex items-center gap-2 transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span className="material-symbols-outlined text-base">download</span>
-                Export JSON Backup
+                Export JSON backup
               </button>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -319,7 +319,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={() => setImportStrategy('merge')}
-                    className={`px-2.5 py-1 rounded text-[10px] font-label-mono uppercase transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded text-[11px] font-label-mono transition-colors cursor-pointer ${
                       importStrategy === 'merge'
                         ? 'bg-[rgb(var(--primary-rgb)/0.2)] text-[var(--primary,#2BEE34)] font-semibold'
                         : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--text-primary,#FFFFFF)]'
@@ -330,7 +330,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={() => setImportStrategy('replace')}
-                    className={`px-2.5 py-1 rounded text-[10px] font-label-mono uppercase transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded text-[11px] font-label-mono transition-colors cursor-pointer ${
                       importStrategy === 'replace'
                         ? 'bg-[rgb(var(--error-rgb)/0.2)] text-[var(--text-error,#FFB4AB)] font-semibold'
                         : 'text-[var(--text-secondary,rgba(255,255,255,0.75))] hover:text-[var(--text-primary,#FFFFFF)]'
@@ -351,10 +351,10 @@ export default function Settings() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface,#141414)] hover:bg-slate-100 dark:hover:bg-white/10 text-[var(--text-primary,#FFFFFF)] border border-[var(--border-color,rgba(255,255,255,0.12))] font-label-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface,#141414)] hover:bg-slate-100 dark:hover:bg-white/10 text-[var(--text-primary,#FFFFFF)] border border-[var(--border-color,rgba(255,255,255,0.12))] font-label-mono text-xs flex items-center gap-2 transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <span className="material-symbols-outlined text-base">upload_file</span>
-                  Import JSON Backup
+                  Import JSON backup
                 </button>
               </div>
             </div>
@@ -409,9 +409,9 @@ export default function Settings() {
                           addNotification('Browser desktop notifications enabled!');
                         }
                       }}
-                      className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/20 text-[var(--primary,#2BEE34)] cursor-pointer"
+                      className="px-2.5 py-1 rounded-md bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/20 text-[var(--primary,#2BEE34)] font-medium text-[11px] cursor-pointer transition-colors"
                     >
-                      REQUEST PERMISSION
+                      Request permission
                     </button>
                   )}
                 </div>
@@ -441,37 +441,37 @@ export default function Settings() {
 
           {/* Theme Palette Specification Card */}
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-headline-lg text-base font-bold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-headline-lg text-base font-semibold text-[var(--text-primary,#FFFFFF)] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[var(--primary,#2BEE34)]">
                   palette
                 </span>
                 Active Brand Palette
               </h3>
-              <span className="font-label-mono text-[9px] uppercase tracking-wider text-[var(--primary,#2BEE34)] bg-[var(--primary,#2BEE34)]/10 px-2.5 py-0.5 rounded-full border border-[var(--primary,#2BEE34)]/20">
-                Single Unified Theme
+              <span className="font-label-mono text-[11px] whitespace-nowrap text-[var(--primary,#2BEE34)] bg-[var(--primary,#2BEE34)]/10 px-2.5 py-0.5 rounded-md border border-[var(--primary,#2BEE34)]/20">
+                Unified theme
               </span>
             </div>
 
             <p className="text-xs text-[var(--text-secondary,rgba(255,255,255,0.78))] leading-relaxed">
-              ResumeFlow operates with a unified high-contrast interface: <strong>#141414 (60% Base)</strong>, <strong>white (25% Typography & Linework)</strong>, and <strong>#2BEE34 (15% High-Energy Accent)</strong>.
+              StillPoint operates with a unified high-contrast interface: <strong>#141414 (60% Base)</strong>, <strong>white (25% Typography &amp; Linework)</strong>, and <strong>#2BEE34 (15% High-Energy Accent)</strong>.
             </p>
 
             <div className="grid grid-cols-3 gap-2.5 pt-1">
-              <div className="p-3 rounded-xl bg-[#141414] border border-white/10 flex flex-col items-center justify-center text-center">
-                <span className="w-5 h-5 rounded-full bg-[#141414] border border-white/20 mb-1"></span>
-                <span className="font-label-mono text-[10px] text-white font-bold">#141414</span>
-                <span className="font-label-mono text-[8px] text-white/60 uppercase">60% Canvas</span>
+              <div className="p-3 rounded-xl bg-[#19191B] border border-white/10 flex flex-col items-center justify-center text-center">
+                <span className="w-5 h-5 rounded-full bg-[#141414] border border-white/25 mb-1.5"></span>
+                <span className="font-label-mono text-[11px] text-white font-semibold">#141414</span>
+                <span className="font-label-mono text-[10px] text-white/60">60% Canvas</span>
               </div>
-              <div className="p-3 rounded-xl bg-[#141414] border border-white/10 flex flex-col items-center justify-center text-center">
-                <span className="w-5 h-5 rounded-full bg-white mb-1"></span>
-                <span className="font-label-mono text-[10px] text-white font-bold">White</span>
-                <span className="font-label-mono text-[8px] text-white/60 uppercase">25% Content</span>
+              <div className="p-3 rounded-xl bg-[#19191B] border border-white/10 flex flex-col items-center justify-center text-center">
+                <span className="w-5 h-5 rounded-full bg-white mb-1.5"></span>
+                <span className="font-label-mono text-[11px] text-white font-semibold">White</span>
+                <span className="font-label-mono text-[10px] text-white/60">25% Content</span>
               </div>
-              <div className="p-3 rounded-xl bg-[#141414] border border-white/10 flex flex-col items-center justify-center text-center">
-                <span className="w-5 h-5 rounded-full bg-[#2BEE34] mb-1"></span>
-                <span className="font-label-mono text-[10px] text-[#2BEE34] font-bold">#2BEE34</span>
-                <span className="font-label-mono text-[8px] text-[#2BEE34]/80 uppercase">15% Accent</span>
+              <div className="p-3 rounded-xl bg-[#19191B] border border-white/10 flex flex-col items-center justify-center text-center">
+                <span className="w-5 h-5 rounded-full bg-[#2BEE34] mb-1.5"></span>
+                <span className="font-label-mono text-[11px] text-[#2BEE34] font-semibold">#2BEE34</span>
+                <span className="font-label-mono text-[10px] text-[#2BEE34]/80">15% Accent</span>
               </div>
             </div>
           </div>
@@ -491,15 +491,15 @@ export default function Settings() {
           </div>
           
           <div className="glass-panel p-6 rounded-2xl border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-2">
-            <h4 className="font-label-mono text-[9px] text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase tracking-widest">Extension Integration ID</h4>
+            <h4 className="font-label-mono text-xs text-[var(--text-secondary,rgba(255,255,255,0.75))] font-medium">Extension integration ID</h4>
             <input 
               type="text"
               value={extId}
               onChange={(e) => setExtId(e.target.value)}
               className="w-full bg-[var(--bg-surface,#141414)] border border-[var(--border-color,rgba(255,255,255,0.1))] rounded-lg px-3 py-2 text-xs font-mono text-[var(--primary,#2BEE34)] focus:border-[var(--primary,#2BEE34)] focus:outline-none"
-              placeholder="Paste Chrome Extension ID here..."
+              placeholder="Paste Chrome Extension ID"
             />
-            <p className="text-[10px] text-[var(--text-muted,rgba(255,255,255,0.60))] mt-2">Enter your unpacked Extension ID here to link settings changes automatically.</p>
+            <p className="text-[11px] text-[var(--text-muted,rgba(255,255,255,0.60))] mt-2">Enter your unpacked Extension ID here to link settings changes automatically.</p>
           </div>
         </div>
 

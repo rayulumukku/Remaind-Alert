@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
-  <rect width="256" height="256" rx="56" fill="#141414"/>
-  <!-- Stem -->
-  <path d="M68 60 V196" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round"/>
-  <!-- Flow Loop & Forward Launch Vector -->
-  <path d="M68 60 H136 C172 60 196 82 196 112 C196 142 172 164 136 164 H76" stroke="#2BEE34" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M130 156 L192 216" stroke="#2BEE34" stroke-width="28" stroke-linecap="round"/>
-</svg>

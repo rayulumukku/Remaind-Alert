@@ -43,9 +43,9 @@ export default function SoundSelector({
       <div>
         <label
           htmlFor="sound-profile-select"
-          className="block text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase mb-1.5 tracking-wider"
+          className="block text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))] mb-1.5"
         >
-          Alert Sound Profile
+          Alert sound profile
         </label>
         <select
           id="sound-profile-select"
@@ -70,11 +70,11 @@ export default function SoundSelector({
         <div className="flex items-center justify-between mb-1.5">
           <label
             htmlFor="sound-volume-slider"
-            className="text-[10px] font-label-mono text-[var(--text-secondary,rgba(255,255,255,0.75))] uppercase tracking-wider"
+            className="text-xs font-medium text-[var(--text-secondary,rgba(255,255,255,0.75))]"
           >
-            Alert Volume
+            Alert volume
           </label>
-          <span className="font-label-mono text-xs text-[var(--primary,#2BEE34)] font-semibold">
+          <span className="font-label-mono text-xs tabular-nums text-[var(--primary,#2BEE34)] font-medium">
             {numericVolume}%
           </span>
         </div>
@@ -102,18 +102,18 @@ export default function SoundSelector({
         disabled={isMuted}
         aria-live="polite"
         data-playing={isPlaying}
-        className={`w-full py-2 px-4 rounded-xl text-xs font-label-mono uppercase tracking-wider border transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+        className={`w-full py-2 px-4 rounded-xl text-xs font-medium border transition-colors duration-150 flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
           isMuted
             ? 'bg-[var(--bg-surface,#141414)] border-[var(--border-color,rgba(255,255,255,0.08))] text-[var(--text-muted,rgba(255,255,255,0.60))] opacity-50 cursor-not-allowed'
             : isPlaying
-              ? 'bg-[rgb(var(--accent-rgb)/0.2)] border-[var(--accent,#2BEE34)] text-[var(--accent,#2BEE34)] shadow-[0_0_15px_rgba(37,209,98,0.25)] cursor-pointer'
+              ? 'bg-[rgb(var(--accent-rgb)/0.2)] border-[var(--accent,#2BEE34)] text-[var(--accent,#2BEE34)] cursor-pointer'
               : 'bg-[var(--bg-surface,#141414)] border-[var(--border-color,rgba(255,255,255,0.12))] text-[var(--text-primary,#FFFFFF)] hover:border-[var(--primary,#2BEE34)] hover:text-[var(--primary,#2BEE34)] cursor-pointer'
         }`}
       >
-        <span className={`material-symbols-outlined text-base ${isPlaying ? 'animate-pulse' : ''}`}>
+        <span className="material-symbols-outlined text-base">
           {isMuted ? 'volume_off' : isPlaying ? 'graphic_eq' : 'volume_up'}
         </span>
-        <span>{isPlaying ? 'Playing Preview...' : 'Test Sound'}</span>
+        <span>{isPlaying ? 'Playing preview' : 'Test Sound'}</span>
       </button>
     </div>
   );

@@ -25,7 +25,7 @@ function ToastItem({ toast, onDismiss }) {
   return (
     <div
       role="alert"
-      className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-xl shadow-lg border backdrop-blur-md transition-all duration-300 animate-slide-up min-w-[280px] max-w-sm ${style}`}
+      className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-xl shadow-md border transition-[transform,opacity] duration-200 animate-slide-up min-w-[280px] max-w-sm ${style}`}
     >
       <div className="flex items-center gap-2 text-sm font-medium">
         <span>{toast.msg || toast.message}</span>

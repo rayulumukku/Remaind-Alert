@@ -115,7 +115,7 @@ function AppContent() {
   const [sessions, setSessions] = useState(() => getLocalData('sessions', INITIAL_SESSIONS));
   const [activeSessions, setActiveSessions] = useState(() => getLocalData('activeSessions', INITIAL_ACTIVE_SESSIONS));
   const [notifications, setNotifications] = useState(() => getLocalData('notifications', INITIAL_NOTIFICATIONS));
-  const [user, setUser] = useState({ email: 'architect@resumeflow.io' }); // Simulated logged-in user
+  const [user, setUser] = useState({ email: 'architect@stillpoint.app' }); // Simulated logged-in user
   const [supabaseConnected, setSupabaseConnected] = useState(() => {
     const url = localStorage.getItem('supabase_url') || import.meta.env.VITE_SUPABASE_URL || '';
     const key = localStorage.getItem('supabase_key') || import.meta.env.VITE_SUPABASE_KEY || '';
@@ -798,7 +798,7 @@ function AppContent() {
     if (!opts?.silent && soundProfile !== 'none' && soundVolume > 0) {
       playAlertSound(soundProfile, soundVolume);
     }
-    triggerDesktopNotification('ResumeFlow Alert', message, opts);
+    triggerDesktopNotification('StillPoint Alert', message, opts);
   };
 
   const markAllNotificationsRead = () => {

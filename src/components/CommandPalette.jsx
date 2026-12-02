@@ -299,7 +299,7 @@ export default function CommandPalette({
                 aria-controls="command-palette-list"
                 aria-activedescendant={activeOptionId}
                 aria-label="Search journeys, routes, or commands"
-                placeholder="Type a command or search journeys... (⌘K)"
+                placeholder="Search journeys or commands"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -308,8 +308,8 @@ export default function CommandPalette({
                 onKeyDown={handleInputKeyDown}
                 className="flex-1 bg-transparent text-sm text-[var(--text-primary,#FFFFFF)] placeholder-[var(--text-muted,rgba(255,255,255,0.60))] focus:outline-none"
               />
-              <kbd className="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 font-label-mono text-[10px] text-[var(--text-secondary,rgba(255,255,255,0.75))]">
-                ESC
+              <kbd className="px-2 py-0.5 rounded border border-[var(--border-color,rgba(255,255,255,0.08))] bg-slate-200 dark:bg-white/5 font-label-mono text-[10px] text-[var(--text-secondary,rgba(255,255,255,0.75))]">
+                Esc
               </kbd>
             </div>
 
@@ -329,7 +329,7 @@ export default function CommandPalette({
                 <>
                   {searchResults.journeys.length > 0 && (
                     <div>
-                      <div className="px-3 py-1 font-label-mono text-[9px] uppercase tracking-widest text-[var(--text-muted,rgba(255,255,255,0.60))]">
+                      <div className="px-3 py-1.5 text-[11px] font-medium text-[var(--text-muted,rgba(255,255,255,0.60))]">
                         Journeys
                       </div>
                       <div className="space-y-1">
@@ -397,7 +397,7 @@ export default function CommandPalette({
 
                   {searchResults.navigationItems.length > 0 && (
                     <div>
-                      <div className="px-3 py-1 font-label-mono text-[9px] uppercase tracking-widest text-[var(--text-muted,rgba(255,255,255,0.60))]">
+                      <div className="px-3 py-1.5 text-[11px] font-medium text-[var(--text-muted,rgba(255,255,255,0.60))]">
                         Navigation
                       </div>
                       <div className="space-y-1">
@@ -438,8 +438,8 @@ export default function CommandPalette({
 
                   {searchResults.quickActions.length > 0 && (
                     <div>
-                      <div className="px-3 py-1 font-label-mono text-[9px] uppercase tracking-widest text-[var(--text-muted,rgba(255,255,255,0.60))]">
-                        Quick Actions
+                      <div className="px-3 py-1.5 text-[11px] font-medium text-[var(--text-muted,rgba(255,255,255,0.60))]">
+                        Quick actions
                       </div>
                       <div className="space-y-1">
                         {searchResults.quickActions.map((act, i) => {

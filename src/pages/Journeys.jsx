@@ -48,7 +48,7 @@ export default function Journeys() {
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
-    document.title = "Saved Journeys | ResumeFlow";
+    document.title = "Saved Journeys | StillPoint";
     const timer = setInterval(() => setNowMs(Date.now()), 30000);
     return () => clearInterval(timer);
   }, []);
@@ -93,9 +93,9 @@ export default function Journeys() {
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
         <div>
-          <h1 className="font-display-lg text-3xl font-black text-[var(--text-primary,#FFFFFF)] mb-2">Saved Journeys</h1>
+          <h1 className="font-display-lg text-3xl font-semibold text-[var(--text-primary,#FFFFFF)] mb-2">Saved Journeys</h1>
           <p className="text-[var(--text-secondary,rgba(255,255,255,0.75))] text-sm max-w-xl">
-            Pickup exactly where you left off. Your interrupted digital journeys are cataloged, prioritized, and queued for recovery.
+            Pick up exactly where you left off. Your interrupted digital journeys are cataloged, prioritized, and queued for recovery.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function Journeys() {
             <button 
               key={status}
               onClick={() => setFilter(status)}
-              className={`px-3.5 py-2 rounded-lg font-label-mono text-[10px] uppercase border transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`px-3.5 py-2 rounded-lg font-label-mono text-[11px] capitalize border transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 filter === status 
                   ? 'bg-[#2BEE34]/20 border-[#2BEE34]/50 text-[#2BEE34] font-semibold' 
                   : 'bg-[#141414] border-white/10 text-white/75 hover:border-white/25'
@@ -118,7 +118,7 @@ export default function Journeys() {
       </div>
 
       {/* Faceted Filter Toolbar: Search, Category Chips, Priority Matrix & Sort */}
-      <div className="glass-panel rounded-2xl p-5 border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4 shadow-lg">
+      <div className="glass-panel rounded-2xl p-5 border border-[var(--border-color,rgba(255,255,255,0.08))] space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           {/* Search Input */}
           <div className="md:col-span-5 relative">
@@ -130,8 +130,8 @@ export default function Journeys() {
               aria-label="Search journeys"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search titles, URLs, or tags..."
-              className="w-full bg-[#141414] border border-white/10 rounded-lg py-2 pl-9 pr-8 text-xs text-white focus:border-[#2BEE34] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              placeholder="Search titles, URLs, or tags"
+              className="w-full bg-[#19191B] border border-white/10 rounded-lg py-2 pl-9 pr-8 text-xs text-white focus:border-[#2BEE34] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             {searchQuery && (
               <button
@@ -152,7 +152,7 @@ export default function Journeys() {
                 key={p}
                 type="button"
                 onClick={() => setPriorityFilter(p)}
-                className={`px-2.5 py-1.5 rounded-lg font-label-mono text-[10px] uppercase border transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                className={`px-2.5 py-1.5 rounded-lg font-label-mono text-[11px] capitalize tabular-nums border transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                   priorityFilter === p
                     ? 'bg-[#2BEE34]/20 border-[#2BEE34]/50 text-[#2BEE34] font-semibold'
                     : 'bg-[#141414] border-white/10 text-white/75 hover:border-white/25'
@@ -169,7 +169,7 @@ export default function Journeys() {
               aria-label="Sort journeys"
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
-              className="w-full bg-[#141414] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#2BEE34] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="w-full bg-[#19191B] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#2BEE34] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <option value="last_active_at:desc">Sort: Recently Active</option>
               <option value="created_at:desc">Sort: Newest First</option>
@@ -182,8 +182,8 @@ export default function Journeys() {
         </div>
 
         {/* Category Chips */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-color,rgba(255,255,255,0.06))]">
-          <span className="font-label-mono text-[9px] uppercase tracking-widest text-[var(--text-muted,rgba(255,255,255,0.60))] mr-1">
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--border-color,rgba(255,255,255,0.06))]">
+          <span className="font-label-mono text-[11px] text-[var(--text-muted,rgba(255,255,255,0.60))] mr-1">
             Category:
           </span>
           {['all', 'Learning', 'Coding', 'Documentation', 'Shopping', 'Research'].map(cat => (
@@ -191,13 +191,13 @@ export default function Journeys() {
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1 rounded-full font-label-mono text-[10px] uppercase border transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`px-3 py-1 rounded-lg font-label-mono text-[11px] border transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 categoryFilter === cat
                   ? 'bg-[rgb(var(--accent-rgb)/0.2)] border-[rgb(var(--accent-rgb)/0.5)] text-[#2BEE34]'
                   : 'bg-[#141414] border-white/10 text-white/75 hover:border-white/25'
               }`}
             >
-              {cat === 'all' ? 'All Categories' : cat}
+              {cat === 'all' ? 'All categories' : cat}
             </button>
           ))}
         </div>
@@ -244,10 +244,10 @@ export default function Journeys() {
             return (
               <div key={journey.id} className="glass-card rounded-2xl overflow-hidden flex flex-col group border border-[var(--border-color,rgba(255,255,255,0.08))]">
                 {/* Thumbnail header */}
-                <div className="relative h-44 overflow-hidden flex flex-col justify-between p-3.5 bg-[#141414]">
+                <div className="relative h-44 overflow-hidden flex flex-col justify-between p-4 bg-[#19191B]">
                   <img 
                     alt={journey.title} 
-                    className="absolute inset-0 w-full h-full object-cover blur-sm scale-110 group-hover:scale-100 transition-transform duration-700 opacity-60" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-35" 
                     src={journey.thumbnail_url || getFallbackCategoryIcon(journey.category)} 
                     onError={(e) => {
                       e.currentTarget.onerror = null;
@@ -258,36 +258,36 @@ export default function Journeys() {
                   
                   {/* Clean Top Badges */}
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="bg-[#141414]/80 backdrop-blur-md text-white font-label-mono text-[9px] px-2.5 py-0.5 rounded border border-white/15 uppercase">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="bg-[#141414] text-white/85 font-label-mono text-[10px] px-2 py-0.5 rounded border border-white/10">
                         {domainDisplay}
                       </span>
                       {recurrence !== 'none' && (
-                        <span className="px-2 py-0.5 rounded bg-[#2BEE34]/20 text-[#2BEE34] border border-[#2BEE34]/30 font-label-mono text-[9px] uppercase flex items-center gap-1 backdrop-blur-md">
+                        <span className="px-2 py-0.5 rounded bg-[#2BEE34]/15 text-[#2BEE34] border border-[#2BEE34]/30 font-label-mono text-[10px] flex items-center gap-1">
                           <span className="material-symbols-outlined text-[11px]">repeat</span>
                           {RECURRENCE_LABELS[recurrence] || recurrence}
                         </span>
                       )}
                       {countdown && (
-                        <span className="px-2 py-0.5 rounded bg-[#2BEE34]/20 text-[#2BEE34] border border-[#2BEE34]/30 font-label-mono text-[9px] flex items-center gap-1 backdrop-blur-md">
+                        <span className="px-2 py-0.5 rounded bg-[#2BEE34]/15 text-[#2BEE34] border border-[#2BEE34]/30 font-label-mono text-[10px] tabular-nums flex items-center gap-1">
                           <span className="material-symbols-outlined text-[11px]">alarm</span>
                           {isSnoozed ? `Snoozed ${countdown}` : `Next ${countdown}`}
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <span className={`px-2 py-0.5 rounded font-label-mono text-[9px] tracking-wider border ${getCategoryColor(journey.category)}`}>
-                        {(journey.category || 'Research').toUpperCase()}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className={`px-2 py-0.5 rounded font-label-mono text-[10px] border ${getCategoryColor(journey.category)}`}>
+                        {journey.category || 'Research'}
                       </span>
-                      <span className={`px-2 py-0.5 rounded font-label-mono text-[9px] tracking-wider uppercase border backdrop-blur-md ${PRIORITY_STYLES[priority] || PRIORITY_STYLES.medium}`}>
+                      <span className={`px-2 py-0.5 rounded font-label-mono text-[10px] capitalize border ${PRIORITY_STYLES[priority] || PRIORITY_STYLES.medium}`}>
                         {priority}
                       </span>
                     </div>
                   </div>
 
                   <div className="relative z-10 mt-3">
-                    <h3 className="font-headline text-base font-bold text-white leading-tight truncate">
+                    <h3 className="font-headline text-base font-semibold text-white leading-tight truncate">
                       {journey.title}
                     </h3>
                   </div>
@@ -297,17 +297,17 @@ export default function Journeys() {
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs gap-2">
-                      <span className="text-[var(--text-secondary,rgba(255,255,255,0.75))] flex items-center gap-1">
+                      <span className="text-[var(--text-secondary,rgba(255,255,255,0.75))] flex items-center gap-1 tabular-nums">
                         <span className="material-symbols-outlined text-xs">schedule</span>
                         Active: {dateDisplay}
                       </span>
-                      <span className="text-[var(--primary,#2BEE34)] font-label-mono text-[10px] tracking-widest uppercase">
+                      <span className="text-[var(--primary,#2BEE34)] font-label-mono text-[11px] tabular-nums">
                         {progress}% complete
                       </span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-200 dark:bg-white/5 rounded-full overflow-hidden">
                       <div 
-                        className={`h-full ${getProgressColor(journey.category)} transition-all duration-1000`} 
+                        className={`h-full ${getProgressColor(journey.category)} transition-[width] duration-300`} 
                         style={{ width: `${progress}%` }}
                       ></div>
                     </div>
@@ -315,14 +315,14 @@ export default function Journeys() {
                     {/* Quick Priority Switcher */}
                     {typeof updateJourney === 'function' && (
                       <div className="flex items-center justify-between pt-1">
-                        <span className="font-label-mono text-[9px] uppercase tracking-wider text-[var(--text-muted,rgba(255,255,255,0.60))]">
+                        <span className="font-label-mono text-[11px] text-[var(--text-muted,rgba(255,255,255,0.60))]">
                           Priority
                         </span>
                         <select
                           aria-label={`Priority for ${journey.title}`}
                           value={priority}
                           onChange={(e) => updateJourney(journey.id, { priority: e.target.value })}
-                          className="bg-[#141414] border border-white/10 rounded px-2 py-0.5 font-label-mono text-[10px] uppercase text-white focus:border-[#2BEE34] focus:outline-none cursor-pointer"
+                          className="bg-[#19191B] border border-white/10 rounded px-2 py-0.5 font-label-mono text-[11px] text-white focus:border-[#2BEE34] focus:outline-none cursor-pointer"
                         >
                           <option value="urgent">Urgent</option>
                           <option value="high">High</option>
@@ -339,14 +339,14 @@ export default function Journeys() {
                     {journey.status !== 'completed' ? (
                       <button 
                         onClick={() => resumeJourney(journey.id)}
-                        className="flex-1 electric-flow font-bold py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-all text-xs cursor-pointer"
+                        className="flex-1 electric-flow font-semibold py-2 rounded-lg flex items-center justify-center gap-1.5 transition-[filter,transform] duration-150 active:scale-[0.98] text-xs cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-sm">play_arrow</span>
-                        <span className="font-label-mono">RESUME</span>
+                        <span className="font-label-mono">Resume</span>
                       </button>
                     ) : (
                       <div className="flex-1 py-2 px-4 rounded-lg bg-[rgb(var(--primary-rgb)/0.1)] text-[var(--primary,#2BEE34)] font-label-mono text-center text-xs border border-[rgb(var(--primary-rgb)/0.2)]">
-                        COMPLETED
+                        Completed
                       </div>
                     )}
 

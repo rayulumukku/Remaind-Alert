@@ -96,7 +96,7 @@ export default function ConfirmModal({
             type="button"
             disabled={isLoading}
             onClick={onConfirm}
-            className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all shadow-md active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none flex items-center gap-2 ${confirmBtnClasses}`}
+            className={`px-5 py-2 rounded-xl text-sm font-semibold transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none flex items-center gap-2 ${confirmBtnClasses}`}
           >
             {isLoading && (
               <svg className="w-4 h-4 animate-spin text-current" fill="none" viewBox="0 0 24 24">

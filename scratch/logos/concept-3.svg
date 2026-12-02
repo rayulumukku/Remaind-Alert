@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
-  <rect width="256" height="256" rx="56" fill="#141414"/>
-  <!-- Unified Continuous R Glyphic Path -->
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M56 48 C56 41.3726 61.3726 36 68 36 H140 C186.392 36 220 67.608 220 110 C220 142.115 198.818 169.585 167.925 179.805 L218.485 233.155 C222.868 237.781 219.589 245.333 213.204 245.333 H172.639 C168.327 245.333 164.246 243.438 161.478 240.165 L114.184 184 H92 V236 C92 242.627 86.6274 248 80 248 H68 C61.3726 248 56 242.627 56 236 V48 Z M92 72 V148 H138 C163.405 148 184 131.405 184 110 C184 88.595 163.405 72 138 72 H92 Z" fill="#2BEE34"/>
-  <!-- Internal Contrast Accenting: Vertical Core Anchor -->
-  <rect x="68" y="52" width="12" height="176" rx="4" fill="#FFFFFF"/>
-</svg>
